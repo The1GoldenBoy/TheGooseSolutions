@@ -16,7 +16,9 @@ Vercel target account: `thegoosesolutions-8810`
 
 ## Priority decision
 
-The fastest safe path is to validate **Québec Trust Scan** as the primary The Goose Solutions offer.
+The fastest safe path is to validate **Québec Compliance Readiness Audit** as the primary The Goose Solutions offer.
+
+**Québec Trust Scan** can remain the customer-facing micro-brand/name, but the internal strategic wedge and agent priority should stay aligned with `docs/QUEBEC_COMPLIANCE_AUDIT_PLAN.md`.
 
 Positioning:
 
