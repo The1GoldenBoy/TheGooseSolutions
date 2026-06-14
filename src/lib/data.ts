@@ -10,8 +10,8 @@ export const brand = {
 export const services = [
   {
     title: "Réceptionniste IA",
-    text: "Répond aux messages 24/7, qualifie les demandes et capture chaque opportunité.",
-    metric: "Réponse instantanée"
+    text: "Répond à chaque appel manqué et message en moins de 60 secondes, 24/7, et qualifie la demande.",
+    metric: "Réponse en < 60 s"
   },
   {
     title: "Relances automatiques",
@@ -48,6 +48,11 @@ export const benefits = [
 ];
 
 export const method = ["Audit", "Installation", "Automatisation", "Optimisation"];
+
+export const brandVisuals = Array.from({ length: 24 }, (_, index) => ({
+  src: `/the-goose-solutions/goose-visual-${String(index + 1).padStart(2, "0")}.png`,
+  alt: `Visuel de marque The Goose Solutions ${index + 1}`
+}));
 
 export const values = [
   ["Simple", "L’IA doit être claire, accessible et utile."],
@@ -100,8 +105,7 @@ export const pricing = [
   {
     name: "Goose Starter",
     badge: "Pour démarrer",
-    setup: "à partir de 490 $",
-    monthly: "à partir de 390 $ / mois",
+    summary: "Un assistant et les automatisations essentielles pour ne plus manquer de demandes.",
     items: [
       "1 assistant IA personnalisé",
       "Automatisations essentielles",
@@ -113,10 +117,9 @@ export const pricing = [
   },
   {
     name: "Goose Growth",
-    badge: "Le meilleur équilibre",
-    setup: "à partir de 990 $",
-    monthly: "à partir de 790 $ / mois",
+    badge: "Le plus populaire",
     featured: true,
+    summary: "Plus de suivis, d’avis et d’intégrations pour les PME établies.",
     items: [
       "3 assistants IA personnalisés",
       "Relances automatiques avancées",
@@ -128,9 +131,8 @@ export const pricing = [
   },
   {
     name: "Goose Scale",
-    badge: "Pour croître",
-    setup: "à partir de 1 990 $",
-    monthly: "à partir de 1 490 $ / mois",
+    badge: "Pour aller plus loin",
+    summary: "Une solution sur mesure pour les organisations avec plusieurs services.",
     items: [
       "Assistants IA illimités",
       "Automatisations sur mesure",
@@ -252,3 +254,109 @@ export const adminTemplates = [
   ["Immobilier", "Lead scoring + suivi acheteur/vendeur", "Growth/Scale"],
   ["Cabinet professionnel", "FAQ + rendez-vous + documents", "Starter/Growth"]
 ] as const;
+
+// --- Offre signature : Réceptionniste IA / appels manqués ---
+// Copy de première passe — optimisée ensuite via le tournoi de copy.
+export const offer = {
+  eyebrow: "Pour cliniques, medspas et services à domicile au Québec",
+  headline: "Chaque appel manqué peut devenir une occasion perdue.",
+  subhead:
+    "Goose répond à chaque appel manqué, message et formulaire en moins de 60 secondes — 24/7, même quand votre équipe est occupée.",
+  paragraph:
+    "Le téléphone sonne pendant que vous avez les mains pleines, et une demande sans réponse rapide se refroidit vite. Goose s’installe sur vos outils actuels et répond à votre place en moins de 60 secondes, qualifie la demande et l’amène jusqu’au rendez-vous. Et si la personne préfère parler à un humain, le système vous la signale comme prioritaire au lieu de la laisser tomber.",
+  proofLine:
+    "On vous montre le système répondre en direct, sur votre propre numéro de démo, avant que vous payiez quoi que ce soit. Vous voyez la vraie conversation — pas une promesse, une démonstration.",
+  primaryCta: "Réserver une démo de 30 min",
+  secondaryCta: "Estimer votre potentiel"
+};
+
+export const offerBenefits = [
+  {
+    title: "Répond en moins de 60 secondes, à chaque fois",
+    text: "Appel manqué, message web, texto ou formulaire : le système répond en moins de 60 secondes, 24/7. La personne se sent prise en charge tout de suite — et quand quelqu’un veut parler à une vraie personne, le système vous le passe au lieu de l’esquiver."
+  },
+  {
+    title: "Relance ceux qui hésitent, sans que vous y pensiez",
+    text: "Pas de réponse après 24 h ? Le système fait un suivi poli, dans votre ton. La plupart des gens ne répondent pas du premier coup parce qu’ils sont occupés — c’est souvent là que se cache le revenu qu’on laisse sur la table."
+  },
+  {
+    title: "Moins de rendez-vous manqués, plus d’avis Google",
+    text: "Le système confirme et rappelle les rendez-vous automatiquement, ce qui réduit les oublis et les trous de dernière minute. Après la visite, il demande un avis Google au bon moment — pendant que le client est encore content."
+  },
+  {
+    title: "Installé pour vous, pas un logiciel de plus à gérer",
+    text: "On bâtit tout, on branche vos canaux et on vous le livre en marche, configuré dans votre ton. Vous validez chaque message avant la mise en ligne et vous gardez la main pour ajuster en tout temps."
+  }
+];
+
+export const howItWorks = [
+  {
+    title: "Appel ou message manqué",
+    text: "Un client tente de vous joindre — par téléphone, formulaire, SMS ou réseaux sociaux."
+  },
+  {
+    title: "Goose répond en 60 secondes",
+    text: "Un message personnalisé, dans votre ton, part automatiquement et engage la conversation."
+  },
+  {
+    title: "La demande est qualifiée",
+    text: "Goose pose les bonnes questions, comprend le besoin et identifie les demandes prioritaires."
+  },
+  {
+    title: "Le rendez-vous est pris",
+    text: "Goose propose des disponibilités, confirme et envoie les rappels avant la rencontre."
+  }
+];
+
+export const proofPoints = [
+  ["< 60 s", "Délai de réponse cible"],
+  ["24/7", "Disponibilité"],
+  ["7 jours", "Installation type"],
+  ["0", "Migration d’outils"]
+] as const;
+
+export const reactivation = {
+  eyebrow: "Commencez sans risque",
+  title: "On vous prouve notre travail avant que vous payiez l’installation.",
+  text: "Avant de parler d’abonnement, on le démontre avec ce que vous avez déjà : votre liste d’anciens clients. On lance une campagne de réactivation payable au résultat — vous payez seulement quand ça génère des rendez-vous, définis clairement et par écrit à l’avance. Le risque est de notre bord. Et si votre liste n’est pas structurée, on vous aide à la bâtir d’abord.",
+  cta: "En parler en démo"
+};
+
+export const faqs = [
+  {
+    q: "On commence par quoi ? C’est quoi le risque pour moi ?",
+    a: "Presque toujours par la campagne de réactivation de vos anciens clients, payable au résultat : le risque est de notre bord. On réveille votre liste dormante avec le bon message, et vous voyez concrètement combien de vieilles conversations redeviennent des rendez-vous — avant de vous engager dans l’abonnement. On définit ensemble, par écrit et à l’avance, ce qu’est un « résultat » et combien vous payez par résultat. Aucune facture surprise."
+  },
+  {
+    q: "Qu’arrive-t-il avec mes données ?",
+    a: "Vos données restent utilisées seulement pour faire fonctionner l’assistant et les automatisations nécessaires. Rien de compliqué : on s’en sert pour répondre à vos clients, prendre les rendez-vous et faire les suivis, point."
+  },
+  {
+    q: "Est-ce un robot qui va mal parler à mes clients ?",
+    a: "Non. On écrit les messages dans votre ton, en français d’ici, et vous les approuvez avant la mise en ligne. Le système répond vite et pose les bonnes questions, mais il ne s’engage jamais sur un prix ou une date que vous ne pouvez pas honorer : il vous passe la demande quand ça prend une vraie décision de votre part."
+  },
+  {
+    q: "Comment ça fonctionne pour le prix ?",
+    a: "On garde ça simple : l’offre est adaptée selon vos besoins, vos canaux et votre volume. On vous propose une solution claire après une courte démo — installation et accompagnement inclus. Pas de grille rigide, pas de surprise."
+  },
+  {
+    q: "Vous garantissez combien de revenus en plus ?",
+    a: "Aucun chiffre garanti — et méfiez-vous de quiconque vous en promet un. Ce qu’on assure, c’est que chaque appel manqué, message et formulaire reçoit une réponse en moins de 60 secondes au lieu de tomber dans le vide. Pour une vraie idée de ce que ça vaut pour vous, faites le calcul une minute avec vos chiffres dans la section plus haut."
+  },
+  {
+    q: "Je ne suis pas technique. Vais-je être capable ?",
+    a: "Oui, parce que vous ne gérez rien. On installe et configure tout, et on vous le livre en marche. Vous recevez les notifications et les rendez-vous, c’est tout. Si quelque chose doit changer, vous nous le dites et on s’en occupe."
+  },
+  {
+    q: "En quoi êtes-vous différents des autres qui vendent une « réception IA » ?",
+    a: "Deux choses. Un : on ne vend pas de trafic, on rattrape les gens qui vous contactent déjà — on bouche le trou par où votre clientèle s’échappe en ce moment. Deux : on vous le prouve sur vos propres clients, payable au résultat, avant que vous risquiez un sou."
+  }
+];
+
+// Hypothèses par défaut du calculateur d’appels manqués (modifiables par l’utilisateur).
+export const calculatorDefaults = {
+  missedPerWeek: 10, // demandes/appels manqués par semaine
+  clientValue: 250, // valeur moyenne d’un nouveau client ($)
+  conversionRate: 0.3, // % d’appels qui deviendraient des clients
+  recaptureRate: 0.6 // % des pertes récupérables avec une réponse rapide
+};

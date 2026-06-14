@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { brand } from "@/lib/data";
+import { brand, brandVisuals, faqs, proofPoints } from "@/lib/data";
 
 export function Feather({ className = "" }: { className?: string }) {
   return (
@@ -81,9 +81,9 @@ export function GooseMascot() {
 export function MarketingHeader() {
   const nav = [
     ["Accueil", "/"],
+    ["Réceptionniste IA", "/receptionniste-ia"],
     ["Services", "/services"],
-    ["Solutions IA", "/solutions"],
-    ["Tarifs", "/tarifs"],
+    ["Forfaits", "/tarifs"],
     ["À propos", "/a-propos"]
   ];
   return (
@@ -109,9 +109,10 @@ export function Footer() {
       <Logo compact />
       <p>{brand.positioning}</p>
       <div>
+        <Link href="/receptionniste-ia">Réceptionniste IA</Link>
+        <Link href="/services">Services</Link>
+        <Link href="/tarifs">Forfaits</Link>
         <Link href="/demo">Réserver une démo</Link>
-        <Link href="/app">Portail client</Link>
-        <Link href="/admin">Admin</Link>
       </div>
     </footer>
   );
@@ -164,6 +165,60 @@ export function DemoDashboard() {
           <i />
         </div>
       </div>
+    </div>
+  );
+}
+
+export function BrandImageStack() {
+  return (
+    <div className="brand-image-stack" aria-label="Aperçu des visuels Goose">
+      {brandVisuals.slice(0, 3).map((visual, index) => (
+        <img
+          key={visual.src}
+          src={visual.src}
+          alt={visual.alt}
+          className={`brand-stack-image image-${index + 1}`}
+        />
+      ))}
+    </div>
+  );
+}
+
+export function BrandGallery() {
+  return (
+    <div className="brand-gallery" aria-label="Galerie de visuels The Goose Solutions">
+      {brandVisuals.map((visual, index) => (
+        <figure key={visual.src} className="brand-gallery-card">
+          <img src={visual.src} alt={visual.alt} loading="lazy" />
+          <figcaption>Direction visuelle {String(index + 1).padStart(2, "0")}</figcaption>
+        </figure>
+      ))}
+    </div>
+  );
+}
+
+export function ProofStrip() {
+  return (
+    <div className="proof-strip" aria-label="Repères de l’offre">
+      {proofPoints.map(([value, label]) => (
+        <div className="proof-item" key={label}>
+          <strong>{value}</strong>
+          <span>{label}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function FaqList() {
+  return (
+    <div className="faq-list">
+      {faqs.map((item) => (
+        <details className="faq-item" key={item.q}>
+          <summary>{item.q}</summary>
+          <p>{item.a}</p>
+        </details>
+      ))}
     </div>
   );
 }

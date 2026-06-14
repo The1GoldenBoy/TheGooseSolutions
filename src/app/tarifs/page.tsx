@@ -8,30 +8,28 @@ export default function PricingPage() {
       <MarketingHeader />
       <main className="marketing-main">
         <SectionHeader
-          eyebrow="Tarifs"
-          title="Des forfaits simples, élégants et évolutifs."
-          text="Choisissez la formule qui correspond à vos besoins et avancez à votre rythme."
+          eyebrow="Forfaits"
+          title="Un accompagnement clair, adapté à vos besoins."
+          text="On vous propose une solution simple après une courte démo — selon vos canaux, votre volume et vos outils. Installation et accompagnement inclus."
         />
         <div className="grid grid-3">
           {pricing.map((plan) => (
             <article className={plan.featured ? "pricing-card featured" : "pricing-card"} key={plan.name}>
               <small>{plan.badge}</small>
               <h3>{plan.name}</h3>
-              <p>Frais d’installation</p>
-              <div className="price">{plan.setup}</div>
-              <p>Abonnement mensuel</p>
-              <div className="price">{plan.monthly}</div>
+              <p>{plan.summary}</p>
               <ul>
                 {plan.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
               <Link className={plan.featured ? "btn btn-primary" : "btn btn-secondary"} href="/demo">
-                {plan.featured ? "Réserver une démo" : "Commencer"}
+                Réserver une démo
               </Link>
             </article>
           ))}
         </div>
         <p style={{ color: "var(--muted)", marginTop: 24 }}>
-          Les prix peuvent varier selon les outils, le volume d’automatisation et les intégrations nécessaires.
+          Pas de grille rigide : on définit ensemble la solution la plus simple et la plus utile
+          pour votre entreprise après la démo.
         </p>
       </main>
       <Footer />

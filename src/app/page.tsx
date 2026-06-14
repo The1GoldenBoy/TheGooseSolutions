@@ -1,6 +1,15 @@
 import Link from "next/link";
-import { DemoDashboard, Footer, GooseMascot, MarketingHeader, SectionHeader } from "@/components/brand";
-import { benefits, brand, method, services } from "@/lib/data";
+import {
+  DemoDashboard,
+  FaqList,
+  Footer,
+  GooseMascot,
+  MarketingHeader,
+  ProofStrip,
+  SectionHeader
+} from "@/components/brand";
+import { MissedCallCalculator } from "@/components/calculator";
+import { howItWorks, offer, offerBenefits, reactivation, services } from "@/lib/data";
 
 export default function HomePage() {
   return (
@@ -9,14 +18,15 @@ export default function HomePage() {
       <main>
         <section className="hero">
           <div className="hero-copy">
-            <p className="eyebrow">Agence IA pour PME de services</p>
-            <h1>{brand.slogan}</h1>
-            <p className="lead">{brand.subSlogan}</p>
-            <p>{brand.positioning}</p>
+            <p className="eyebrow">{offer.eyebrow}</p>
+            <h1>{offer.headline}</h1>
+            <p className="lead">{offer.subhead}</p>
+            <p>{offer.paragraph}</p>
             <div className="hero-actions">
-              <Link className="btn btn-primary" href="/demo">Réserver une démo</Link>
-              <Link className="btn btn-secondary" href="/solutions">Voir les solutions</Link>
+              <Link className="btn btn-primary" href="/demo">{offer.primaryCta}</Link>
+              <Link className="btn btn-secondary" href="#calculateur">{offer.secondaryCta}</Link>
             </div>
+            <p className="hero-trust">{offer.proofLine}</p>
           </div>
           <div className="hero-visual">
             <GooseMascot />
@@ -24,12 +34,70 @@ export default function HomePage() {
           </div>
         </section>
 
+        <section className="section proof-section">
+          <ProofStrip />
+        </section>
+
+        <section className="cta-band reactivation-band">
+          <div>
+            <p className="eyebrow">{reactivation.eyebrow}</p>
+            <h2>{reactivation.title}</h2>
+            <p>{reactivation.text}</p>
+          </div>
+          <Link className="btn btn-primary" href="/demo">{reactivation.cta}</Link>
+        </section>
+
+        <section className="section" id="calculateur">
+          <SectionHeader
+            eyebrow="Votre potentiel"
+            title="Estimez ce que vous pourriez récupérer."
+            text="Ajustez les curseurs avec vos chiffres pour voir le revenu qu’une réponse rapide peut vous aider à rattraper chaque année."
+          />
+          <MissedCallCalculator />
+        </section>
+
         <section className="section">
-          <SectionHeader eyebrow="Ce que Goose automatise" title="Des suivis simples, visibles et fiables." />
+          <SectionHeader
+            eyebrow="Ce que Goose fait pour vous"
+            title="Une réponse rapide, à chaque fois, sans effort de votre part."
+          />
           <div className="grid grid-4">
+            {offerBenefits.map((benefit) => (
+              <article className="card" key={benefit.title}>
+                <small>Avantage</small>
+                <h3>{benefit.title}</h3>
+                <p>{benefit.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Comment ça fonctionne"
+            title="De l’appel manqué au rendez-vous confirmé."
+            text="Quatre étapes automatisées qui se déroulent pendant que vous servez vos clients."
+          />
+          <div className="timeline">
+            {howItWorks.map((step) => (
+              <div key={step.title}>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section split">
+          <SectionHeader
+            eyebrow="Et tout ce qui suit"
+            title="Goose ne s’arrête pas à la première réponse."
+            text="Relances, rappels, avis : le suivi complet est pris en charge automatiquement."
+          />
+          <div className="grid grid-2">
             {services.slice(0, 4).map((service) => (
               <article className="service-card" key={service.title}>
-                <div className="icon">⌁</div>
+                <small>{service.metric}</small>
                 <h3>{service.title}</h3>
                 <p>{service.text}</p>
               </article>
@@ -37,41 +105,20 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="section split">
-          <SectionHeader
-            eyebrow="Pourquoi c’est utile"
-            title="Répondez mieux sans ajouter de pression à votre équipe."
-            text="Goose aide à transformer les demandes entrantes en prochaines actions claires."
-          />
-          <div className="grid grid-2">
-            {benefits.map((benefit) => (
-              <article className="card" key={benefit}>
-                <small>Bénéfice</small>
-                <h3>{benefit}</h3>
-                <p>Un flux plus clair pour les entrepreneurs qui veulent servir leurs clients au lieu de courir après les suivis.</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="section">
-          <SectionHeader eyebrow="Comment ça fonctionne" title="Une méthode simple, sans complexité technique." />
-          <div className="timeline">
-            {method.map((step) => (
-              <div key={step}>
-                <h3>{step}</h3>
-                <p>Une étape courte, concrète et orientée résultat pour votre PME.</p>
-              </div>
-            ))}
-          </div>
+          <SectionHeader
+            eyebrow="Questions fréquentes"
+            title="Ce que les propriétaires nous demandent."
+          />
+          <FaqList />
         </section>
 
         <section className="cta-band">
           <div>
             <p className="eyebrow">Prochaine étape</p>
-            <h2>Prêt à faire travailler l’IA pour vous ?</h2>
+            <h2>Prêt à ne plus jamais manquer un client ?</h2>
           </div>
-          <Link className="btn btn-primary" href="/demo">Planifier une démo</Link>
+          <Link className="btn btn-primary" href="/demo">{offer.primaryCta}</Link>
         </section>
       </main>
       <Footer />
