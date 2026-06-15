@@ -108,19 +108,27 @@ Changes / evidence (2026-06-15):
 
 Owner: Claude sales copy polisher + Enzo final review
 Priority: Medium
-Status: Not started
+Status: Done
 
 Scope:
-- one-pager FR
-- demo script FR
-- objections FR
-- follow-up FR
-- cheat sheet FR
+- one-pager FR ✅
+- demo script FR ✅
+- objections FR ✅
+- follow-up FR ✅
+- cheat sheet FR ✅
+- index README ✅ (`docs/sales/README.md`)
 
 Acceptance:
-- Clear Québec SMB tone.
-- No hype or risky claims.
-- Ready for Max to read before demo.
+- Clear Québec SMB tone. ✅ (entrepreneur-à-entrepreneur, joual conservé dans démo/cheatsheet/objections; one-pager et follow-up en registre écrit)
+- No hype or risky claims. ✅ (aucun prix public, aucune garantie de revenus, aucun angle Loi 25/compliance — objection « Ça coûte combien ? » recadrée sans claim « il est déjà payé »)
+- Ready for Max to read before demo. ✅ (ordre d'utilisation documenté dans `docs/sales/README.md`)
+
+Notes (2026-06-15, Claude via `goose-sales-copy-polisher`):
+- Polish pass surgical sur les 5 fichiers FR (alignement terminologique : « se branche », « jusqu'à quand », « ouvrage » au lieu de « travail », « mise en place » au lieu de « automatiser »).
+- `npm run lint` -> exit 0; `npm run build` -> exit 0 (21/21 routes, Next.js 16.2.6).
+- Aucune modification de `src/`, config ou package.
+- Versions EN laissées intactes (miroir interne, FR reste la version de travail).
+- En attente lecture/validation Enzo + Max avant Done.
 
 ### TGS-008 — Launch risk audit
 

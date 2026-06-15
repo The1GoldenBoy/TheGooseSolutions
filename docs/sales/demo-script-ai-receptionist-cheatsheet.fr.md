@@ -21,7 +21,7 @@
 - Faites un appel manqué ou un message au numéro de démo → l'assistant répond.
 - Il qualifie : type de service, urgence, adresse, disponibilités.
 - La demande arrive claire, un rendez-vous est proposé, un prospect prioritaire est signalé.
-- Le ton : en français, dans votre voix, validé par vous avant la mise en ligne.
+- Le ton : en français, dans votre voix, validé par vous avant que ça parte.
 - **Moment fort :** faites-leur composer le numéro eux-mêmes. Laissez le silence travailler.
 
 ## 4. Transition (≤ 3 phrases)

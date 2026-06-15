@@ -4,7 +4,7 @@ Pour chaque objection : ce que le propriétaire pense vraiment, puis une répons
 
 ### « Ça coûte combien ? »
 *(je veux savoir si ça vaut la dépense)*
-« Le prix dépend de vos canaux, de votre volume et de ce qu'on automatise — c'est pour ça que je donne pas de chiffre en l'air. Mais regardez-le autrement : si l'assistant vous ramène une seule job par mois que vous auriez manquée, pour bien des entreprises il est déjà payé. On regarde votre cas et je vous reviens avec une proposition claire. »
+« Ça dépend de vos canaux, de votre volume et de ce qu'on met en place — c'est pour ça que je donne pas de chiffre en l'air. La vraie question, c'est : combien vous coûtent les demandes qui passent dans le vide aujourd'hui ? On regarde votre cas ensemble et je vous reviens avec une proposition claire. »
 
 ### « J'ai déjà quelqu'un qui répond. »
 *(je paie déjà pour ça)*
@@ -16,11 +16,11 @@ Pour chaque objection : ce que le propriétaire pense vraiment, puis une répons
 
 ### « Je suis pas bon avec la technologie. »
 *(j'ai peur que ce soit compliqué, et que ça marche pas avec mes outils)*
-« C'est justement le but : vous gérez rien. On installe et on configure tout, et on se branche sur ce que vous avez déjà — votre numéro, votre site, vos formulaires. Pas de migration, pas de nouveau logiciel à apprendre. Vous recevez les demandes et les rendez-vous, c'est tout. »
+« C'est justement le but : vous gérez rien. On installe tout et on se branche sur ce que vous avez déjà — votre numéro, votre site, vos formulaires. Pas de migration, pas de nouveau logiciel à apprendre. Vous recevez les demandes et les rendez-vous, c'est tout. »
 
 ### « J'ai pas le temps de m'occuper de ça. »
 *(ça va me demander du travail que j'ai pas)*
-« C'est nous qui faisons la mise en place. De votre bord, ça prend une courte rencontre et une validation des messages. Après, l'assistant vous enlève du travail — moins de rappels le soir, moins de suivis oubliés. »
+« C'est nous qui faisons la mise en place. De votre bord, ça prend une courte rencontre et une validation des messages. Après, l'assistant vous enlève de l'ouvrage — moins de rappels le soir, moins de suivis oubliés. »
 
 ### « On répond déjà assez bien. »
 *(je vois pas le problème)*

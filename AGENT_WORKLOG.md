@@ -303,6 +303,35 @@ Notes:
 
 ---
 
+## 2026-06-15 — Claude (TGS-007 French sales kit polish)
+
+Date/time: 2026-06-15
+Agent: Claude (Claude Code) via `goose-sales-copy-polisher` subagent
+Branch: `goose-ai-receptionist-realign`
+Linear/GitHub: TGS-007 (local backlog)
+Status: needs-review
+Scope: Sprint 01 TGS-007 — polish FR sales kit pour PME de services québécoises (wedge Réceptionniste IA). Aucun prix public, aucune garantie de revenus, aucun angle Loi 25/compliance.
+Files touched:
+- `docs/sales/README.md` (new — index trousse de vente FR + ordre d'utilisation + garde-fous communs)
+- `docs/sales/one-pager-ai-receptionist.fr.md` (« en job » -> « sur un chantier »; « charge administrative » -> « suivis »; « administratif » -> « suivi »; « la première chose à automatiser » -> « le premier point à régler »)
+- `docs/sales/demo-script-ai-receptionist.fr.md` (« attendent à quand » -> « attendent jusqu'à quand »; « on branche ça » -> « on se branche »; resserrement transition; « Prochaine étape simple » -> « Prochaine étape »)
+- `docs/sales/objections-ai-receptionist.fr.md` (objection prix recadrée sans claim « il est déjà payé » — recentre sur « combien coûtent les demandes qui passent dans le vide »; « ce qu'on automatise » -> « ce qu'on met en place »; « configure tout » -> « installe tout »; « du travail » -> « de l'ouvrage »)
+- `docs/sales/follow-up-ai-receptionist.fr.md` (ponctuation FR, retrait points d'exclamation vendeurs)
+- `docs/sales/demo-script-ai-receptionist-cheatsheet.fr.md` (« avant la mise en ligne » -> « avant que ça parte » pour register parlé cohérent)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-007 -> Status: Review, acceptance cochée, notes)
+- `AGENT_WORKLOG.md` (cette entrée)
+Tests:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes)
+- Aucune modification de `src/`, config ou package; uniquement `docs/sales/*` + backlog + worklog.
+Notes:
+- Versions EN (`*.en.md`) laissées intactes — miroir interne, FR reste la version de travail.
+- Garde-fous respectés : pas de prix dans aucun doc, pas de promesse chiffrée, pas de Loi 25/conformité, pas d'« IA magique ».
+- Registre split conservé : démo/cheatsheet/objections en parlé (joual léger : « pis », « rush », « ouvrage »); one-pager + follow-up en écrit propre.
+- Pas de push, pas de deploy, pas d'outreach, pas de spend.
+
+---
+
 ## 2026-06-15 — Enzo/Hermes + Claude (TGS-004 stabilization + TGS-006 lead QA)
 
 Date/time: 2026-06-15

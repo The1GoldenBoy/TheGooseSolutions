@@ -8,7 +8,7 @@ Modèles courts, prêts à envoyer par courriel ou texto. Remplacer les [crochet
 
 > Bonjour [Prénom],
 >
-> Merci pour le temps aujourd'hui. En résumé : l'assistant répond rapidement à vos demandes entrantes, prend les bonnes infos, et vous les envoie au bon moment — même quand vous êtes occupé.
+> Merci pour le temps aujourd'hui. En résumé : l'assistant répond rapidement à vos demandes entrantes, prend les bonnes infos et vous les envoie au bon moment — même quand vous êtes occupé.
 >
 > Je vous prépare une proposition simple pour [date]. Une question d'ici là, écrivez-moi.
 >
@@ -16,7 +16,7 @@ Modèles courts, prêts à envoyer par courriel ou texto. Remplacer les [crochet
 
 **Texto**
 
-> Merci pour la démo [Prénom] ! Je vous prépare une proposition simple pour [date]. Une question, écrivez-moi quand vous voulez.
+> Merci pour la démo [Prénom]. Je vous prépare une proposition simple pour [date]. Une question, écrivez-moi quand vous voulez.
 
 ## 2. Relance #1 — sans réponse (J+2 / J+3)
 
@@ -59,7 +59,7 @@ Modèles courts, prêts à envoyer par courriel ou texto. Remplacer les [crochet
 
 ## 5. Texto de rappel de rendez-vous
 
-> Bonjour [Prénom], on se parle [jour] à [heure] pour votre proposition. Ça tient toujours ? À tantôt !
+> Bonjour [Prénom], on se parle [jour] à [heure] pour votre proposition. Ça tient toujours ? À tantôt.
 
 ## Rappels de ton
 - Court. Un seul appel à l'action par message.

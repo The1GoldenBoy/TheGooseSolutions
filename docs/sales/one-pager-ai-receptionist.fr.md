@@ -8,13 +8,13 @@
 
 ## Le problème
 
-Vous êtes en job, les mains pleines, ou tout simplement débordé. Le téléphone sonne dans le vide, un formulaire rentre à 19 h, un texto reste sans réponse jusqu'au lendemain. Et une demande sans réponse rapide se refroidit vite.
+Vous êtes sur un chantier, les mains pleines, ou simplement débordé. Le téléphone sonne dans le vide, un formulaire rentre à 19 h, un texto reste sans réponse jusqu'au lendemain. Une demande sans réponse rapide se refroidit vite.
 
 Pour une PME de services, ça veut dire :
 - des appels manqués qui ne reviennent pas,
 - des prospects qu'on oublie de rappeler,
 - des infos importantes qu'on ne prend pas (adresse, type de job, urgence),
-- une charge administrative qui s'accumule le soir.
+- des suivis qui s'accumulent le soir.
 
 ## La solution
 
@@ -24,7 +24,7 @@ Un assistant qui s'occupe de la première réponse à votre place :
 - **Qualifie la demande** : pose les bonnes questions, comprend le besoin, identifie ce qui est urgent.
 - **Prend les infos importantes** : nom, coordonnées, type de service, disponibilités.
 - **Organise et dirige** : envoie la demande au bon endroit, propose un rendez-vous, vous signale les prospects prioritaires.
-- **Allège l'administratif** : moins de rappels à faire le soir, moins de suivis qui tombent entre les craques.
+- **Allège le suivi** : moins de rappels à faire le soir, moins de demandes qui tombent entre les craques.
 
 Votre équipe garde le contrôle — elle reçoit des demandes déjà qualifiées, pas du bruit.
 
@@ -50,7 +50,7 @@ entrepreneurs généraux · plomberie · toiture · CVC (HVAC) · nettoyage · p
 
 ## Prochaine étape
 
-Une démo de 30 minutes, sans engagement. On vous montre l'assistant répondre en direct et on identifie la première chose à automatiser.
+Une démo de 30 minutes, sans engagement. On vous montre l'assistant répondre en direct et on identifie le premier point à régler.
 
 **→ Réservez votre démo.**
 

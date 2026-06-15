@@ -17,8 +17,8 @@ Poser, écouter, noter :
 - Quand un client appelle et que vous êtes occupé, qu'est-ce qui arrive à l'appel ?
 - Dans une semaine occupée, combien de demandes vous pensez manquer ?
 - Qui rappelle les gens, et comment ?
-- Le soir et la fin de semaine, les demandes attendent à quand ?
-- Vous recevez vos demandes par où ? (téléphone, formulaire, textos, réseaux sociaux)
+- Le soir et la fin de semaine, les demandes attendent jusqu'à quand ?
+- Vos demandes rentrent par où ? (téléphone, formulaire, textos, réseaux sociaux)
 - Quand vous rappelez, quelle info vous manque souvent ?
 
 **But :** leur faire nommer eux-mêmes le coût des demandes manquées.
@@ -34,13 +34,13 @@ Montrer, dans l'ordre :
 
 ## 4. Transition
 - Pas de grille de prix.
-- « La mise en place est simple : on branche ça sur ce que vous avez déjà, on écrit les messages dans votre ton, vous validez, et ça roule. »
-- « On adapte à votre volume et je vous reviens avec une proposition claire. Pas de contrat compliqué. »
+- « La mise en place est simple : on se branche sur ce que vous avez déjà, on écrit les messages dans votre ton, vous validez, et ça roule. »
+- « On adapte à votre volume, sans contrat compliqué, et je vous reviens avec une proposition claire. »
 - Si on insiste sur le prix : « Ça dépend de vos canaux et de votre volume — je préfère vous donner un chiffre juste plutôt qu'un chiffre en l'air. C'est ce qu'on regarde ensuite. »
 
 ## 5. Closing
 - Récapituler, avec leurs mots, ce que ça réglerait.
-- Prochaine étape simple : « Je vous prépare une proposition simple pour commencer avec le point le plus utile : répondre aux demandes quand vous êtes occupés. »
+- Prochaine étape : « Je vous prépare une proposition simple pour commencer avec le point le plus utile : répondre aux demandes quand vous êtes occupés. »
 - Fixer la suite : « Je vous reviens pour [date]. Ça marche ? »
 
 ## Rappels de ton
