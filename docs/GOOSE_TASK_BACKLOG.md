@@ -134,12 +134,21 @@ Notes (2026-06-15, Claude via `goose-sales-copy-polisher`):
 
 Owner: Claude launch risk auditor + Enzo
 Priority: Medium
-Status: Not started
+Status: Done
 
 Acceptance:
-- P0/P1/P2/P3 risk list produced.
-- Admin/app public exposure decision documented.
-- Deploy/outreach blockers clear.
+- P0/P1/P2/P3 risk list produced. ✅ (`docs/LAUNCH_RISK_AUDIT_2026-06-15.md`)
+- Admin/app public exposure decision documented. ✅ (P0-1 + decision section — `/app` and `/admin` treated as internal-only until middleware gate + robots disallow)
+- Deploy/outreach blockers clear. ✅ (gated lists in §Deploy blockers and §Outreach blockers)
+
+Notes (2026-06-15, Claude via `goose-launch-risk-auditor` scope):
+- Read-only audit. No `src/` changes.
+- P0 risks: `/app`+`/admin` publicly reachable without auth; no `robots.txt`/`noindex`; mobile rendered QA still pending (TGS-005).
+- P1 risks: `/api/lead` has no rate limit; `LEAD_WEBHOOK_URL` unset → leads only in stdout; lead PII written to `console.log`; no data-handling note on `/demo`; `/demo` calendar mockup not labelled; no Turnstile.
+- Eight next-action issues drafted (TGS-009 through TGS-016) to move 20% → 40%.
+- `npm run lint` -> exit 0; `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes).
+- En attente vérification Enzo + arbitrage Max sur le gating `/app`+`/admin` avant de passer en Done.
+- Enzo/Hermes a ensuite implémenté le gating interne via `src/proxy.ts` et `src/app/robots.ts`: `/app` et `/admin` retournent 404 par défaut, `/robots.txt` désautorise `/app`, `/admin`, `/api`; `npm run lint` et `npm run build` restent verts.
 
 ## Sprint 02 — 20% → 40%: Public experience and lead flow
 

@@ -360,3 +360,56 @@ Notes:
 - No permanent deletion: old compliance plan was moved into `docs/archive/`.
 - No push, no deploy, no outreach, no spend, no secrets read.
 
+---
+
+## 2026-06-15 — Claude (TGS-008 Launch Risk Audit)
+
+Date/time: 2026-06-15
+Agent: Claude (Claude Code), `goose-launch-risk-auditor` scope
+Branch: `goose-ai-receptionist-realign`
+Linear/GitHub: TGS-008 (local backlog)
+Status: needs-review
+Scope: Sprint 01 TGS-008 — read-only audit des risques de lancement (wedge Réceptionniste IA). Produit la liste P0/P1/P2/P3, la décision d'exposition publique `/app`+`/admin`, les blockers de deploy/outreach, les notes sécurité/vie privée et les actions concrètes pour passer 20% → 40%.
+Files touched:
+- `docs/LAUNCH_RISK_AUDIT_2026-06-15.md` (new)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-008 -> Status: Review + notes)
+- `AGENT_WORKLOG.md` (cette entrée)
+Tests:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes)
+- Aucune modification de `src/`, config ou package.
+Findings clés:
+- P0 : `/app/*` et `/admin` publiquement atteignables sans auth (pas de `middleware.ts`, pas de `robots.txt`, pas de `noindex`) — contiennent des données mock (« Clinique Luma », « MRR 2 360 $ »). Décision : traiter comme strictement interne jusqu'au gate middleware + robots disallow. Mobile rendered QA TGS-005 toujours pending.
+- P1 : `/api/lead` sans rate limit ; `LEAD_WEBHOOK_URL` non défini = leads en stdout seulement ; `console.log("[lead]", JSON.stringify(lead))` écrit la PII brute ; pas de mention de traitement de données près du consentement ; calendrier `/demo` non étiqueté comme mockup ; pas de Turnstile.
+- P2 : hero `/receptionniste-ia` sans `DemoDashboard` ; `.cta-band` sans fond ; sales kit FR encore en attente lecture Max ; mock data sectorisée « clinique » ; `/services`+`/solutions`+`/a-propos` hors scope QA actuel.
+- 8 next-actions issue-sized rédigées (TGS-009 → TGS-016) avec scope et ordre.
+Notes:
+- Pas de push, pas de deploy, pas d'outreach, pas de spend, pas de secrets lus.
+- En attente vérification Enzo + arbitrage Max sur la stratégie de gating `/app`+`/admin` (middleware basic-auth vs route group dev-only) avant TGS-008 Done.
+
+---
+
+## 2026-06-15 — Claude + Enzo/Hermes (TGS-008 launch risk + P0 gate)
+
+Date/time: 2026-06-15
+Agent: Claude Code via `goose-launch-risk-auditor`, then Enzo/Hermes implementation
+Branch: `goose-ai-receptionist-realign`
+Status: done — P0-1/P0-2 closed locally, no push/deploy
+Scope: Produced launch risk audit and immediately fixed the highest-risk internal route exposure.
+Files touched:
+- `docs/LAUNCH_RISK_AUDIT_2026-06-15.md` (P0/P1/P2/P3 audit + Enzo addendum)
+- `src/proxy.ts` (gates `/app/*` and `/admin/*` behind internal preview env/basic auth; default 404)
+- `src/app/robots.ts` (disallows `/app`, `/admin`, `/api`)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-008 Done)
+- `AGENT_WORKLOG.md` (this entry)
+Tests:
+- Dev server `/` -> 200
+- `/app` -> 404
+- `/admin` -> 404
+- `/robots.txt` -> 200 with expected disallow rules
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 22/22 routes; Proxy enabled)
+Notes:
+- Remaining P0: mobile rendered QA for public pages (TGS-005) still needs a real mobile/headless viewport pass.
+- No push, no deploy, no outreach, no spend.
+
