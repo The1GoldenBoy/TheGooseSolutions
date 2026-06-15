@@ -128,7 +128,7 @@ Notes (2026-06-15, Claude via `goose-sales-copy-polisher`):
 - `npm run lint` -> exit 0; `npm run build` -> exit 0 (21/21 routes, Next.js 16.2.6).
 - Aucune modification de `src/`, config ou package.
 - Versions EN laissées intactes (miroir interne, FR reste la version de travail).
-- En attente lecture/validation Enzo + Max avant Done.
+- Enzo/Hermes reviewed the FR sales kit after Claude polish and moved TGS-007 to Done; Max can still adjust voice before external outreach.
 
 ### TGS-008 — Launch risk audit
 
@@ -142,8 +142,8 @@ Acceptance:
 - Deploy/outreach blockers clear. ✅ (gated lists in §Deploy blockers and §Outreach blockers)
 
 Notes (2026-06-15, Claude via `goose-launch-risk-auditor` scope):
-- Read-only audit. No `src/` changes.
-- P0 risks: `/app`+`/admin` publicly reachable without auth; no `robots.txt`/`noindex`; mobile rendered QA still pending (TGS-005).
+- Claude produced the initial read-only audit; Enzo/Hermes then implemented the highest-risk P0 gate in `src/proxy.ts` + `src/app/robots.ts`.
+- Remaining P0 risk: mobile rendered QA still pending (TGS-005).
 - P1 risks: `/api/lead` has no rate limit; `LEAD_WEBHOOK_URL` unset → leads only in stdout; lead PII written to `console.log`; no data-handling note on `/demo`; `/demo` calendar mockup not labelled; no Turnstile.
 - Eight next-action issues drafted (TGS-009 through TGS-016) to move 20% → 40%.
 - `npm run lint` -> exit 0; `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes).
