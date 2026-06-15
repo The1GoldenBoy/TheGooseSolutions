@@ -174,3 +174,160 @@ Tests:
 - POST /api/lead -> 200 (verifie au tour precedent)
 Note: angle publicitaire agressif ("c est votre concurrent qui le prend") garde en reserve pour pubs, hors site.
 Toujours pas de commit (attente accord Enzo).
+
+---
+
+## 2026-06-14 — Enzo/Hermes (workflow OS + Claude optimization)
+
+Date/time: 2026-06-14
+Agent: Enzo/Hermes
+Branch: `goose-ai-receptionist-realign`
+GitHub: created issues #2-#6 in `The1GoldenBoy/TheGooseSolutions`
+Status: done — workflow foundation installed; repo still uncommitted/dirty
+Scope: Optimized the Goose autonomous workflow so Enzo can coordinate Claude/Codex/GPT more efficiently toward Max's true 100% client-ready completion scale.
+Files touched / expected:
+- `docs/AI_WORKFLOW_OPERATING_SYSTEM.md` — created full 10%→100% operating plan, agent lanes, Claude prompt template, and acceptance criteria.
+- `docs/CLAUDE_CODE_OPTIMIZATION_PLAYBOOK.md` — created verified Claude Code/Ultra workflow playbook: effort modes, agents, ultrareview, MCP, commands, settings.
+- `docs/GOOSE_TASK_BACKLOG.md` — created local backlog for Sprint 01 and future completion bands.
+- `.claude/agents/goose-visual-qa.md` — created premium visual QA subagent.
+- `.claude/agents/goose-code-quality-reviewer.md` — created code/launch quality reviewer.
+- `.claude/agents/goose-sales-copy-polisher.md` — created French-first sales copy reviewer.
+- `.claude/agents/goose-launch-risk-auditor.md` — created launch/risk auditor.
+- `.claude/commands/goose-night-sprint.md` — created reusable autonomous Goose sprint command.
+- `.claude/commands/goose-prelaunch-audit.md` — created repeatable prelaunch audit command.
+- `.claude/commands/goose-repo-stabilize.md` — created repeatable dirty-tree classification command.
+- `.claude/commands/goose-sales-pack.md` — created repeatable FR sales kit polish command.
+- `.claude/settings.json` — created safe project permission envelope: allow read/edit/build checks; ask for commit/Vercel/GitHub issue/PR; deny push/prod deploy/rm -rf/sudo/env reads.
+- `CLAUDE.md` — updated active wedge from old Québec Compliance Audit to Réceptionniste IA / appels manqués for Québec SMBs.
+Verification:
+- `claude --version` -> 2.1.150.
+- `claude --help` verified supported effort modes: low, medium, high, xhigh, max.
+- `claude -p 'Reply exactly: ok' --effort ultracode --max-turns 1` -> rejected; `ultracode` is not a valid local effort mode.
+- `claude -p 'Reply exactly: ok' --effort max --max-turns 1` -> ok.
+- `claude ultrareview --help` exists: cloud-hosted multi-agent review command.
+- GitHub auth/repo access verified; Vercel account detected; Linear API works but no Goose-specific Linear team found, so GitHub issues/local backlog used for now.
+- `npm run lint` -> OK.
+- `npm run build` -> OK; Next.js 16.2.6 generated 21/21 routes.
+Notes:
+- Official Max completion baseline is now 10% real business completion, not local demo-readiness.
+- Next target: 20% once dirty repo is classified and core workflow changes are reviewed/committed locally if Max approves.
+
+---
+
+## 2026-06-14 — Enzo/Hermes (repo stabilization pass)
+
+Date/time: 2026-06-14
+Agent: Enzo/Hermes + Claude `goose-integration-steward` review
+Branch: `goose-ai-receptionist-realign`
+GitHub: commented progress on issue #5
+Status: in-progress — safe stabilization commits made, larger workflow commit pending review
+Scope: Reduce repo risk before assigning more agents.
+Actions:
+- Ran Claude read-only integration review to classify dirty/untracked files and recommend commit groups.
+- Committed GitHub coordination templates locally: `41468fc chore(github): add agent task templates`.
+- Added `.gitignore` protections for `Empire OS Import/`, one-shot old prompts, and heavy local visual PNGs; committed locally: `2d8974b chore(repo): ignore local imports and heavy scratch assets`.
+- Confirmed no push/deploy/outreach.
+Remaining:
+- Commit workflow OS group after final review.
+- Resolve old Québec Compliance docs vs active Réceptionniste IA wedge before committing strategy docs.
+- Decide long-term storage for visual PNG assets: Git LFS/CDN/local-only.
+
+---
+
+## 2026-06-15 — Claude (TGS-004 repo stabilization inventory)
+
+Date/time: 2026-06-15
+Agent: Claude (Claude Code)
+Branch: `goose-ai-receptionist-realign`
+Linear/GitHub: TGS-004 (local backlog)
+Status: needs-review
+Scope: Sprint 01 TGS-004 — classified dirty/untracked tree (4 modified + 14 untracked) into keep / commit later / archive / needs review with rationale and suggested commit groups. No permanent deletion; `tsconfig.json` flagged as accidental newline regression to revert, not work to discard.
+Files touched:
+- `docs/REPO_STABILIZATION_INVENTORY.md` (new)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-004 → Status: Review)
+- `AGENT_WORKLOG.md` (this entry)
+Tests:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes)
+- Verification re-run by Enzo/Hermes after this pass.
+Notes:
+- No push, no deploy, no outreach, no spend.
+- Décisions de commit/archive laissées à Enzo/Max : groupe B (docs Québec Compliance vs wedge Réceptionniste IA actif) doit être tranché avant tout commit de stratégie.
+- `.claude/settings.json` et `.claude/launch.json` à auditer pour absence de secret avant tracking.
+
+---
+
+## 2026-06-15 — Claude (TGS-005 Public Page QA)
+
+Date/time: 2026-06-15
+Agent: Claude (Claude Code)
+Branch: `goose-ai-receptionist-realign`
+Linear/GitHub: TGS-005 (local backlog)
+Status: needs-review
+Scope: Sprint 01 TGS-005 — QA des pages publiques (`/`, `/receptionniste-ia`, `/demo`, `/tarifs`) par inspection source + checklist route-par-route, risques (P0–P2), commandes locales de vérif visuelle (dev server, curl `/api/lead`, Playwright optionnel, check overflow horizontal), et jugement contre les critères d'acceptation.
+Files touched:
+- `docs/PUBLIC_PAGE_QA_2026-06-15.md` (new)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-005 → Status: Review + note de la passe)
+- `AGENT_WORKLOG.md` (cette entrée)
+Tests:
+- `npm run lint` -> exit 0 (Claude, cette passe)
+- `npm run build` -> exit 0, 21/21 routes Next.js 16.2.6 (Claude, cette passe; cohérent avec la dernière vérif Enzo)
+- POST `/api/lead` non re-testé cette passe (commandes documentées dans le QA doc; smoke OK lors des passes Claude 2026-06-13/14).
+Notes:
+- Aucune modification de `src/`, package, config ou styling — uniquement docs + worklog selon scope TGS-005.
+- Source QA complète; **rendered visual verification (browser/Playwright desktop+mobile) reste à exécuter sur la branche courante avant de passer TGS-005 en Done.**
+- Risques signalés (hors scope cette tâche, à arbitrer par Enzo/Max) : hero `/receptionniste-ia` sans `DemoDashboard` -> colonne droite possiblement vide; calendrier+pills `/demo` sont des mockups non fonctionnels; `.cta-band` sans fond peut lire comme un séparateur sur le beige.
+- Pas de push, pas de deploy, pas d'outreach, pas de spend.
+
+---
+
+## 2026-06-15 — Enzo/Hermes verification (TGS-004/TGS-005)
+
+Date/time: 2026-06-15
+Agent: Enzo/Hermes
+Branch: `goose-ai-receptionist-realign`
+Status: verification complete — TGS-004 Review, TGS-005 Review
+Scope: Verified Claude Code work for Sprint 01 repo stabilization inventory and public page QA. Stayed strictly inside The Goose Solutions repo.
+Files touched:
+- `docs/PUBLIC_PAGE_QA_2026-06-15.md` (desktop/API verification addendum)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-005 notes updated with Enzo verification)
+Tests / checks:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes)
+- Browser desktop checks at `http://127.0.0.1:3210` for `/`, `/receptionniste-ia`, `/demo`, `/tarifs`: no horizontal overflow; warm beige/taupe/espresso direction confirmed; no Loi 25/patients/hard-pricing residue on audited public pages.
+- `/api/lead`: valid payload with `courriel` + `consent:true` -> 200 `{ok:true}`; invalid payload -> 400 `{ok:false,error:"missing_fields"}`.
+Notes:
+- `.claude/settings.json` and `.claude/launch.json` were read by Enzo and contain no secrets.
+- TGS-005 remains Review, not Done, because mobile rendered verification still needs a real mobile/headless viewport pass. Terminal environment has no Playwright package or Chromium/Chrome binary available.
+- No push, no deploy, no outreach, no spend.
+
+---
+
+## 2026-06-15 — Enzo/Hermes + Claude (TGS-004 stabilization + TGS-006 lead QA)
+
+Date/time: 2026-06-15
+Agent: Claude Code coordinated by Enzo/Hermes
+Branch: `goose-ai-receptionist-realign`
+Status: done — verified locally, no push/deploy
+Scope: Continued Goose Sprint 01 after Max approval. Stabilized strategy docs around the active Réceptionniste IA wedge and completed TGS-006 lead capture QA with narrow API/form hardening.
+Files touched:
+- `.gitignore` (keeps `EMPIRE_OS_POINTER.md` local-only)
+- `docs/business-plan.md`, `docs/roadmap.md`, `docs/OPERATIONS_IMPROVEMENT_BRIEF.md` (active wedge aligned to Réceptionniste IA)
+- `docs/archive/QUEBEC_COMPLIANCE_AUDIT_PLAN.md` (old compliance wedge preserved as inactive historical reference)
+- `src/app/api/lead/route.ts` (allowlist, validation, length limits, honeypot handling)
+- `src/components/demo-form.tsx` (hidden honeypot field)
+- `docs/LEAD_CAPTURE_QA_2026-06-15.md`
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-006 Done)
+Tests:
+- Dev server `/demo` readiness -> 200
+- `/api/lead` valid payload -> 200 `{ok:true}`
+- `/api/lead` missing consent -> 400 `missing_consent`
+- `/api/lead` invalid email -> 400 `invalid_email`
+- `/api/lead` honeypot filled -> silent 200 `{ok:true}`
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 21/21 routes)
+Notes:
+- Claude run hit max-turns after making partial code changes; Enzo finished the docs/backlog/test verification manually.
+- No permanent deletion: old compliance plan was moved into `docs/archive/`.
+- No push, no deploy, no outreach, no spend, no secrets read.
+

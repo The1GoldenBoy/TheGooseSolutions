@@ -1,0 +1,150 @@
+# The Goose Solutions — Task Backlog
+
+_Source: local repo until Goose-specific Linear team/project exists._
+
+## Active completion target
+
+Current official completion: **10%**
+Next target: **20%**
+
+## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
+
+### TGS-001 — Verify AI/tooling capabilities
+
+Owner: Enzo
+Priority: High
+Status: In progress
+
+Acceptance:
+- Claude local version checked.
+- Effort modes checked.
+- `ultracode` claim verified, not guessed.
+- GitHub, Vercel, Linear availability checked.
+- Limitations documented.
+
+### TGS-002 — Install Claude project agents
+
+Owner: Enzo
+Priority: High
+Status: In progress
+
+Acceptance:
+- Visual QA agent exists.
+- Code quality reviewer exists.
+- Sales copy polisher exists.
+- Launch risk auditor exists.
+- Claude command for night sprint exists.
+
+### TGS-003 — Align Claude project memory to current wedge
+
+Owner: Enzo
+Priority: High
+Status: In progress
+
+Acceptance:
+- `CLAUDE.md` says Réceptionniste IA / appels manqués is the current wedge.
+- Old Québec Compliance context is not treated as active product direction unless explicitly revived.
+
+### TGS-004 — Repo stabilization inventory
+
+Owner: Enzo → Claude review pass 2026-06-15
+Priority: High
+Status: Done
+
+Acceptance:
+- Dirty/untracked files classified into: keep, commit later, archive, review. ✅ (`docs/REPO_STABILIZATION_INVENTORY.md`, 2026-06-15)
+- No permanent deletion. ✅
+- Build/lint pass after classification. ✅ (`npm run lint` exit 0; `npm run build` exit 0, 21/21 routes — 2026-06-15)
+
+Completion notes:
+- `.claude/settings.json` + `.claude/launch.json` audited by Enzo/Hermes: no secrets.
+- Old Québec Compliance wedge preserved as historical/inactive reference under `docs/archive/QUEBEC_COMPLIANCE_AUDIT_PLAN.md`.
+- Active strategy docs realigned to Réceptionniste IA / appels manqués.
+- Governance and Claude agent/command groups committed locally on `goose-ai-receptionist-realign`; no push/deploy/outreach.
+
+### TGS-005 — Public page QA
+
+Owner: Claude visual QA + Enzo verification
+Priority: High
+Status: Review
+
+Scope:
+- `/`
+- `/receptionniste-ia`
+- `/demo`
+- `/tarifs`
+
+Acceptance:
+- Mobile/desktop reviewed.
+- No obvious broken layout.
+- CTA path is clear.
+- Warm beige premium direction respected.
+
+Notes (2026-06-15, Claude):
+- Source QA complete + desktop rendered verification complete — voir `docs/PUBLIC_PAGE_QA_2026-06-15.md` (checklist route-par-route, risques P0–P2, commandes de vérif visuelle locale, jugement vs critères, addendum Enzo desktop/API).
+- `npm run lint` exit 0 et `npm run build` exit 0 (21/21 routes) — ré-exécutés par Enzo/Hermes après les passes Claude.
+- `/api/lead` smoke test Enzo: payload valide (`courriel` + `consent:true`) -> `200 {"ok":true}`; payload invalide -> `400 {"ok":false,"error":"missing_fields"}`.
+- **Rendered mobile verification reste à faire avant de passer en Done.** Le rendu desktop actuel est OK sur `/`, `/receptionniste-ia`, `/demo`, `/tarifs`; Playwright/Chromium n’est pas disponible côté terminal pour finir le mobile dans cette passe.
+
+### TGS-006 — Lead capture QA
+
+Owner: Claude code quality + Enzo verification
+Priority: High
+Status: Done
+
+Acceptance:
+- `/api/lead` behavior tested locally. ✅ (`docs/LEAD_CAPTURE_QA_2026-06-15.md`)
+- Form failures handled gracefully. ✅
+- No secrets exposed. ✅
+- Basic anti-spam/validation assessed. ✅
+
+Changes / evidence (2026-06-15):
+- Added API-side allowlist, field length limits, control-character stripping, email validation, required `prenom`/`nom`/`courriel`/`consent`, and honeypot handling.
+- Added hidden `hp_company` honeypot field to the demo form payload.
+- Enzo/Hermes endpoint tests: valid -> `200 {"ok":true}`; missing consent -> `400 missing_consent`; invalid email -> `400 invalid_email`; honeypot -> silent `200 {"ok":true}`.
+- `npm run lint` and `npm run build` passed after changes.
+
+### TGS-007 — French sales kit polish
+
+Owner: Claude sales copy polisher + Enzo final review
+Priority: Medium
+Status: Not started
+
+Scope:
+- one-pager FR
+- demo script FR
+- objections FR
+- follow-up FR
+- cheat sheet FR
+
+Acceptance:
+- Clear Québec SMB tone.
+- No hype or risky claims.
+- Ready for Max to read before demo.
+
+### TGS-008 — Launch risk audit
+
+Owner: Claude launch risk auditor + Enzo
+Priority: Medium
+Status: Not started
+
+Acceptance:
+- P0/P1/P2/P3 risk list produced.
+- Admin/app public exposure decision documented.
+- Deploy/outreach blockers clear.
+
+## Sprint 02 — 20% → 40%: Public experience and lead flow
+
+Planned after Sprint 01 is verified.
+
+## Sprint 03 — 40% → 60%: Sales and delivery system
+
+Planned after Sprint 02 is verified.
+
+## Sprint 04 — 60% → 80%: Launch readiness
+
+Planned after Sprint 03 is verified.
+
+## Sprint 05 — 80% → 100%: Max-approved deploy/outreach/client readiness
+
+Requires Max approval for public/external actions.
