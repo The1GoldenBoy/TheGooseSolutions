@@ -1,0 +1,93 @@
+name: Agent-coordinated task
+
+description: Use this when creating a GitHub issue for Codex, Claude, or Enzo work.
+
+title: "[TGS] "
+
+labels: ["agent-task"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use Linear as the source of truth when possible. Link the Linear issue below.
+
+  - type: input
+    id: linear
+    attributes:
+      label: Linear issue
+      description: Linear ID or URL, if available.
+      placeholder: TGS-123 or https://linear.app/...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owner / agent
+      options:
+        - Codex
+        - Claude
+        - Enzo
+        - Max
+        - Unassigned
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Outcome
+      description: What should be true when this is done?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: What is included? What is explicitly out of scope?
+    validations:
+      required: true
+
+  - type: textarea
+    id: files
+    attributes:
+      label: Files / areas likely touched
+      placeholder: app/page.tsx, components/*, package.json, etc.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      value: |
+        - [ ] 
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: testplan
+    attributes:
+      label: Test plan
+      value: |
+        - [ ] npm run lint
+        - [ ] npm run typecheck
+        - [ ] npm run build
+        - [ ] Manual QA:
+    validations:
+      required: true
+
+  - type: textarea
+    id: safety
+    attributes:
+      label: Safety / coordination notes
+      value: |
+        - Do not work directly on main.
+        - Do not overwrite another agent's branch.
+        - Do not permanently delete files; use managed backup/quarantine.
+    validations:
+      required: true
