@@ -14,6 +14,7 @@ const initial = {
   secteur: "",
   objectif: "",
   message: "",
+  hp_company: "",
   consent: false
 };
 
@@ -63,6 +64,15 @@ export function DemoForm() {
 
   return (
     <form className="form-card" onSubmit={onSubmit}>
+      <label aria-hidden="true" style={{ display: "none" }}>
+        <span>Entreprise secondaire</span>
+        <input
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.hp_company}
+          onChange={update("hp_company")}
+        />
+      </label>
       <div className="form-grid">
         <label>
           <span className="field-label">Prénom</span>
