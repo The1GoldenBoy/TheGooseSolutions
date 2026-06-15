@@ -15,6 +15,7 @@ pnpm-debug.log*
 Empire OS Import/
 CLAUDE_REQUEST_QUEBEC_COMPLIANCE.md
 CODEX_RESTART_PROMPT.md
+EMPIRE_OS_POINTER.md
 
 # Large local visual assets — decide Git LFS/CDN before tracking
 public/the-goose-solutions/*.png
