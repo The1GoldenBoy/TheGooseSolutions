@@ -13,37 +13,37 @@ Next target: **20%**
 
 Owner: Enzo
 Priority: High
-Status: In progress
+Status: Done
 
 Acceptance:
-- Claude local version checked.
-- Effort modes checked.
-- `ultracode` claim verified, not guessed.
-- GitHub, Vercel, Linear availability checked.
-- Limitations documented.
+- Claude local version checked. ✅ (`claude --version` -> 2.1.150)
+- Effort modes checked. ✅ (low/medium/high/xhigh/max)
+- `ultracode` claim verified, not guessed. ✅ (`ultracode` rejected locally; `max` works)
+- GitHub, Vercel, Linear availability checked. ✅
+- Limitations documented. ✅ (`docs/CLAUDE_CODE_OPTIMIZATION_PLAYBOOK.md`, worklog)
 
 ### TGS-002 — Install Claude project agents
 
 Owner: Enzo
 Priority: High
-Status: In progress
+Status: Done
 
 Acceptance:
-- Visual QA agent exists.
-- Code quality reviewer exists.
-- Sales copy polisher exists.
-- Launch risk auditor exists.
-- Claude command for night sprint exists.
+- Visual QA agent exists. ✅ (`.claude/agents/goose-visual-qa.md`)
+- Code quality reviewer exists. ✅ (`.claude/agents/goose-code-quality-reviewer.md`)
+- Sales copy polisher exists. ✅ (`.claude/agents/goose-sales-copy-polisher.md`)
+- Launch risk auditor exists. ✅ (`.claude/agents/goose-launch-risk-auditor.md`)
+- Claude command for night sprint exists. ✅ (`.claude/commands/goose-night-sprint.md`)
 
 ### TGS-003 — Align Claude project memory to current wedge
 
 Owner: Enzo
 Priority: High
-Status: In progress
+Status: Done
 
 Acceptance:
-- `CLAUDE.md` says Réceptionniste IA / appels manqués is the current wedge.
-- Old Québec Compliance context is not treated as active product direction unless explicitly revived.
+- `CLAUDE.md` says Réceptionniste IA / appels manqués is the current wedge. ✅
+- Old Québec Compliance context is not treated as active product direction unless explicitly revived. ✅ (archived under `docs/archive/`)
 
 ### TGS-004 — Repo stabilization inventory
 
