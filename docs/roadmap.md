@@ -10,6 +10,25 @@
 - Prospecter 50 entreprises.
 - Préparer scripts de démo par industrie.
 
+### Focus stratégique actuel — Réceptionniste IA / appels manqués
+
+Max a recentré The Goose Solutions sur l’offre **Réceptionniste IA** pour les PME québécoises qui perdent des opportunités faute de réponse rapide.
+
+Pendant les 30 premiers jours, traiter ce wedge comme l’expérience B2B principale:
+
+- Finaliser l’ICP: cliniques privées, medspas, services à domicile et PME de rendez-vous.
+- Vérifier les pages publiques: accueil, réceptionniste IA, démo, forfaits.
+- Tester et sécuriser la capture de leads `/api/lead`.
+- Préparer le kit de vente français: one-pager, script démo, objections, suivi.
+- Brancher ensuite le webhook/CRM seulement après validation humaine.
+- Valider avec quelques démos approuvées par Max; aucun outreach automatique sans feu vert.
+
+Ancien wedge archivé:
+
+```text
+docs/archive/QUEBEC_COMPLIANCE_AUDIT_PLAN.md
+```
+
 ## Jours 31-60
 
 - Signer 2 à 5 clients pilotes.

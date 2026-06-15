@@ -40,6 +40,26 @@ Premium mais accessible. Élégant mais chaleureux. Professionnel mais humain. L
 
 Un système IA clé en main qui répond aux prospects, qualifie les demandes, automatise les suivis et aide à réserver plus de rendez-vous.
 
+## Wedge prioritaire actuel
+
+**Réceptionniste IA / appels manqués pour PME québécoises**
+
+Un système IA clé en main qui répond rapidement aux appels manqués, messages web, textos et formulaires, qualifie les demandes, relance les prospects et amène les conversations vers un rendez-vous.
+
+Positionnement prudent:
+
+> Assistant de réponse et de suivi pour réduire les occasions perdues. Ce n’est pas une garantie de revenus et les résultats dépendent du volume, du secteur et de la qualité du suivi.
+
+Pourquoi ce wedge est prioritaire maintenant:
+
+- Douleur directe et facile à comprendre: appels manqués = occasions perdues.
+- Démonstration simple en 30 minutes.
+- Offre utile pour cliniques, medspas, services à domicile et PME de rendez-vous.
+- Livraison productisée possible sans devenir une agence IA générique.
+- Peut évoluer vers relances, rappels, avis Google, CRM et automatisations récurrentes.
+
+Note historique: l’ancien plan **Québec Compliance Readiness Audit** est conservé comme référence inactive dans `docs/archive/QUEBEC_COMPLIANCE_AUDIT_PLAN.md`.
+
 Livrables:
 
 - Audit initial
