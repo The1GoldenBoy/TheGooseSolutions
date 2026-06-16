@@ -117,8 +117,8 @@ export function DemoForm() {
           <span className="field-label">Secteur</span>
           <select value={form.secteur} onChange={update("secteur")}>
             <option value="">Choisir un secteur</option>
-            <option>Clinique</option>
-            <option>Medspa / esthétique</option>
+            <option>Commerce local</option>
+            <option>Services à rendez-vous</option>
             <option>Services à domicile</option>
             <option>Immobilier</option>
             <option>Cabinet professionnel</option>

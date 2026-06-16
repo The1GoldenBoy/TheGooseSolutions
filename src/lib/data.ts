@@ -70,7 +70,7 @@ export const sectors = [
     result: "Plus de rendez-vous, moins d’appels manqués."
   },
   {
-    title: "Cliniques et bien-être",
+    title: "Services à rendez-vous",
     challenge: "Clients exigeants, planning chargé.",
     automation: "Réponse 24/7, préqualification, rappels automatiques.",
     result: "Meilleure expérience client, moins d’annulations."
@@ -156,11 +156,11 @@ export const clientStats = [
 export const conversations = [
   {
     name: "Marie Tremblay",
-    company: "Clinique Luma",
+    company: "Commerce Luma",
     channel: "Site web",
     status: "Nouveau",
     priority: "Élevé",
-    need: "Consultation bien-être",
+    need: "Demande de service",
     last: "il y a 8 min"
   },
   {
@@ -193,7 +193,7 @@ export const conversations = [
 ];
 
 export const leads = [
-  ["Marie Tremblay", "Clinique Luma", "Site web", "Consultation bien-être", "88", "Nouveau", "8 min", "Répondre maintenant"],
+  ["Marie Tremblay", "Commerce Luma", "Site web", "Demande de service", "88", "Nouveau", "8 min", "Répondre maintenant"],
   ["David Caron", "Toiture Nord", "SMS", "Estimation toiture", "76", "Qualifié", "24 min", "Proposer un rendez-vous"],
   ["Sophie Lavoie", "Lavoie Immobilier", "Instagram", "Achat condo", "81", "Rendez-vous proposé", "41 min", "Confirmer disponibilité"],
   ["Marc Gagnon", "Garage Central", "Courriel", "Entretien véhicule", "54", "Contacté", "hier", "Relancer demain"],
@@ -220,7 +220,7 @@ export const automations = [
 ] as const;
 
 export const appointments = [
-  ["Lun 9:30", "Clinique Luma", "Démo automatisation", "Confirmé"],
+  ["Lun 9:30", "Commerce Luma", "Démo automatisation", "Confirmé"],
   ["Mar 13:00", "Toiture Nord", "Qualification besoin", "Rappel envoyé"],
   ["Mer 10:15", "Spa Boréal", "Présentation Growth", "À confirmer"],
   ["Jeu 15:45", "Garage Central", "Suivi avis", "Confirmé"]
@@ -242,15 +242,15 @@ export const integrations = [
 ];
 
 export const adminClients = [
-  ["Clinique Luma", "Goose Growth", "En installation", "Santé forte", "790 $", "Connecter Google Calendar"],
-  ["Toiture Nord", "Goose Starter", "Live", "À surveiller", "390 $", "Optimiser relances"],
-  ["Spa Boréal", "Goose Growth", "Live", "Santé forte", "790 $", "Proposer avis avancés"],
-  ["Garage Central", "Goose Starter", "Pilote", "Risque faible", "390 $", "Finaliser FAQ"]
+  ["Commerce Luma", "Goose Growth", "En installation", "Demande forte", "Sur mesure", "Connecter Google Calendar"],
+  ["Toiture Nord", "Goose Starter", "Live", "À surveiller", "Sur mesure", "Optimiser relances"],
+  ["Spa Boréal", "Goose Growth", "Live", "Demande forte", "Sur mesure", "Proposer avis avancés"],
+  ["Garage Central", "Goose Starter", "Pilote", "Risque faible", "Sur mesure", "Finaliser FAQ"]
 ] as const;
 
 export const adminTemplates = [
   ["Services à domicile", "Réponse rapide + estimation + rappel", "Starter/Growth"],
-  ["Clinique", "Préqualification + rappel RDV + avis", "Growth"],
+  ["Services à rendez-vous", "Préqualification + rappel RDV + avis", "Growth"],
   ["Immobilier", "Lead scoring + suivi acheteur/vendeur", "Growth/Scale"],
   ["Cabinet professionnel", "FAQ + rendez-vous + documents", "Starter/Growth"]
 ] as const;
@@ -258,7 +258,7 @@ export const adminTemplates = [
 // --- Offre signature : Réceptionniste IA / appels manqués ---
 // Copy de première passe — optimisée ensuite via le tournoi de copy.
 export const offer = {
-  eyebrow: "Pour cliniques, medspas et services à domicile au Québec",
+  eyebrow: "Pour PME locales et services à rendez-vous au Québec",
   headline: "Chaque appel manqué peut devenir une occasion perdue.",
   subhead:
     "Goose répond à chaque appel manqué, message et formulaire en moins de 60 secondes — 24/7, même quand votre équipe est occupée.",

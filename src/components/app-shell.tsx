@@ -51,7 +51,7 @@ export function AppShell({
         <header className="app-header">
           <div>
             <p className="eyebrow">{admin ? "Portail admin interne" : "Portail client"}</p>
-            <strong>{admin ? "The Goose Solutions HQ" : "Clinique Luma"}</strong>
+            <strong>{admin ? "The Goose Solutions HQ" : "Commerce Luma"}</strong>
           </div>
           <div className="app-actions">
             <input aria-label="Recherche" placeholder="Rechercher..." />

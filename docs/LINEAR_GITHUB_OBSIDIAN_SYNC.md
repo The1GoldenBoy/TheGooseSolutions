@@ -10,9 +10,27 @@ _Status: working sync ledger; Linear remains primary_
 - GitHub repo: `The1GoldenBoy/TheGooseSolutions` — https://github.com/The1GoldenBoy/TheGooseSolutions
 - Git remote: `git@github.com:The1GoldenBoy/TheGooseSolutions.git`.
 - Obsidian/OpenClawMemory Goose memory folder: `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/`.
-- Active branch at this sync: `enzo/THE-41-goose-os-sync`.
+- Active branch at this sync: `claude/THE-43-receptionniste-hero-visual`.
 
 ## Active / recent Goose Linear issues
+
+### THE-43 — [APP] Réceptionniste IA hero visual completion
+
+- Linear: https://linear.app/the-goose-solutions/issue/THE-43/app-receptionniste-ia-hero-visual-completion
+- Owner: Enzo/Hermes orchestrator + Claude Code implementation.
+- Branch: `claude/THE-43-receptionniste-hero-visual`
+- GitHub PR: none; no push without Max approval.
+- Scope: fill `/receptionniste-ia` hero visual column with the existing dashboard mock; neutralize old clinic/medspa/hard-price mock copy across source so Goose stays on the PME/receptionist wedge.
+- Proof: source changes, local render QA, screenshots in `/tmp/goose-the43-qa/`.
+- Local commit: `feat: complete receptionist hero visual` (current local commit).
+- Status: In Review after local commit + verification; Linear comment pending.
+
+### THE-44 — duplicate sub-scope canceled
+
+- Linear: https://linear.app/the-goose-solutions/issue/THE-44/goose-app-readiness-neutralize-sector-examples-for-receptionniste-ia
+- Status: Canceled as duplicate/sub-scope of THE-43.
+- Note: Claude created this during THE-43 work; Enzo canceled it and folded the needed neutralization into THE-43 to avoid parallel workstream confusion.
+
 
 ### THE-41 — [GOOSE OS] Linear GitHub Obsidian coordination hub
 

@@ -77,7 +77,7 @@ export default function AdminPage() {
         <article className="panel">
           <h3>Opportunités d’upsell</h3>
           <div className="list">
-            {["Spa Boréal: avis avancés", "Toiture Nord: Growth", "Clinique Luma: intégration SMS"].map((item) => (
+            {["Spa Boréal: avis avancés", "Toiture Nord: Growth", "Commerce Luma: intégration SMS"].map((item) => (
               <div className="list-row" key={item}>
                 <strong>{item}</strong>
                 <StatusBadge>Prioritaire</StatusBadge>

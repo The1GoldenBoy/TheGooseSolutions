@@ -1,5 +1,6 @@
 import Link from "next/link";
 import {
+  DemoDashboard,
   FaqList,
   Footer,
   GooseMascot,
@@ -40,6 +41,7 @@ export default function ReceptionistPage() {
           </div>
           <div className="hero-visual">
             <GooseMascot />
+            <DemoDashboard />
           </div>
         </section>
 

@@ -1,7 +1,7 @@
 import { AppShell, StatCard, StatusBadge } from "@/components/app-shell";
 
 const reviews = [
-  ["Clinique Luma", "5.0", "Google", "Réponse suggérée prête"],
+  ["Commerce Luma", "5.0", "Google", "Réponse suggérée prête"],
   ["Spa Boréal", "4.8", "Google", "Demande envoyée"],
   ["Garage Central", "4.6", "Facebook", "À répondre"],
   ["Toiture Nord", "4.9", "Google", "Publié"]

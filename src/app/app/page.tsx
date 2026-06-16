@@ -6,7 +6,7 @@ export default function ClientDashboardPage() {
   return (
     <AppShell active="Tableau de bord">
       <section className="app-title">
-        <h1>Bonjour, Clinique Luma</h1>
+        <h1>Bonjour, Commerce Luma</h1>
         <p>Voici ce que Goose a suivi pour vous aujourd’hui.</p>
       </section>
       <div className="stats-grid">

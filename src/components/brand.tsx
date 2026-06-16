@@ -148,7 +148,7 @@ export function DemoDashboard() {
       <div className="demo-grid">
         <div className="demo-card wide">
           <small>Lead prioritaire</small>
-          <strong>Clinique Luma</strong>
+          <strong>Commerce Luma</strong>
           <p>Réponse envoyée. Rendez-vous proposé jeudi.</p>
         </div>
         <div className="demo-card">

@@ -619,3 +619,41 @@ Checks/evidence:
 Notes:
 - No push, no PR, no deploy, no outreach, no spend, no CRM writes, no secrets.
 
+
+---
+
+## 2026-06-16 — Enzo/Hermes + Claude Code (THE-43 Réceptionniste IA hero visual)
+
+Date/time: 2026-06-16T16:20:00-04:00
+Agent: Claude Code implementation + Enzo/Hermes verification/orchestration
+Branch: `claude/THE-43-receptionniste-hero-visual`
+Linear/GitHub: THE-43 — https://linear.app/the-goose-solutions/issue/THE-43/app-receptionniste-ia-hero-visual-completion
+Local commit: `feat: complete receptionist hero visual` (current local commit)
+Status: local verification complete; ready for Linear In Review comment
+Scope: Filled the public `/receptionniste-ia` hero right column with the existing Goose dashboard visual and neutralized stale clinic/medspa/hard-price mock copy so Goose stays scoped to the PME/receptionist wedge.
+Files touched:
+- `src/app/receptionniste-ia/page.tsx`
+- `src/components/brand.tsx`
+- `src/lib/data.ts`
+- `src/app/layout.tsx`
+- `src/components/demo-form.tsx`
+- `src/components/app-shell.tsx`
+- `src/app/admin/page.tsx`
+- `src/app/app/page.tsx`
+- `src/app/app/avis/page.tsx`
+- `docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md`
+Linear hygiene:
+- THE-43 created under `The Goose Solutions — Acquisition OS V1`.
+- Claude-created THE-44 duplicate was canceled and commented; needed neutralization folded into THE-43.
+Checks/evidence:
+- RED static check initially failed because hero visual only rendered `GooseMascot`.
+- Static source acceptance after implementation: `/receptionniste-ia` mounts `<DemoDashboard />` inside `.hero-visual`; stale clinic/medspa/patient/Loi 25/hard-price/compliance terms absent from `src/**/*.ts(x)`.
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+- Rendered `/receptionniste-ia` forbidden scan on local production server `127.0.0.1:3218` -> clean.
+- Browser DOM: `scrollWidth === clientWidth`, `hasDashboard: true`, hero eyebrow `POUR PME LOCALES ET SERVICES À RENDEZ-VOUS AU QUÉBEC`, hero text includes `Commerce Luma`, `TAUX DE RÉPONSE`, `91%`, `RDV CONFIRMÉS`, `32`.
+- Screenshot paths: `/tmp/goose-the43-qa/screenshots/desktop-receptionniste-hero-postcommit.png`, `/tmp/goose-the43-qa/screenshots/iphone14-receptionniste-hero-postcommit.png`, contact sheet `/tmp/goose-the43-qa/contact-sheet-postcommit.jpg`.
+- Browser vision QA: desktop hero right filled with mascot + dashboard; no visible broken layout, overflow, cutoff, or stale clinic/medspa/Loi25/patients/hard-price copy.
+Notes:
+- No push, no PR, no deploy, no outreach, no spend, no CRM/webhook writes, no secrets.
