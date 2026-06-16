@@ -113,6 +113,7 @@ export function Footer() {
         <Link href="/services">Services</Link>
         <Link href="/tarifs">Forfaits</Link>
         <Link href="/demo">Réserver une démo</Link>
+        <Link href="/politique-de-confidentialite">Confidentialité</Link>
       </div>
     </footer>
   );

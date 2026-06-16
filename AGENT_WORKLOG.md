@@ -508,3 +508,32 @@ Notes:
 - No source/app behavior changes, no push, no deploy, no outreach, no spend.
 - Non-blocking polish notes remain: compact mobile nav and dense decorative `/demo` calendar.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-38 demo trust copy + privacy page)
+
+Date/time: 2026-06-16T12:30:07-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-38-demo-trust-privacy`
+Linear/GitHub: THE-38 — https://linear.app/the-goose-solutions/issue/THE-38/goose-app-readiness-demo-trust-copy-privacy-page
+Status: needs-review — public demo trust copy and privacy page implemented locally
+Scope: Closed TGS-012/TGS-013 app-readiness blockers without deploy/outreach. Added visible data-use note near `/demo` consent, labelled the decorative calendar as an example, added `/politique-de-confidentialite`, and linked it from the footer.
+Files touched:
+- `src/components/demo-form.tsx`
+- `src/app/demo/page.tsx`
+- `src/components/brand.tsx`
+- `src/app/globals.css`
+- `src/app/politique-de-confidentialite/page.tsx`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/LAUNCH_RISK_AUDIT_2026-06-15.md`
+- `AGENT_WORKLOG.md`
+Tests/checks:
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+- Local route checks on `127.0.0.1:3212`: `/demo` -> 200 with consent note + example calendar label, `/politique-de-confidentialite` -> 200, `/app` -> 404, `/admin` -> 404, `/robots.txt` -> 200.
+- Forbidden-copy scan for `Loi 25`, `patients`, `ordre professionnel`, `490`, `390`, `590`, `990`, `1 490` -> no hits on `/`, `/receptionniste-ia`, `/demo`, `/tarifs`, `/politique-de-confidentialite`.
+- Playwright Chromium screenshots captured: `/tmp/goose-the38-qa/demo-mobile.png`, `/tmp/goose-the38-qa/privacy-desktop.png`.
+Notes:
+- No compliance claim, no pricing change, no push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
+

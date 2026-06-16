@@ -145,7 +145,13 @@ export function DemoForm() {
         </label>
         <label className="span-2 consent-row">
           <input type="checkbox" checked={form.consent} onChange={update("consent")} required />
-          <span>J’accepte d’être contacté par The Goose Solutions au sujet de ma demande.</span>
+          <span>
+            J’accepte d’être contacté par The Goose Solutions au sujet de ma demande.
+            <small className="form-note">
+              Vos coordonnées servent uniquement à vous recontacter pour la démo. Aucune revente,
+              aucun envoi marketing automatisé.
+            </small>
+          </span>
         </label>
       </div>
 

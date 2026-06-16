@@ -159,12 +159,12 @@ No deploy until both 1 and 2 are committed and verified.
 
 Cannot deploy to a public domain until all of:
 
-- [ ] P0-1 middleware gate on `/app` + `/admin` shipped and tested.
-- [ ] P0-2 `robots.txt` (or `app/robots.ts`) excluding `/app`, `/admin`, `/api`.
-- [ ] P0-3 mobile rendered QA pass for `/`, `/receptionniste-ia`, `/demo`, `/tarifs` (closes TGS-005).
+- [x] P0-1 middleware gate on `/app` + `/admin` shipped and tested.
+- [x] P0-2 `robots.txt` (or `app/robots.ts`) excluding `/app`, `/admin`, `/api`.
+- [x] P0-3 mobile rendered QA pass for `/`, `/receptionniste-ia`, `/demo`, `/tarifs` (closes TGS-005).
 - [ ] P1-2 `LEAD_WEBHOOK_URL` configured and end-to-end smoke OK.
 - [ ] P1-3 `console.log(lead)` reduced to non-PII or env-gated.
-- [ ] P1-4 minimal data-handling line near consent + small `/politique-de-confidentialite` page.
+- [x] P1-4 minimal data-handling line near consent + small `/politique-de-confidentialite` page.
 - [ ] Max explicit approval per `CLAUDE.md` "Sprint 05" / `AGENTS.md` "no publish/spend/outreach".
 
 ## Outreach blockers
@@ -173,7 +173,7 @@ Cannot start outreach (even soft warm) until all of:
 
 - [ ] All deploy blockers above are cleared on the live URL outreach links will point to.
 - [ ] P1-1 `/api/lead` rate limited (5 / IP / min minimum).
-- [ ] P1-5 `/demo` calendar mockup either labelled or removed.
+- [x] P1-5 `/demo` calendar mockup either labelled or removed.
 - [ ] P1-6 Turnstile (or equivalent) wired before any non-trivial campaign.
 - [ ] P2-5 header-nav routes (`/services`, `/solutions`, `/a-propos`) either QA'd or pulled.
 - [ ] P2-3 Max sign-off on FR sales kit.
@@ -213,25 +213,26 @@ P0-1 and P0-2 are therefore closed for the current branch. P0-3 (mobile rendered
    - Tests: `/app` -> 404, `/admin` -> 404, `/robots.txt` -> 200, `npm run lint`/`build` -> pass.
    - Closes P0-1, P0-2.
 
-2. **TGS-010 — Mobile rendered QA pass** (Claude visual QA; ~45 min).
-   - Run the Playwright recipe in `docs/PUBLIC_PAGE_QA_2026-06-15.md` §4 at 390 px.
-   - Attach screenshots, no horizontal overflow, mascot legible.
-   - Closes P0-3, closes TGS-005.
+2. **TGS-010 — Mobile rendered QA pass** — ✅ completed by Enzo/Hermes 2026-06-16.
+   - Playwright Chromium rendered desktop + iPhone 14/iPhone SE screenshots for `/`, `/receptionniste-ia`, `/demo`, `/tarifs`.
+   - No blocking horizontal overflow or broken public layout found.
+   - Closes P0-3 and TGS-005.
 
-3. **TGS-011 — Lead persistence hardening** (Codex; ~1 h).
+3. **TGS-011 — Lead persistence hardening** (Codex/Enzo; ~1 h).
    - Replace `console.log(lead)` with non-PII summary; gate full log behind `LEAD_DEBUG_LOG`.
    - Add IP rate limit (in-memory map for MVP; document single-instance assumption).
-   - Configure `LEAD_WEBHOOK_URL` in deploy env (Max sets the value, Codex confirms env reading).
+   - Configure/smoke-test `LEAD_WEBHOOK_URL` only after Max approves/provides the destination.
    - Closes P1-1, P1-2, P1-3.
 
-4. **TGS-012 — Minimal data-handling page + consent note** (Claude copy + Codex page; ~45 min).
-   - One sentence next to consent checkbox: "Vos coordonnées servent uniquement à vous recontacter pour la démo."
+4. **TGS-012 — Minimal data-handling page + consent note** — ✅ implemented by Enzo/Hermes 2026-06-16 under THE-38.
+   - `/demo` consent note: coordinates are only used to recontact for the demo; no resale or automated marketing sequence.
    - New `/politique-de-confidentialite` short page linked from footer.
    - No compliance claim.
    - Closes P1-4.
 
-5. **TGS-013 — `/demo` calendar resolution** (Claude design + Codex; ~30 min).
-   - Either label as "Exemple — date confirmée par courriel" or remove and replace with a simple block.
+5. **TGS-013 — `/demo` calendar resolution** — ✅ implemented by Enzo/Hermes 2026-06-16 under THE-38.
+   - Aside relabelled as an example of availability.
+   - Copy states the date is confirmed by email after the request.
    - Closes P1-5.
 
 6. **TGS-014 — Header nav cleanup** (Claude; ~20 min).

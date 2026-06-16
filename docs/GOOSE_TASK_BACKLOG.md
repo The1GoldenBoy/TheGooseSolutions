@@ -4,8 +4,8 @@ _Source: local repo until Goose-specific Linear team/project exists._
 
 ## Active completion target
 
-Current official completion: **10%**
-Next target: **20%**
+Current official completion: **30%**
+Next target: **40%**
 
 ## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
 
@@ -153,7 +153,76 @@ Notes (2026-06-15, Claude via `goose-launch-risk-auditor` scope):
 
 ## Sprint 02 — 20% → 40%: Public experience and lead flow
 
-Planned after Sprint 01 is verified.
+### TGS-011 — Lead persistence hardening
+
+Owner: Enzo/Codex
+Priority: High
+Status: Next Up
+Linear: pending or follow-up to THE-38
+
+Acceptance:
+- `/api/lead` rate-limited before public campaigns.
+- Full PII logging removed or gated behind `LEAD_DEBUG_LOG=1`.
+- `LEAD_WEBHOOK_URL` end-to-end smoke-tested once Max provides/approves the destination.
+- `npm run lint` and `npm run build` pass.
+
+Notes:
+- External webhook/env setup remains blocked until Max approves/provides the target. Local code hardening can proceed safely.
+
+### TGS-012 — Minimal data-handling page + consent note
+
+Owner: Enzo/Hermes
+Priority: High
+Status: Done
+Linear: THE-38 — https://linear.app/the-goose-solutions/issue/THE-38/goose-app-readiness-demo-trust-copy-privacy-page
+
+Acceptance:
+- `/demo` consent area explains that coordinates are only used to recontact for the demo. ✅
+- New `/politique-de-confidentialite` page explains data use in plain language. ✅
+- Footer links to the privacy page. ✅
+- No Loi 25/compliance claim. ✅
+
+### TGS-013 — `/demo` calendar resolution
+
+Owner: Enzo/Hermes
+Priority: High
+Status: Done
+Linear: THE-38 — https://linear.app/the-goose-solutions/issue/THE-38/goose-app-readiness-demo-trust-copy-privacy-page
+
+Acceptance:
+- Decorative calendar is labelled as an example, not a booking confirmation. ✅
+- Page states that the exact meeting date is confirmed by email after the request. ✅
+- No pricing, compliance, or outreach claim added. ✅
+
+### TGS-014 — Header-nav route QA
+
+Owner: Enzo/Claude visual QA
+Priority: Medium
+Status: Pending
+
+Acceptance:
+- `/services`, `/solutions`, and `/a-propos` receive the same desktop/mobile rendered QA as the first four public routes, or are removed from public header navigation until ready.
+- Forbidden-copy scan stays clean.
+- `npm run lint` and `npm run build` pass.
+
+### TGS-015 — Max review of FR sales kit
+
+Owner: Max + Enzo
+Priority: Medium
+Status: Waiting on Max
+
+Acceptance:
+- Max approves or edits the FR one-pager, demo script, objections, follow-up, and cheatsheet before any outreach sequence.
+
+### TGS-016 — Turnstile or equivalent form challenge
+
+Owner: Enzo/Codex
+Priority: Medium
+Status: Deferred until deploy/outreach prep
+
+Acceptance:
+- Form challenge configured for public campaigns without blocking normal demo requests.
+- Can wait until deploy destination is confirmed.
 
 ## Sprint 03 — 40% → 60%: Sales and delivery system
 

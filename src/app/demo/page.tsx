@@ -15,13 +15,17 @@ export default function DemoPage() {
           <DemoForm />
           <aside className="form-card">
             <GooseMascot />
-            <h3>Choix de date</h3>
-            <div className="calendar" aria-label="Calendrier démo">
+            <h3>Exemple de disponibilités</h3>
+            <p className="calendar-note">
+              Ce calendrier est un aperçu. La date exacte de la rencontre est confirmée par courriel
+              après votre demande.
+            </p>
+            <div className="calendar" aria-label="Exemple de calendrier démo">
               {Array.from({ length: 28 }, (_, i) => (
                 <span className={i === 16 ? "selected" : ""} key={i}>{i + 1}</span>
               ))}
             </div>
-            <h3 style={{ marginTop: 24 }}>Choix d’heure</h3>
+            <h3 style={{ marginTop: 24 }}>Exemples d’heures</h3>
             <div className="button-row">
               {["9:30", "11:00", "13:30", "15:00"].map((time) => (
                 <button className="btn btn-secondary" key={time} type="button">{time}</button>

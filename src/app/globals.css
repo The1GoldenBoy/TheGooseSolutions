@@ -678,6 +678,15 @@ p {
   grid-column: span 2;
 }
 
+.form-note,
+.calendar-note {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
 .calendar {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
