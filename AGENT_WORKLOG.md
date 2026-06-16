@@ -413,3 +413,51 @@ Notes:
 - Remaining P0: mobile rendered QA for public pages (TGS-005) still needs a real mobile/headless viewport pass.
 - No push, no deploy, no outreach, no spend.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-33 Acquisition OS workflow)
+
+Date/time: 2026-06-16T11:39:12-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-33-goose-acquisition-workflow`
+Linear/GitHub: THE-33 — https://linear.app/the-goose-solutions/issue/THE-33/goose-acquisition-os-installer-le-workflow-obligatoire-enzoclaudecodex
+Status: done — verified locally, ready for Linear completion
+Scope: Installed the mandatory Goose acquisition/agent workflow so future Enzo/Claude/Codex work starts from Linear, one owner, one branch/artifact, verification proof, and Max approval for risky/external actions.
+Files touched:
+- `AGENTS.md`
+- `CLAUDE.md`
+- `docs/GOOSE_ACQUISITION_WORKFLOW.md`
+- `AGENT_WORKLOG.md`
+Tests:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 22/22 routes, Proxy enabled)
+Notes:
+- No push, no deploy, no outreach, no spend.
+- Linear team creation remains blocked by plan/team limit; Goose acquisition issues live in project `The Goose Solutions — Acquisition OS V1` with `THE-*` IDs for now.
+
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-34 HubSpot CRM readiness)
+
+Date/time: 2026-06-16T11:43:00-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-34-hubspot-crm-pipeline`
+Linear/GitHub: THE-34 — https://linear.app/the-goose-solutions/issue/THE-34/goose-acquisition-os-connecter-hubspot-crm-et-pipeline-goose
+Status: needs-review — CRM structure and safe verifier installed; live HubSpot blocked until token is added
+Scope: Advanced HubSpot connection work without using real prospect/client data. Defined Goose pipeline, CRM object mapping, Linear↔HubSpot mapping, approval gates, and a safe local check script.
+Files touched:
+- `docs/GOOSE_HUBSPOT_CRM_PIPELINE.md`
+- `scripts/hubspot-crm-check.mjs`
+- `package.json`
+- `AGENT_WORKLOG.md`
+Tests:
+- `node --check scripts/hubspot-crm-check.mjs` -> exit 0
+- `node scripts/hubspot-crm-check.mjs --dry-run` -> exit 0; 8 pipeline stages, no live reads/writes
+- `node scripts/hubspot-crm-check.mjs --live-readonly` -> expected blocker: missing `HUBSPOT_PRIVATE_APP_TOKEN` / `HUBSPOT_ACCESS_TOKEN`
+- `npm run crm:check -- --dry-run` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 22/22 routes, Proxy enabled)
+Notes:
+- No HubSpot writes, no real client/prospect data, no outreach, no spend.
+- Next approval/input needed: add a read-only HubSpot Private App token to the Hermes environment, then run `npm run crm:check -- --live-readonly`.
+

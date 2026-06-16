@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "crm:check": "node scripts/hubspot-crm-check.mjs"
   },
   "dependencies": {
     "next": "latest",
