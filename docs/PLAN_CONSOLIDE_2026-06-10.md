@@ -296,3 +296,38 @@ Revue du plan par Claude, validée à intégrer dans l'exécution. Le plan ci-de
 3. Scanner MVP (avec score versionné, 17.7).
 4. 20 audits tests internes sur la verticale choisie; publier 2-3 exemples (17.3).
 5. Pack de vente; pricing selon 17.4; lancement validation avec kill criteria (17.5).
+
+## 18. Amendement — Acquisition OS et outils workflow après l'application (2026-06-16)
+
+Décision Max : le workflow agentique/acquisition de The Goose Solutions est conservé dans le plan maître, mais l'installation complète des outils SaaS du workflow attend que l'application soit terminée.
+
+### 18.1 Ce qui reste actif maintenant
+
+- **Linear reste le registre officiel** pour le travail sérieux Goose : issue → owner → branche/artifact → exécution → preuve → review.
+- **Claude, Codex et Enzo utilisent le même procédé de travail** défini dans `docs/GOOSE_ACQUISITION_WORKFLOW.md`.
+- Les règles de prudence restent actives : aucun outreach automatique, aucune dépense, aucun changement public risqué sans approbation de Max.
+- Le focus court terme reste : terminer l'application, la rendre démontrable/vendable et garder le plan d'acquisition prêt.
+
+### 18.2 Ce qui est volontairement reporté
+
+Installer/configurer les outils suivants est reporté après la finalisation de l'application :
+
+- HubSpot comme CRM/source de vérité commerciale.
+- Apollo pour la recherche de prospects.
+- Clay pour l'enrichissement/scoring/personnalisation.
+- Smartlead ou Instantly pour l'envoi contrôlé.
+- Pipedream comme colle API rapide.
+- n8n plus tard seulement si on veut des workflows self-host/visuels/stables.
+
+### 18.3 Séquence quand l'application sera terminée
+
+1. Vérifier que l'application Goose est assez solide pour recevoir des prospects réels.
+2. Connecter HubSpot et créer le pipeline commercial Goose.
+3. Définir ICP, offre V1 et messages approuvables.
+4. Brancher Apollo/Clay en dry-run sans outreach.
+5. Préparer Smartlead/Instantly avec limites et approbation humaine.
+6. Utiliser Pipedream pour relier les APIs rapides; considérer n8n seulement quand les workflows sont stables.
+
+### 18.4 Principe directeur
+
+Ne pas construire une machine d'acquisition avant que la vitrine et l'application puissent convertir. L'Acquisition OS doit accélérer une offre déjà démontrable, pas compenser une application inachevée.
