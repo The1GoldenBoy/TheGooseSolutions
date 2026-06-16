@@ -461,3 +461,24 @@ Notes:
 - No HubSpot writes, no real client/prospect data, no outreach, no spend.
 - Next approval/input needed: add a read-only HubSpot Private App token to the Hermes environment, then run `npm run crm:check -- --live-readonly`.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-35 ICP/offre/messages)
+
+Date/time: 2026-06-16T11:45:30-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-35-icp-offer-messages`
+Linear/GitHub: THE-35 — https://linear.app/the-goose-solutions/issue/THE-35/goose-acquisition-os-definir-icp-offre-v1-et-messages-approuvables
+Status: needs-review — internal approval packet ready for Max/Enzo review before any sending
+Scope: Defined V1 ICP, offer framing, qualification criteria, copy tournament, outbound message drafts, call opener, discovery questions, and forbidden/risky claims.
+Files touched:
+- `docs/GOOSE_ICP_OFFER_MESSAGES_V1.md`
+- `AGENT_WORKLOG.md`
+Tests:
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 22/22 routes, Proxy enabled)
+Notes:
+- No outreach, no public publishing, no pricing changes, no spend.
+- Recommended first ICP: Quebec home-service SMBs where missed calls/delayed replies are obvious.
+- Next step: Max approves or edits niche/message before THE-36 Apollo/Clay scoring dry-run.
+
