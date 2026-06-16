@@ -66,7 +66,7 @@ Completion notes:
 
 Owner: Claude visual QA + Enzo verification
 Priority: High
-Status: Review
+Status: Done
 
 Scope:
 - `/`
@@ -84,7 +84,8 @@ Notes (2026-06-15, Claude):
 - Source QA complete + desktop rendered verification complete — voir `docs/PUBLIC_PAGE_QA_2026-06-15.md` (checklist route-par-route, risques P0–P2, commandes de vérif visuelle locale, jugement vs critères, addendum Enzo desktop/API).
 - `npm run lint` exit 0 et `npm run build` exit 0 (21/21 routes) — ré-exécutés par Enzo/Hermes après les passes Claude.
 - `/api/lead` smoke test Enzo: payload valide (`courriel` + `consent:true`) -> `200 {"ok":true}`; payload invalide -> `400 {"ok":false,"error":"missing_fields"}`.
-- **Rendered mobile verification reste à faire avant de passer en Done.** Le rendu desktop actuel est OK sur `/`, `/receptionniste-ia`, `/demo`, `/tarifs`; Playwright/Chromium n’est pas disponible côté terminal pour finir le mobile dans cette passe.
+- Rendered mobile verification completed by Enzo/Hermes on 2026-06-16 with Playwright Chromium screenshots at iPhone 14 (`390x844`) and iPhone SE (`375x667`) for `/`, `/receptionniste-ia`, `/demo`, `/tarifs`. Evidence paths and judgement appended to `docs/PUBLIC_PAGE_QA_2026-06-15.md`.
+- Final status: **Done**. No blocking mobile/desktop layout issues found; only non-blocking polish notes remain (compact mobile nav, dense decorative demo calendar).
 
 ### TGS-006 — Lead capture QA
 

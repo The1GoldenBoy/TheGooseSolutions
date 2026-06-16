@@ -319,7 +319,7 @@ Expect `false` on every viewport.
 | CTA path is clear | MET | All public routes route primary CTA to `/demo`; `/` secondary CTA points to `#calculateur`; `/tarifs` cards all CTA to `/demo`. |
 | Warm beige premium direction respected | MET | Rendered body background confirmed warm beige (`rgb(239, 226, 208)`), and visual review of `/` confirmed beige/taupe/espresso premium direction with no major layout issue. |
 
-**Overall: TGS-005 → Status: Review.** Not "Done" yet. Source QA + desktop rendered verification are now complete on the current branch, but mobile rendered verification remains before signing off the "mobile/desktop reviewed" acceptance point.
+**Overall: TGS-005 → Status: Done.** Source QA, desktop rendered verification, and mobile rendered screenshot verification are complete. No blocking layout issue was found on the four scoped public routes.
 
 ### Enzo/Hermes rendered verification addendum — 2026-06-15
 
@@ -333,7 +333,64 @@ Enzo launched the site locally at `http://127.0.0.1:3210` and verified:
 
 Environment limitation: terminal-side Playwright/Chromium is not currently available (`playwright no`; no `chromium`/`google-chrome` binary found), so the mobile viewport pass is deferred unless run through a browser/device that supports viewport resizing.
 
-## Recommended next fixes (post-Review)
+### Enzo/Hermes mobile rendered verification addendum — 2026-06-16
+
+Enzo launched the site locally at `http://127.0.0.1:3210`, installed Playwright Chromium into the user cache, and captured full-page screenshots for the scoped routes at:
+
+- iPhone 14 viewport `390x844`: `/`, `/receptionniste-ia`, `/demo`, `/tarifs`
+- iPhone SE viewport `375x667`: `/`, `/receptionniste-ia`, `/demo`, `/tarifs`
+- Desktop viewport `1440x1000`: `/`, `/receptionniste-ia`, `/demo`, `/tarifs`
+
+Screenshot evidence saved outside the repo:
+
+```text
+/tmp/goose-mobile-qa/screenshots/iphone14-home.png
+/tmp/goose-mobile-qa/screenshots/iphone14-receptionniste.png
+/tmp/goose-mobile-qa/screenshots/iphone14-demo.png
+/tmp/goose-mobile-qa/screenshots/iphone14-tarifs.png
+/tmp/goose-mobile-qa/screenshots/iphoneSE-home.png
+/tmp/goose-mobile-qa/screenshots/iphoneSE-receptionniste.png
+/tmp/goose-mobile-qa/screenshots/iphoneSE-demo.png
+/tmp/goose-mobile-qa/screenshots/iphoneSE-tarifs.png
+/tmp/goose-mobile-qa/screenshots/desktop-home.png
+/tmp/goose-mobile-qa/screenshots/desktop-receptionniste.png
+/tmp/goose-mobile-qa/screenshots/desktop-demo.png
+/tmp/goose-mobile-qa/screenshots/desktop-tarifs.png
+/tmp/goose-mobile-qa/mobile-contact-sheet.jpg
+```
+
+Commands run:
+
+```bash
+npx -y playwright@1.61.0 install chromium
+npx -y playwright@1.61.0 screenshot --browser=chromium --viewport-size="390,844" --full-page http://127.0.0.1:3210/ /tmp/goose-mobile-qa/screenshots/iphone14-home.png
+# repeated for the four routes and the 390x844, 375x667, and 1440x1000 viewports
+```
+
+Mobile visual judgement:
+
+- `/` — mobile render OK; content stacks cleanly; H1 readable; CTAs visible; calculator cards readable; warm beige/espresso direction holds.
+- `/receptionniste-ia` — mobile render OK; mascot not clipped; checklist/calculator/FAQ readable; warm beige/espresso direction holds.
+- `/demo` — mobile render OK; form fields stack; consent and submit CTA visible; decorative calendar/time pills are dense but not broken.
+- `/tarifs` — mobile render OK; cards stack; CTAs visible; no hard prices exposed; warm beige/espresso direction holds.
+
+Additional copy check against live HTML:
+
+```text
+/                   forbidden hits: []
+/receptionniste-ia  forbidden hits: []
+/demo               forbidden hits: []
+/tarifs             forbidden hits: []
+```
+
+Terms checked: `Loi 25`, `patients`, `ordre professionnel`, `490`, `390`, `590`, `990`, `1 490`.
+
+Observed non-blocking polish notes:
+
+- Mobile nav is compact because all links remain visible instead of a hamburger menu. Functional, not a blocker.
+- `/demo` decorative date/time grid is a little dense on small screens. Already tracked as future clarity/polish, not a TGS-005 blocker.
+
+## Recommended next fixes (post-Done)
 
 In order, smallest first. None of these are required to close TGS-005 — they are observations to consider when the visual pass surfaces something.
 

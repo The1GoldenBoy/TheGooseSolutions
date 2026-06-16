@@ -482,3 +482,29 @@ Notes:
 - Recommended first ICP: Quebec home-service SMBs where missed calls/delayed replies are obvious.
 - Next step: Max approves or edits niche/message before THE-36 Apollo/Clay scoring dry-run.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (TGS-005 mobile rendered QA closure)
+
+Date/time: 2026-06-16T11:52:00-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-35-icp-offer-messages` (stacked local branch; app-readiness docs only)
+Linear/GitHub: Local backlog TGS-005 in `docs/GOOSE_TASK_BACKLOG.md`
+Status: done — mobile/desktop public page QA closed
+Scope: Completed the missing mobile rendered verification for `/`, `/receptionniste-ia`, `/demo`, and `/tarifs`.
+Files touched:
+- `docs/PUBLIC_PAGE_QA_2026-06-15.md`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `AGENT_WORKLOG.md`
+Evidence:
+- Playwright Chromium installed in user cache.
+- Full-page screenshots captured at iPhone 14 `390x844`, iPhone SE `375x667`, and desktop `1440x1000`.
+- Evidence stored outside repo under `/tmp/goose-mobile-qa/screenshots/` and `/tmp/goose-mobile-qa/mobile-contact-sheet.jpg`.
+Tests/checks:
+- Live HTML forbidden-copy check for `Loi 25`, `patients`, `ordre professionnel`, `490`, `390`, `590`, `990`, `1 490` -> no hits on scoped routes.
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 22/22 routes, Proxy enabled)
+Notes:
+- No source/app behavior changes, no push, no deploy, no outreach, no spend.
+- Non-blocking polish notes remain: compact mobile nav and dense decorative `/demo` calendar.
+
