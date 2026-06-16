@@ -6,24 +6,23 @@ _Status: working sync ledger; Linear remains primary_
 ## Current control plane
 
 - Linear team/key: `THE`.
-- Linear cross-tool section prefix: `[TRILLION OS]`.
+- Linear project: `The Goose Solutions — Acquisition OS V1`.
 - GitHub repo: `The1GoldenBoy/TheGooseSolutions` — https://github.com/The1GoldenBoy/TheGooseSolutions
 - Git remote: `git@github.com:The1GoldenBoy/TheGooseSolutions.git`.
-- Obsidian/OpenClawMemory Trillion hub: `/mnt/c/Users/MAX/Documents/OpenClawMemory/Trillion/Autonomous Work System.md`.
 - Obsidian/OpenClawMemory Goose memory folder: `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/`.
-- Active branch at this sync: `enzo/THE-41-trillion-os-sync`.
+- Active branch at this sync: `enzo/THE-41-goose-os-sync`.
 
 ## Active / recent Goose Linear issues
 
-### THE-41 — [TRILLION OS] Goose Linear GitHub Obsidian coordination hub
+### THE-41 — [GOOSE OS] Linear GitHub Obsidian coordination hub
 
-- Linear: https://linear.app/the-goose-solutions/issue/THE-41/trillion-os-goose-linear-github-obsidian-coordination-hub
+- Linear: https://linear.app/the-goose-solutions/issue/THE-41/goose-os-linear-github-obsidian-coordination-hub
 - Owner: Enzo/Hermes
-- Branch: `enzo/THE-41-trillion-os-sync`
+- Branch: `enzo/THE-41-goose-os-sync`
 - GitHub PR: none; no push without Max approval.
-- Repo proof: `docs/SOURCE_OF_TRUTH.md`, `docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md`.
-- Obsidian proof: Trillion hub + Goose workflow memory note updated.
-- Status: In Review after local commit/comment; no remote push without Max approval.
+- Repo proof: `docs/SOURCE_OF_TRUTH.md`, `docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md`, `AGENTS.md`, `CLAUDE.md`, `.claude/agents/goose-linear-github-coordinator.md`, `.claude/commands/goose-linear-github-sync.md`.
+- Obsidian proof: Goose project note + Goose workflow memory note updated.
+- Status: In Review after local correction; no remote push without Max approval.
 
 ### THE-40 — Header nav public route QA
 
@@ -34,7 +33,7 @@ _Status: working sync ledger; Linear remains primary_
 - GitHub PR: none; no push without Max approval.
 - Local backlog mirror: `TGS-014`.
 - Proof: `docs/PUBLIC_PAGE_QA_2026-06-15.md`, `docs/GOOSE_TASK_BACKLOG.md`, `docs/LAUNCH_RISK_AUDIT_2026-06-15.md`, `AGENT_WORKLOG.md`.
-- Status: In Review; `/services`, `/solutions`, `/a-propos` QA complete and safe to keep in nav.
+- Status: In Review; `/services`, `/solutions`, `/a-propos` QA complete. `/services` and `/a-propos` are current header links; `/solutions` is safe as an existing public route if reintroduced later.
 
 ### THE-39 — Lead persistence hardening
 
@@ -104,8 +103,7 @@ Recommended future GitHub sync after Max approves remote write activity:
 
 Use Obsidian/OpenClawMemory for durable decisions only:
 
-- current product reality and strategic next product;
-- source-of-truth map;
+- current product wedge and source-of-truth map;
 - approval gates;
 - external blockers such as HubSpot token / webhook destination;
 - high-level last verified state.

@@ -590,13 +590,13 @@ Tests/checks:
 - `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
 ---
 
-## 2026-06-16 — Enzo/Hermes (THE-41 Trillion OS Goose sync)
+## 2026-06-16 — Enzo/Hermes (THE-41 Goose OS sync)
 
 Date/time: 2026-06-16T13:00:00-04:00
 Agent: Enzo/Hermes
-Branch: `enzo/THE-41-trillion-os-sync`
-Linear/GitHub: THE-41 — https://linear.app/the-goose-solutions/issue/THE-41/trillion-os-goose-linear-github-obsidian-coordination-hub
-Status: needs-review — Trillion/Goose Linear-GitHub-Obsidian coordination hub created locally
+Branch: `enzo/THE-41-goose-os-sync`
+Linear/GitHub: THE-41 — https://linear.app/the-goose-solutions/issue/THE-41/goose-os-linear-github-obsidian-coordination-hub
+Status: needs-review — Goose Linear/GitHub/Obsidian coordination hub created locally
 Scope: Created a durable cross-tool operating map so Enzo, Claude Code, Codex, and scoped subagents can coordinate through Linear, GitHub/repo docs, and Obsidian/OpenClawMemory without duplicating effort.
 Files touched:
 - `docs/SOURCE_OF_TRUTH.md`
@@ -606,13 +606,16 @@ Files touched:
 - `.claude/agents/goose-linear-github-coordinator.md`
 - `.claude/commands/goose-linear-github-sync.md`
 - Obsidian/OpenClawMemory notes updated outside repo:
-  - `/mnt/c/Users/MAX/Documents/OpenClawMemory/Trillion/Autonomous Work System.md`
+  - `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/The Goose Solutions.md`
   - `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/Workflow Agent - 2026-05-31.md`
 Checks/evidence:
 - GitHub read-only check: repo `The1GoldenBoy/TheGooseSolutions`; open PR #1; open issues #2-#6 recorded in sync ledger.
-- Linear issue THE-41 created, claimed, and moved to In Progress.
-- Repo source-of-truth now records current implemented surface (Réceptionniste IA) and strategic next product (Québec Trust Scan) without treating either as a license to publish/outreach.
+- Linear issue THE-41 created, claimed, corrected to `[GOOSE OS]`, assigned to Goose Acquisition OS V1, and moved to In Review.
+- Repo source-of-truth now records the active product wedge as Réceptionniste IA / appels manqués and marks Québec Compliance / Trust Scan / Loi 25 / patients as archive-only unless Max explicitly revives it.
+- Unintended Trust Scan draft files from the coordination pass were moved, not deleted, to `/mnt/c/Users/MAX/ManagedBackups/Enzo/TheGooseSolutions/trust-scan-untracked-20260616-130600/`.
 - `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
 Notes:
 - No push, no PR, no deploy, no outreach, no spend, no CRM writes, no secrets.
 
