@@ -4,8 +4,8 @@ _Source: local repo until Goose-specific Linear team/project exists._
 
 ## Active completion target
 
-Current official completion: **30%**
-Next target: **40%**
+Current official completion: **40% local app-readiness**
+Next target: **50%**
 
 ## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
 
@@ -214,6 +214,25 @@ Status: Waiting on Max
 
 Acceptance:
 - Max approves or edits the FR one-pager, demo script, objections, follow-up, and cheatsheet before any outreach sequence.
+
+
+### TGS-017 — Local readiness smoke suite
+
+Owner: Claude Code + Enzo/Hermes verification
+Priority: High
+Status: Done locally / In Review via THE-45
+Linear: THE-45 — https://linear.app/the-goose-solutions/issue/THE-45/app-local-readiness-smoke-suite-for-goose-funnel
+
+Acceptance:
+- `npm run smoke:local` verifies public funnel routes, internal route gating, robots rules, stale-copy scans, THE-43 hero proof points, and `/api/lead` happy/error/rate-limit behavior. ✅
+- `npm run verify:local` chains lint, build, and smoke locally. ✅
+- No external services, deploy, outreach, CRM/webhook writes, spend, or secrets. ✅
+- `git diff --check`, `npm run lint`, `npm run build`, and `npm run smoke:local` pass. ✅
+
+Notes:
+- First Claude pass hit max turns without edits; resumed smaller code-only pass.
+- Enzo corrected process-group cleanup so the smoke script does not leave a `next-server` orphan on port 4321.
+- This moves Goose to 40% local app-readiness; remaining progress depends on security headers, Max sales-kit approval, approved webhook destination, and later deploy/outreach gates.
 
 ### TGS-016 — Turnstile or equivalent form challenge
 

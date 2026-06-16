@@ -10,9 +10,19 @@ _Status: working sync ledger; Linear remains primary_
 - GitHub repo: `The1GoldenBoy/TheGooseSolutions` — https://github.com/The1GoldenBoy/TheGooseSolutions
 - Git remote: `git@github.com:The1GoldenBoy/TheGooseSolutions.git`.
 - Obsidian/OpenClawMemory Goose memory folder: `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/`.
-- Active branch at this sync: `claude/THE-43-receptionniste-hero-visual`.
+- Active branch at this sync: `claude/THE-45-local-readiness-smoke`.
 
 ## Active / recent Goose Linear issues
+
+### THE-45 — [APP] Local readiness smoke suite for Goose funnel
+
+- Linear: https://linear.app/the-goose-solutions/issue/THE-45/app-local-readiness-smoke-suite-for-goose-funnel
+- Owner: Claude Code implementation + Enzo/Hermes verification.
+- Branch: `claude/THE-45-local-readiness-smoke`
+- GitHub PR: none; no push without Max approval.
+- Scope: add `scripts/goose-local-readiness-smoke.mjs`, `npm run smoke:local`, and `npm run verify:local` for repeatable local public-funnel/API verification.
+- Proof: smoke suite checks public route 200s, `/app` + `/admin` gates, `robots.txt`, stale-copy scan, THE-43 hero proof points, and `/api/lead` happy/error/rate-limit behavior.
+- Status: In Review after local commit/comment.
 
 ### THE-43 — [APP] Réceptionniste IA hero visual completion
 

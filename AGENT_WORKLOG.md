@@ -657,3 +657,28 @@ Checks/evidence:
 - Browser vision QA: desktop hero right filled with mascot + dashboard; no visible broken layout, overflow, cutoff, or stale clinic/medspa/Loi25/patients/hard-price copy.
 Notes:
 - No push, no PR, no deploy, no outreach, no spend, no CRM/webhook writes, no secrets.
+
+---
+
+## 2026-06-16 — Claude Code + Enzo/Hermes (THE-45 local readiness smoke)
+
+Date/time: 2026-06-16T17:00:00-04:00
+Agent: Claude Code implementation + Enzo/Hermes verification/correction
+Branch: `claude/THE-45-local-readiness-smoke`
+Linear/GitHub: THE-45 — https://linear.app/the-goose-solutions/issue/THE-45/app-local-readiness-smoke-suite-for-goose-funnel
+Scope: Added a repeatable local-only readiness smoke suite for the Goose public funnel and `/api/lead`.
+Files touched:
+- `package.json`
+- `scripts/goose-local-readiness-smoke.mjs`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md`
+Checks/evidence:
+- Claude first pass hit `max_turns` without changes; resumed as a smaller code-only pass.
+- Enzo corrected server cleanup to kill the detached process group and verified port 4321 is freed after smoke runs.
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+- `npm run smoke:local` -> 168/168 passed, 0 failed.
+- Smoke coverage: 8 public routes 200, `/app` and `/admin` 404 gated, `robots.txt` internal/API disallows, forbidden stale-copy scan clean, THE-43 hero proof points present, `/api/lead` valid/invalid/honeypot/rate-limit behavior.
+Notes:
+- No push, PR, deploy, outreach, spend, CRM/webhook writes, external network, or secrets.
