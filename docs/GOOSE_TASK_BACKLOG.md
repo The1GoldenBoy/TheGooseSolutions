@@ -202,7 +202,7 @@ Status: Done locally / In Review via THE-40
 Linear: THE-40 — https://linear.app/the-goose-solutions/issue/THE-40/goose-app-readiness-header-nav-public-route-qa
 
 Acceptance:
-- `/services`, `/solutions`, and `/a-propos` receive the same desktop/mobile rendered QA as the first four public routes, or are removed from public header navigation until ready. ✅ rendered QA complete; safe to keep in public nav.
+- `/services`, `/solutions`, and `/a-propos` receive the same desktop/mobile rendered QA as the first four public routes, or are removed from public header navigation until ready. ✅ rendered QA complete; `/services` and `/a-propos` are safe to keep in header nav; `/solutions` is safe as an existing route if exposed later.
 - Forbidden-copy scan stays clean. ✅ no hits for `Loi 25`, `patients`, `ordre professionnel`, or hard-price residue.
 - `npm run lint` and `npm run build` pass. ✅ final branch checks passed 2026-06-16.
 

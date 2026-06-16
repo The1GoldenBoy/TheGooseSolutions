@@ -392,33 +392,36 @@ Observed non-blocking polish notes:
 
 ### Enzo/Hermes header-nav rendered QA addendum — 2026-06-16 (THE-40 / TGS-014)
 
-Enzo launched the production build locally at `http://127.0.0.1:3214` and extended rendered QA to the three header-nav routes that were not covered by the original TGS-005 scope:
+Enzo/Hermes extended rendered QA to the remaining public marketing routes not covered by the original TGS-005 scope:
 
-- `/services` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
-- `/solutions` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
-- `/a-propos` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
+- `/services` — HTTP 200; current header link renders; CTA path to `/demo` present; no desktop/mobile overflow observed.
+- `/solutions` — HTTP 200; route exists and is safe if exposed later, but it is **not currently linked in the header**; CTA path to `/demo` present; no desktop/mobile overflow observed.
+- `/a-propos` — HTTP 200; current header link renders; CTA path to `/demo` present; no desktop/mobile overflow observed.
 
 Screenshot evidence saved outside the repo:
 
 ```text
-/tmp/goose-the40-qa/services-mobile.png
-/tmp/goose-the40-qa/services-desktop.png
-/tmp/goose-the40-qa/solutions-mobile.png
-/tmp/goose-the40-qa/solutions-desktop.png
-/tmp/goose-the40-qa/a-propos-mobile.png
-/tmp/goose-the40-qa/a-propos-desktop.png
+/tmp/goose-the40-qa/screenshots/desktop-services.png
+/tmp/goose-the40-qa/screenshots/iphone14-services.png
+/tmp/goose-the40-qa/screenshots/iphoneSE-services.png
+/tmp/goose-the40-qa/screenshots/desktop-solutions.png
+/tmp/goose-the40-qa/screenshots/iphone14-solutions.png
+/tmp/goose-the40-qa/screenshots/iphoneSE-solutions.png
+/tmp/goose-the40-qa/screenshots/desktop-a-propos.png
+/tmp/goose-the40-qa/screenshots/iphone14-a-propos.png
+/tmp/goose-the40-qa/screenshots/iphoneSE-a-propos.png
 ```
 
 Checks run:
 
 ```text
 Local route check: /services, /solutions, /a-propos -> 200
-Browser overflow check at desktop viewport: scrollWidth <= clientWidth for all three routes
+Desktop + mobile screenshot QA: no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header
+Vision QA contact sheet: `/tmp/goose-the40-qa/contact-sheet.jpg` -> no major layout issue, no obvious overflow, no clipped CTA/header, no visible old Loi 25/patient/hard-price copy
 Forbidden-copy scan terms: Loi 25, patients, ordre professionnel, 490, 390, 590, 990, 1 490 -> [] on all three routes
-Mobile visual QA via screenshot review: no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header
 ```
 
-Judgement: the three header-nav routes are safe to remain in public navigation for the current local/demo readiness stage. TGS-014 can move to review once lint/build pass on the branch.
+Judgement: `/services` and `/a-propos` are safe to remain in public header navigation; `/solutions` is also safe as an existing public route if reintroduced later. TGS-014 can move to review once lint/build pass on the branch.
 
 ## Recommended next fixes (post-Done)
 

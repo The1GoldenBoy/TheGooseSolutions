@@ -578,16 +578,41 @@ Files touched:
 - `docs/LAUNCH_RISK_AUDIT_2026-06-15.md`
 - `AGENT_WORKLOG.md`
 Evidence:
-- Local production route checks on `127.0.0.1:3214`: `/services`, `/solutions`, `/a-propos` -> 200.
-- Desktop browser overflow checks: `scrollWidth <= clientWidth` for all three routes.
+- Local route checks: `/services`, `/solutions`, `/a-propos` -> 200.
+- Desktop/mobile screenshot QA found no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header.
+- Vision QA contact sheet `/tmp/goose-the40-qa/contact-sheet.jpg`: no major layout issue, no obvious overflow, no clipped CTA/header, no visible old Loi 25/patient/hard-price copy.
 - Forbidden-copy scan terms `Loi 25`, `patients`, `ordre professionnel`, `490`, `390`, `590`, `990`, `1 490` -> no hits on all three routes.
-- Screenshots captured: `/tmp/goose-the40-qa/services-mobile.png`, `/tmp/goose-the40-qa/services-desktop.png`, `/tmp/goose-the40-qa/solutions-mobile.png`, `/tmp/goose-the40-qa/solutions-desktop.png`, `/tmp/goose-the40-qa/a-propos-mobile.png`, `/tmp/goose-the40-qa/a-propos-desktop.png`.
-- Mobile visual QA on 390px screenshots: no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header.
+- Screenshots captured under `/tmp/goose-the40-qa/screenshots/`: `desktop-services.png`, `iphone14-services.png`, `iphoneSE-services.png`, `desktop-solutions.png`, `iphone14-solutions.png`, `iphoneSE-solutions.png`, `desktop-a-propos.png`, `iphone14-a-propos.png`, `iphoneSE-a-propos.png`.
+- Nav nuance: `/services` and `/a-propos` are current header links; `/solutions` is an existing public route, but is not linked in the current header.
 Tests/checks:
 - `git diff --check` -> exit 0
 - `npm run lint` -> exit 0
 - `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-41 Trillion OS Goose sync)
+
+Date/time: 2026-06-16T13:00:00-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-41-trillion-os-sync`
+Linear/GitHub: THE-41 — https://linear.app/the-goose-solutions/issue/THE-41/trillion-os-goose-linear-github-obsidian-coordination-hub
+Status: needs-review — Trillion/Goose Linear-GitHub-Obsidian coordination hub created locally
+Scope: Created a durable cross-tool operating map so Enzo, Claude Code, Codex, and scoped subagents can coordinate through Linear, GitHub/repo docs, and Obsidian/OpenClawMemory without duplicating effort.
+Files touched:
+- `docs/SOURCE_OF_TRUTH.md`
+- `docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md`
+- `AGENTS.md`
+- `CLAUDE.md`
+- `.claude/agents/goose-linear-github-coordinator.md`
+- `.claude/commands/goose-linear-github-sync.md`
+- Obsidian/OpenClawMemory notes updated outside repo:
+  - `/mnt/c/Users/MAX/Documents/OpenClawMemory/Trillion/Autonomous Work System.md`
+  - `/mnt/c/Users/MAX/Documents/OpenClawMemory/Memory/Projects/The Goose Solutions/Workflow Agent - 2026-05-31.md`
+Checks/evidence:
+- GitHub read-only check: repo `The1GoldenBoy/TheGooseSolutions`; open PR #1; open issues #2-#6 recorded in sync ledger.
+- Linear issue THE-41 created, claimed, and moved to In Progress.
+- Repo source-of-truth now records current implemented surface (Réceptionniste IA) and strategic next product (Québec Trust Scan) without treating either as a license to publish/outreach.
+- `git diff --check` -> exit 0
 Notes:
-- No source behavior change; documentation/evidence update only.
-- No push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
+- No push, no PR, no deploy, no outreach, no spend, no CRM writes, no secrets.
 

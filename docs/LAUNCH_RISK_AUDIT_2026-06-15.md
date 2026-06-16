@@ -175,7 +175,7 @@ Cannot start outreach (even soft warm) until all of:
 - [x] P1-1 `/api/lead` rate limited (5 / IP / min minimum).
 - [x] P1-5 `/demo` calendar mockup either labelled or removed.
 - [ ] P1-6 Turnstile (or equivalent) wired before any non-trivial campaign.
-- [x] P2-5 header-nav routes (`/services`, `/solutions`, `/a-propos`) QA'd and kept in nav.
+- [x] P2-5 public route QA (`/services`, `/solutions`, `/a-propos`) complete. `/services` and `/a-propos` are current header links; `/solutions` is an existing public route safe if exposed later.
 - [ ] P2-3 Max sign-off on FR sales kit.
 
 For 1-to-1 warm outreach by Max himself (no automation, no list), only the deploy blockers and P1-5 are strict. Everything else is "Max accepts the risk personally".
@@ -237,10 +237,10 @@ P0-1 and P0-2 are therefore closed for the current branch. P0-3 (mobile rendered
    - Closes P1-5.
 
 6. **TGS-014 — Header-nav cleanup** — ✅ completed by Enzo/Hermes 2026-06-16 under THE-40.
-   - `/services`, `/solutions`, `/a-propos` all return 200 in local production build.
-   - Desktop overflow checks are clean; mobile 390px screenshot QA found no broken header/CTA/layout.
+   - `/services`, `/solutions`, `/a-propos` all return 200 in local rendered QA.
+   - Desktop/mobile screenshot QA found no broken header/CTA/layout.
    - Forbidden-copy scan for old Loi 25/patient/professional-order/hard-price residue is clean.
-   - Routes are safe to remain in public header navigation for the current local/demo readiness stage.
+   - `/services` and `/a-propos` are safe to remain in public header navigation; `/solutions` is safe as an existing public route if reintroduced later.
 
 7. **TGS-015 — Max review of FR sales kit** (Max read-only; manual).
    - Flips TGS-007 to Done.

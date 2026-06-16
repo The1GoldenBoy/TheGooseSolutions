@@ -21,6 +21,8 @@ The active Goose wedge for this workspace is **Réceptionniste IA / appels manqu
 Before planning new Goose work, read:
 
 ```text
+docs/SOURCE_OF_TRUTH.md
+docs/LINEAR_GITHUB_OBSIDIAN_SYNC.md
 docs/AI_WORKFLOW_OPERATING_SYSTEM.md
 docs/GOOSE_ACQUISITION_WORKFLOW.md
 docs/GOOSE_TASK_BACKLOG.md
