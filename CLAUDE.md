@@ -7,9 +7,12 @@ Before doing any work, read:
 1. `AGENTS.md`
 2. `docs/AGENT_COORDINATION.md`
 3. `docs/AI_WORKFLOW_OPERATING_SYSTEM.md`
-4. `docs/GOOSE_TASK_BACKLOG.md`
-5. `AGENT_WORKLOG.md`
-6. `docs/CLAUDE_CODE_OPTIMIZATION_PLAYBOOK.md`
+4. `docs/GOOSE_ACQUISITION_WORKFLOW.md`
+5. `docs/GOOSE_TASK_BACKLOG.md`
+6. `AGENT_WORKLOG.md`
+7. `docs/CLAUDE_CODE_OPTIMIZATION_PLAYBOOK.md`
+
+Mandatory rule: meaningful Goose work must start from a Linear issue in the Goose Acquisition OS project, be claimed by one owner, and finish with verification proof back in Linear. Do not run untracked strategy/coding prompts outside that workflow.
 
 Current strategic wedge: **Réceptionniste IA / appels manqués for Québec SMBs**. Treat it as the primary Goose productized-offer experiment unless Max/Enzo explicitly changes the wedge.
 

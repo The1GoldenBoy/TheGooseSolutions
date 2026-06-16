@@ -22,9 +22,28 @@ Before planning new Goose work, read:
 
 ```text
 docs/AI_WORKFLOW_OPERATING_SYSTEM.md
+docs/GOOSE_ACQUISITION_WORKFLOW.md
 docs/GOOSE_TASK_BACKLOG.md
 AGENT_WORKLOG.md
 ```
+
+## Mandatory Acquisition / Agent Workflow
+
+For all meaningful Goose work — especially client acquisition, CRM/outbound automation, Claude/Codex prompts, website changes, or integrations — Linear is mandatory. Do not run large untracked prompts. The required path is:
+
+```text
+Linear issue → owner claim → dedicated branch/artifact → execution → verification proof → PR or reviewed artifact → Linear comment → Max approval when risky
+```
+
+Current Goose acquisition project:
+
+```text
+Linear: The Goose Solutions — Acquisition OS V1
+URL: https://linear.app/the-goose-solutions/project/the-goose-solutions-acquisition-os-v1-3d1e694700cb
+Note: issue IDs may currently use THE-* because Linear team creation is blocked by the plan limit.
+```
+
+Follow the full protocol in `docs/GOOSE_ACQUISITION_WORKFLOW.md`.
 
 Older Québec Compliance / Trust Scan docs remain historical reference only unless Max/Enzo explicitly revives that direction in the current conversation.
 
