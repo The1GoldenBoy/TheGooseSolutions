@@ -196,14 +196,15 @@ Acceptance:
 
 ### TGS-014 — Header-nav route QA
 
-Owner: Enzo/Claude visual QA
+Owner: Enzo/Hermes + visual QA
 Priority: Medium
-Status: Pending
+Status: Done locally / In Review via THE-40
+Linear: THE-40 — https://linear.app/the-goose-solutions/issue/THE-40/goose-app-readiness-header-nav-public-route-qa
 
 Acceptance:
-- `/services`, `/solutions`, and `/a-propos` receive the same desktop/mobile rendered QA as the first four public routes, or are removed from public header navigation until ready.
-- Forbidden-copy scan stays clean.
-- `npm run lint` and `npm run build` pass.
+- `/services`, `/solutions`, and `/a-propos` receive the same desktop/mobile rendered QA as the first four public routes, or are removed from public header navigation until ready. ✅ rendered QA complete; safe to keep in public nav.
+- Forbidden-copy scan stays clean. ✅ no hits for `Loi 25`, `patients`, `ordre professionnel`, or hard-price residue.
+- `npm run lint` and `npm run build` pass. ✅ final branch checks passed 2026-06-16.
 
 ### TGS-015 — Max review of FR sales kit
 

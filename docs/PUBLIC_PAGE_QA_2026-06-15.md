@@ -390,6 +390,36 @@ Observed non-blocking polish notes:
 - Mobile nav is compact because all links remain visible instead of a hamburger menu. Functional, not a blocker.
 - `/demo` decorative date/time grid is a little dense on small screens. Already tracked as future clarity/polish, not a TGS-005 blocker.
 
+### Enzo/Hermes header-nav rendered QA addendum — 2026-06-16 (THE-40 / TGS-014)
+
+Enzo launched the production build locally at `http://127.0.0.1:3214` and extended rendered QA to the three header-nav routes that were not covered by the original TGS-005 scope:
+
+- `/services` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
+- `/solutions` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
+- `/a-propos` — HTTP 200; header/footer links render; CTA path to `/demo` present; no desktop overflow; mobile 390px visual QA approved.
+
+Screenshot evidence saved outside the repo:
+
+```text
+/tmp/goose-the40-qa/services-mobile.png
+/tmp/goose-the40-qa/services-desktop.png
+/tmp/goose-the40-qa/solutions-mobile.png
+/tmp/goose-the40-qa/solutions-desktop.png
+/tmp/goose-the40-qa/a-propos-mobile.png
+/tmp/goose-the40-qa/a-propos-desktop.png
+```
+
+Checks run:
+
+```text
+Local route check: /services, /solutions, /a-propos -> 200
+Browser overflow check at desktop viewport: scrollWidth <= clientWidth for all three routes
+Forbidden-copy scan terms: Loi 25, patients, ordre professionnel, 490, 390, 590, 990, 1 490 -> [] on all three routes
+Mobile visual QA via screenshot review: no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header
+```
+
+Judgement: the three header-nav routes are safe to remain in public navigation for the current local/demo readiness stage. TGS-014 can move to review once lint/build pass on the branch.
+
 ## Recommended next fixes (post-Done)
 
 In order, smallest first. None of these are required to close TGS-005 — they are observations to consider when the visual pass surfaces something.

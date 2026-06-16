@@ -562,3 +562,32 @@ Notes:
 - `LEAD_WEBHOOK_URL` setup/smoke remains blocked until Max approves/provides destination.
 - No push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-40 header-nav route QA)
+
+Date/time: 2026-06-16T12:52:57-04:00
+Agent: Enzo/Hermes + visual QA
+Branch: `enzo/THE-40-header-nav-route-qa`
+Linear/GitHub: THE-40 — https://linear.app/the-goose-solutions/issue/THE-40/goose-app-readiness-header-nav-public-route-qa
+Status: needs-review — header-nav public route QA complete; routes safe to keep in nav for local/demo readiness
+Scope: Extended rendered QA to `/services`, `/solutions`, and `/a-propos`, the public header-nav routes not covered by the original TGS-005 route set.
+Files touched:
+- `docs/PUBLIC_PAGE_QA_2026-06-15.md`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/LAUNCH_RISK_AUDIT_2026-06-15.md`
+- `AGENT_WORKLOG.md`
+Evidence:
+- Local production route checks on `127.0.0.1:3214`: `/services`, `/solutions`, `/a-propos` -> 200.
+- Desktop browser overflow checks: `scrollWidth <= clientWidth` for all three routes.
+- Forbidden-copy scan terms `Loi 25`, `patients`, `ordre professionnel`, `490`, `390`, `590`, `990`, `1 490` -> no hits on all three routes.
+- Screenshots captured: `/tmp/goose-the40-qa/services-mobile.png`, `/tmp/goose-the40-qa/services-desktop.png`, `/tmp/goose-the40-qa/solutions-mobile.png`, `/tmp/goose-the40-qa/solutions-desktop.png`, `/tmp/goose-the40-qa/a-propos-mobile.png`, `/tmp/goose-the40-qa/a-propos-desktop.png`.
+- Mobile visual QA on 390px screenshots: no apparent horizontal overflow, broken layout, unreadable text, or broken CTA/header.
+Tests/checks:
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+Notes:
+- No source behavior change; documentation/evidence update only.
+- No push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
+
