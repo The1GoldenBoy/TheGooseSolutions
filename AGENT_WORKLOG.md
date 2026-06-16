@@ -537,3 +537,28 @@ Tests/checks:
 Notes:
 - No compliance claim, no pricing change, no push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
 
+---
+
+## 2026-06-16 — Enzo/Hermes (THE-39 lead persistence hardening)
+
+Date/time: 2026-06-16T12:34:43-04:00
+Agent: Enzo/Hermes
+Branch: `enzo/THE-39-lead-hardening`
+Linear/GitHub: THE-39 — https://linear.app/the-goose-solutions/issue/THE-39/goose-app-readiness-lead-persistence-hardening
+Status: needs-review — local endpoint hardening complete; webhook destination still awaiting Max approval/input
+Scope: Hardened `/api/lead` before any deploy/outreach. Added MVP in-memory IP rate limiting and replaced default full PII logs with a non-PII summary; full payload logs are now gated behind `LEAD_DEBUG_LOG=1`.
+Files touched:
+- `src/app/api/lead/route.ts`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/LAUNCH_RISK_AUDIT_2026-06-15.md`
+- `docs/LEAD_CAPTURE_QA_2026-06-15.md`
+- `AGENT_WORKLOG.md`
+Tests/checks:
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- Local endpoint tests on `127.0.0.1:3213/api/lead`: valid -> 200, missing consent -> 400 `missing_consent`, invalid email -> 400 `invalid_email`, honeypot -> silent 200, sixth valid POST from same test IP -> 429 `rate_limited` with `retry-after`.
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes, Proxy enabled)
+Notes:
+- `LEAD_WEBHOOK_URL` setup/smoke remains blocked until Max approves/provides destination.
+- No push, no deploy, no outreach, no spend, no CRM writes, no real prospect/client data.
+

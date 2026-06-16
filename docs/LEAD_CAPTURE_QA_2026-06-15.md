@@ -76,6 +76,21 @@ Local endpoint tests were run against a dev server on `127.0.0.1:3210` using Nod
 
 ## Remaining risks / future improvements
 
-- No rate limiting yet. Add IP/session rate limiting only when runtime/deployment target is finalized.
+- MVP rate limiting is now present (5 requests / IP / 60 seconds) using an in-memory map. Replace with KV/Redis before multi-instance public traffic.
 - Webhook response is not treated as a user-facing failure; this is intentional for MVP so a CRM outage does not block the visitor.
-- Honeypot is simple; if spam volume appears, add Turnstile or a server-side rate limiter later.
+- `LEAD_WEBHOOK_URL` remains unset/unverified until Max approves/provides the destination.
+- Honeypot is simple; if spam volume appears, add Turnstile or a server-side challenge later.
+
+## 2026-06-16 addendum — THE-39 Enzo/Hermes
+
+Changes:
+- Added an MVP in-memory rate limiter before payload processing.
+- Replaced default full lead logging with a non-PII summary: source, timestamp, email domain, booleans for phone/company, selected sector/objective, and message length.
+- Full payload logging now requires `LEAD_DEBUG_LOG=1`.
+
+Endpoint tests:
+- Valid lead -> `200 {"ok":true}` with rate-limit headers.
+- Missing consent -> `400 missing_consent`.
+- Invalid email -> `400 invalid_email`.
+- Honeypot filled -> silent `200 {"ok":true}`.
+- Sixth valid POST from the same test IP within 60 seconds -> `429 {"ok":false,"error":"rate_limited"}` with `retry-after`.

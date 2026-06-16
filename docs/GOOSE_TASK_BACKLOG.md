@@ -155,19 +155,19 @@ Notes (2026-06-15, Claude via `goose-launch-risk-auditor` scope):
 
 ### TGS-011 — Lead persistence hardening
 
-Owner: Enzo/Codex
+Owner: Enzo/Hermes
 Priority: High
-Status: Next Up
-Linear: pending or follow-up to THE-38
+Status: Done locally / webhook destination still waiting on Max
+Linear: THE-39 — https://linear.app/the-goose-solutions/issue/THE-39/goose-app-readiness-lead-persistence-hardening
 
 Acceptance:
-- `/api/lead` rate-limited before public campaigns.
-- Full PII logging removed or gated behind `LEAD_DEBUG_LOG=1`.
-- `LEAD_WEBHOOK_URL` end-to-end smoke-tested once Max provides/approves the destination.
-- `npm run lint` and `npm run build` pass.
+- `/api/lead` rate-limited before public campaigns. ✅ MVP in-memory 5/IP/min limiter added; replace with KV/Redis before multi-instance traffic.
+- Full PII logging removed or gated behind `LEAD_DEBUG_LOG=1`. ✅ default log is a non-PII summary only.
+- `LEAD_WEBHOOK_URL` end-to-end smoke-tested once Max provides/approves the destination. ⏳ still blocked on approved destination/env value.
+- `npm run lint` and `npm run build` pass. ✅
 
 Notes:
-- External webhook/env setup remains blocked until Max approves/provides the target. Local code hardening can proceed safely.
+- External webhook/env setup remains blocked until Max approves/provides the target. Local code hardening is complete.
 
 ### TGS-012 — Minimal data-handling page + consent note
 

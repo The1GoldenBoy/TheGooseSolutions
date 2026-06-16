@@ -163,7 +163,7 @@ Cannot deploy to a public domain until all of:
 - [x] P0-2 `robots.txt` (or `app/robots.ts`) excluding `/app`, `/admin`, `/api`.
 - [x] P0-3 mobile rendered QA pass for `/`, `/receptionniste-ia`, `/demo`, `/tarifs` (closes TGS-005).
 - [ ] P1-2 `LEAD_WEBHOOK_URL` configured and end-to-end smoke OK.
-- [ ] P1-3 `console.log(lead)` reduced to non-PII or env-gated.
+- [x] P1-3 `console.log(lead)` reduced to non-PII or env-gated.
 - [x] P1-4 minimal data-handling line near consent + small `/politique-de-confidentialite` page.
 - [ ] Max explicit approval per `CLAUDE.md` "Sprint 05" / `AGENTS.md` "no publish/spend/outreach".
 
@@ -172,7 +172,7 @@ Cannot deploy to a public domain until all of:
 Cannot start outreach (even soft warm) until all of:
 
 - [ ] All deploy blockers above are cleared on the live URL outreach links will point to.
-- [ ] P1-1 `/api/lead` rate limited (5 / IP / min minimum).
+- [x] P1-1 `/api/lead` rate limited (5 / IP / min minimum).
 - [x] P1-5 `/demo` calendar mockup either labelled or removed.
 - [ ] P1-6 Turnstile (or equivalent) wired before any non-trivial campaign.
 - [ ] P2-5 header-nav routes (`/services`, `/solutions`, `/a-propos`) either QA'd or pulled.
@@ -218,11 +218,12 @@ P0-1 and P0-2 are therefore closed for the current branch. P0-3 (mobile rendered
    - No blocking horizontal overflow or broken public layout found.
    - Closes P0-3 and TGS-005.
 
-3. **TGS-011 — Lead persistence hardening** (Codex/Enzo; ~1 h).
-   - Replace `console.log(lead)` with non-PII summary; gate full log behind `LEAD_DEBUG_LOG`.
-   - Add IP rate limit (in-memory map for MVP; document single-instance assumption).
-   - Configure/smoke-test `LEAD_WEBHOOK_URL` only after Max approves/provides the destination.
-   - Closes P1-1, P1-2, P1-3.
+3. **TGS-011 — Lead persistence hardening** — ✅ local code hardening implemented by Enzo/Hermes 2026-06-16 under THE-39.
+   - `console.log(lead)` replaced with non-PII summary (`courrielDomain`, booleans, selected fields, message length only).
+   - Full payload logging is gated behind `LEAD_DEBUG_LOG=1` for explicit debug sessions only.
+   - MVP in-memory IP rate limit added: 5 requests / IP / 60 seconds, with `429 rate_limited` and `retry-after`.
+   - `LEAD_WEBHOOK_URL` setup/smoke remains blocked until Max approves/provides the destination.
+   - Closes P1-1 and P1-3; P1-2 remains open.
 
 4. **TGS-012 — Minimal data-handling page + consent note** — ✅ implemented by Enzo/Hermes 2026-06-16 under THE-38.
    - `/demo` consent note: coordinates are only used to recontact for the demo; no resale or automated marketing sequence.
