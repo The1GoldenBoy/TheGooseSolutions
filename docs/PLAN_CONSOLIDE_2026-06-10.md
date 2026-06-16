@@ -331,3 +331,46 @@ Installer/configurer les outils suivants est reporté après la finalisation de 
 ### 18.4 Principe directeur
 
 Ne pas construire une machine d'acquisition avant que la vitrine et l'application puissent convertir. L'Acquisition OS doit accélérer une offre déjà démontrable, pas compenser une application inachevée.
+
+### 18.5 Workflow cible à créer plus tard
+
+Quand l'application Goose sera terminée, le workflow d'acquisition à créer sera :
+
+1. **Capture centrale dans HubSpot**
+   - HubSpot devient la mémoire commerciale : entreprises, contacts, conversations, deals, suivis et statut de chaque prospect.
+   - Aucun prospect sérieux ne doit rester seulement dans une note, un message Telegram ou un fichier local.
+
+2. **Recherche de prospects contrôlée**
+   - Apollo sert à trouver des entreprises dans l'ICP approuvé.
+   - Clay enrichit les entreprises avec signaux utiles : industrie, site web, taille, localisation, indices de besoin, données publiques.
+   - Au début : dry-run seulement, sans envoi automatique.
+
+3. **Scoring et priorisation par Enzo/agents**
+   - Les prospects sont classés selon fit, douleur probable, urgence, capacité de payer, qualité du site, volume potentiel et pertinence pour l'offre Goose.
+   - Objectif : choisir peu de bons prospects, pas créer une grosse liste froide.
+
+4. **Personnalisation et préparation du message**
+   - Claude aide à transformer l'ICP, l'offre et les observations publiques en messages humains, courts et adaptés.
+   - Enzo vérifie le ton, les risques et l'alignement avec la promesse Goose.
+   - Aucun message ne part sans approbation humaine au début.
+
+5. **Validation Max avant outreach**
+   - Max approuve : niche ciblée, message, volume, canal, promesse, limites et cadence.
+   - Pas de spam, pas de promesses de revenus, pas de pression/fearmongering.
+
+6. **Envoi contrôlé plus tard**
+   - Smartlead ou Instantly sert seulement à envoyer des campagnes très limitées et validées.
+   - Les premières campagnes doivent rester petites : qualité, réponses et apprentissage avant volume.
+
+7. **Retour automatique dans HubSpot et Linear**
+   - Réponses positives, objections, rendez-vous et suivis retournent dans HubSpot.
+   - Les améliorations de système, bugs, scripts, pages ou offres créent des tickets Linear.
+   - Chaque agent travaille selon : Linear issue → owner → branche/artifact → preuve → review.
+
+8. **Boucle d'apprentissage**
+   - Chaque semaine : analyser réponses, taux de démo, objections, offres qui résonnent, segments performants.
+   - Ajuster ICP, message, landing page, démo et produit avant d'augmenter le volume.
+
+### 18.6 Workflow en une phrase
+
+Trouver quelques prospects bien ciblés → enrichir et scorer → préparer une approche personnalisée → faire valider par Max → envoyer prudemment → suivre dans HubSpot → transformer les apprentissages en tâches Linear → améliorer l'application et l'offre.
