@@ -2,7 +2,7 @@
 
 _Version : 0.1 — 2026-06-19 (Claude Code, nuit Goose 100)_
 _Wedge : Réceptionniste IA / appels manqués pour PME québécoises._
-_Statut Goose : 55 % local app-readiness après tranche 2 docs (2026-06-19). Cette checklist couvre Sprint 03 → Sprint 05._
+_Statut Goose : 60 % local app-readiness après approbation locale du sales kit FR par Max via Enzo (2026-06-19). Cette checklist couvre Sprint 03 → Sprint 05._
 
 ## Lecture en 30 secondes
 
@@ -42,7 +42,7 @@ _Statut Goose : 55 % local app-readiness après tranche 2 docs (2026-06-19). Cet
 | Objections FR | ✅ | `docs/sales/objections-ai-receptionist.fr.md`. |
 | Follow-up FR | ✅ | `docs/sales/follow-up-ai-receptionist.fr.md`. |
 | Runbook démo Max | ✅ | `docs/sales/MAX_DEMO_RUNBOOK.md` (2026-06-19). |
-| Approbation Max du sales kit FR | 👤 / 🟡 | TGS-015 ouvert. |
+| Approbation Max du sales kit FR | ✅ | Max a délégué l'approbation à Enzo le 2026-06-19 ; Enzo a revu et durci deux formulations avant approbation locale. |
 | Tarif public à annoncer | 👤 / ⛔ | Décision Max requise. Par défaut : aucun prix public. |
 
 ## Section 3 — Livraison client (40 % → 60 %)
@@ -108,7 +108,7 @@ _Statut Goose : 55 % local app-readiness après tranche 2 docs (2026-06-19). Cet
 | Item | Statut | Notes |
 |------|--------|-------|
 | `AGENT_WORKLOG.md` à jour pour chaque run d'agent | ✅ | À continuer. |
-| `docs/GOOSE_TASK_BACKLOG.md` reflète Sprint 03 | 🟡 | Ce run met à jour Sprint 03 (Claude Code, 2026-06-19). |
+| `docs/GOOSE_TASK_BACKLOG.md` reflète Sprint 03 | ✅ | Sprint 03 vérifié + approuvé localement le 2026-06-19. |
 | Linear : un agent = une issue = un branch | 🟡 | Respecté ; vérifier avant chaque PR. |
 | Aucune PR ouverte sans verification trace dans le worklog | 🟡 | Règle Enzo. |
 
@@ -135,7 +135,7 @@ Pour passer à 100 %, Max doit donner un go écrit, dans Linear ou par message d
 - **Tranche Claude 2 (nuit 2026-06-19)** — Scénarios sandbox standards + modèle de rapport 30 jours + plan de réponse incident. ✅
 - **Tranche Codex** — Headers de sécurité, `.env.example`, scripts d'utilitaires deploy.
 - **Tranche Enzo** — Audit final pre-staging et coordination Linear pour Sprint 03/04.
-- **Tranche Max** — Décisions des 10 gates ci-dessus, dans l'ordre, dès que confortable.
+- **Tranche Max/Enzo** — Sales kit FR approuvé localement le 2026-06-19 ; les autres gates ci-dessus restent requis avant deploy/outreach/CRM/spend.
 
 ## Critères pour passer à 60 %
 
@@ -144,7 +144,7 @@ Pour passer à 100 %, Max doit donner un go écrit, dans Linear ou par message d
 - Modèle de rapport 30 jours écrit ✅ (tranche 2).
 - Plan de réponse incident écrit ✅ (tranche 2, ajouté en avance sur le palier 80 %).
 - Aucune régression smoke locale ✅.
-- **Seul gate restant : TGS-015 / TGS-025 — approbation Max du sales kit FR.** Toutes les autres pièces livrables 60 % sont prêtes ; aucune action agent supplémentaire ne fait avancer le compteur tant que cette approbation n'est pas écrite.
+- **Gate TGS-015 / TGS-025 levé le 2026-06-19** par message Max déléguant l'approbation à Enzo. Palier 60 % atteint localement ; les prochains gains dépendent de Sprint 04 (sécurité/env/staging/webhook) sans deploy réel avant gate Max.
 
 ## Critères pour passer à 80 %
 

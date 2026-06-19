@@ -4,8 +4,8 @@ _Source: local repo until Goose-specific Linear team/project exists._
 
 ## Active completion target
 
-Current official completion: **55% local app-readiness** (Sprint 03 delivery docs drafted; Max approvals still pending)
-Next target: **60%** — requires Max-approved FR sales kit (TGS-015/TGS-025) + Enzo verification pass on tranche 2 docs.
+Current official completion: **60% local app-readiness** (Sprint 03 sales + delivery system approved locally; deploy/outreach/CRM still gated)
+Next target: **80%** — requires security headers + `.env.example`, approved webhook/staging path, and pre-staging audit without crossing deploy gates.
 
 ## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
 
@@ -210,10 +210,10 @@ Acceptance:
 
 Owner: Max + Enzo
 Priority: Medium
-Status: Waiting on Max
+Status: Approved locally by Max via Enzo (2026-06-19)
 
 Acceptance:
-- Max approves or edits the FR one-pager, demo script, objections, follow-up, and cheatsheet before any outreach sequence.
+- Max approves or edits the FR one-pager, demo script, objections, follow-up, and cheatsheet before any outreach sequence. ✅ Approved by Max message authorizing Enzo to approve if good; Enzo reviewed and made one conservative objection-copy hardening edit.
 
 
 ### TGS-017 — Local readiness smoke suite
@@ -250,7 +250,7 @@ Acceptance:
 
 Owner: Claude Code
 Priority: High
-Status: Done locally / awaiting Enzo verification + Max approval
+Status: Approved locally by Max via Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Delivery SOP first client`)
 
 Scope:
@@ -264,13 +264,13 @@ Acceptance:
 
 Notes (2026-06-19, Claude Code night Goose 100):
 - Draft is local-only. No outreach, no deploy, no Linear write yet.
-- Max approval required before SOP is used on a real first client.
+- Max delegated approval to Enzo; Enzo reviewed the SOP as part of the 60% approval pass. Still no real client go-live without signed mandate + remaining launch gates.
 
 ### TGS-019 — Max demo runbook
 
 Owner: Claude Code
 Priority: High
-Status: Done locally / awaiting Max review
+Status: Approved locally by Max via Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Max demo runbook`)
 
 Scope:
@@ -283,13 +283,13 @@ Acceptance:
 - Aligned with `docs/sales/objections-ai-receptionist.fr.md`. ✅
 
 Notes:
-- Demo phone number is intentionally not hardcoded — Enzo confirms per session.
+- Demo phone number is intentionally not hardcoded — Enzo confirms per session. Enzo tightened wording so the runbook does not imply phone/SMS production behavior before provider approval.
 
 ### TGS-020 — Client intake checklist
 
 Owner: Claude Code
 Priority: High
-Status: Done locally / awaiting Enzo verification
+Status: Verified and approved locally by Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Client intake checklist`)
 
 Scope:
@@ -305,7 +305,7 @@ Acceptance:
 
 Owner: Claude Code
 Priority: High
-Status: Done locally / awaiting Enzo verification
+Status: Verified and approved locally by Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Prelaunch readiness checklist`)
 
 Scope:
@@ -321,7 +321,7 @@ Acceptance:
 
 Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: Done locally / awaiting Enzo verification
+Status: Verified and approved locally by Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Sandbox standard scenarios`)
 
 Scope:
@@ -338,7 +338,7 @@ Acceptance:
 
 Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: Done locally / awaiting Enzo verification
+Status: Verified and approved locally by Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] 30-day client report template`)
 
 Scope:
@@ -354,7 +354,7 @@ Acceptance:
 
 Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: Done locally / awaiting Enzo verification
+Status: Verified and approved locally by Enzo (2026-06-19)
 Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Incident response plan`)
 
 Scope:
@@ -370,14 +370,14 @@ Acceptance:
 
 Owner: Max
 Priority: High
-Status: Waiting on Max
+Status: Approved locally by Max via Enzo (2026-06-19)
 Linear: TGS-015 (existing) — keep open.
 
 Scope:
 - Max reads and signs off on the FR sales kit + demo runbook before any external outreach is sent.
 
 Acceptance:
-- Approval recorded in worklog or Linear.
+- Approval recorded in worklog or Linear. ✅ Recorded in `AGENT_WORKLOG.md` on 2026-06-19 after Max delegated approval to Enzo.
 
 ## Sprint 04 — 60% → 80%: Launch readiness
 

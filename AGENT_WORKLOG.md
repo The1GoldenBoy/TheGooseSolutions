@@ -795,3 +795,33 @@ Gates respected:
 - No push, no PR, no deploy, no outreach, no CRM/webhook writes, no spend, no secrets touched.
 Completion note:
 - With tranche 2 verified and committed locally, Goose can be reported as ~55% local app-readiness. Do not report 60% until Max approves the sales kit FR gate (TGS-015/TGS-025).
+
+---
+
+## 2026-06-19 — Enzo/Hermes approval pass (Sprint 03 → 60%)
+
+Date/time: 2026-06-19 morning EDT
+Agent: Enzo/Hermes
+Branch: `enzo/night-goose-100-20260619`
+Status: approved locally, needs Linear sync later
+Scope: Max delegated approval to Enzo for the Sprint 03 sales kit / demo / delivery docs with instruction to approve if good and revise if not. Enzo reviewed the FR sales kit, demo runbook, and Sprint 03 delivery readiness docs, made two conservative hardening edits, and recorded the local approval.
+Files touched:
+- `docs/sales/objections-ai-receptionist.fr.md`
+- `docs/sales/MAX_DEMO_RUNBOOK.md`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md`
+- `docs/MORNING_HANDOFF_2026-06-19.md`
+- `AGENT_WORKLOG.md`
+Review / corrections:
+- Approved FR one-pager, demo script, cheatsheet, follow-up, objections, and Max demo runbook for local use.
+- Removed the risky shorthand suggesting “une job de plus par mois” from the objections notes; replaced with conservative language about missed demand and personalized proposal.
+- Tightened phone-demo wording so the runbook does not imply SMS/rappel behavior before provider/channel approval.
+- Marked TGS-015/TGS-025 as approved locally and Sprint 03 as 60% local app-readiness.
+Gates still respected:
+- No push, no PR, no deploy, no outreach send, no CRM/webhook writes, no spend, no secrets touched.
+- Remaining gates: pricing, domain/Vercel staging, `LEAD_WEBHOOK_URL`, CRM choice, telephony/SMS provider, outreach tool/niche/batch, production deploy.
+Verification:
+- `git diff --check` -> exit 0.
+- `npm run lint` -> exit 0.
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes generated).
+- `npm run smoke:local` -> exit 0 (168/168 passed, 0 failed).

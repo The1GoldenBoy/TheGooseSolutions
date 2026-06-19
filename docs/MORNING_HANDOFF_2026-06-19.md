@@ -6,8 +6,8 @@ _Pour : Enzo/Hermes (vérification) et Max (décisions)._
 ## TL;DR
 
 - Tranches 1 et 2 de la nuit terminées : 7 nouveaux docs Sprint 03 (SOP, intake, runbook démo, prelaunch checklist, scénarios sandbox, modèle rapport 30 jours, plan d'incident), backlog + worklog à jour.
-- Aucun code touché, aucun push, aucun gate Max franchi. Tranche 1 est déjà en commit local Enzo (`20b1b20`) ; tranche 2 reste à committer après vérification Enzo.
-- Goose passe de **40 %** à **~55 %** local app-readiness après vérification/commit tranche 2 — Sprint 03 docs **rédigés**, sprint **non clos** tant que TGS-015 (sales kit FR) n'est pas approuvé par Max.
+- Aucun code touché, aucun push, aucun deploy/outreach/CRM/spend. Tranche 1 est en commit local Enzo (`20b1b20`) ; tranche 2 + hardening ops en commit local Enzo (`47abe76`).
+- Goose passe de **40 %** à **60 %** local app-readiness après vérification/commit tranche 2 puis approbation locale du sales kit FR par Max via Enzo — Sprint 03 est clos localement.
 - Blocage actuel pour avancer plus loin : **décisions Max** (gates listés dans `docs/PRELAUNCH_READINESS_CHECKLIST.md`).
 
 ## Ce qui a été créé cette nuit
@@ -27,27 +27,28 @@ Tranche 2 :
 
 Mises à jour :
 
-- `docs/GOOSE_TASK_BACKLOG.md` — Sprint 03 (TGS-018..025) avec TGS-022/023/024 → Done locally ; Sprint 04 (TGS-030..033), Sprint 05 (TGS-040..042). Cible courante : 55 %, prochaine cible 60 % (gate restant : TGS-015/TGS-025).
-- `docs/PRELAUNCH_READINESS_CHECKLIST.md` — Section 3 et Section 7 mises à jour ; statut global 55 %.
+- `docs/GOOSE_TASK_BACKLOG.md` — Sprint 03 (TGS-018..025) vérifié + approuvé localement ; Sprint 04 (TGS-030..033), Sprint 05 (TGS-040..042). Cible courante : 60 %, prochaine cible 80 % (sécurité/env/staging/webhook sans deploy réel avant gate Max).
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md` — Section 3 et Section 7 mises à jour ; statut global 60 % après approbation locale.
 - `AGENT_WORKLOG.md` — Entrées tranches 1 et 2.
 
-## Ce que Enzo doit vérifier
+## Ce que Enzo a vérifié
 
-- Lire les 7 nouveaux docs et faire une passe de cohérence (ton, redites, contradictions avec les docs existants).
-- Confirmer que la SOP, l'intake, les scénarios sandbox, le plan d'incident et le modèle 30 jours ne contredisent pas `docs/PLAN_CONSOLIDE_2026-06-10.md`.
-- Re-faire un `npm run lint`, `npm run build`, `npm run smoke:local` pour confirmer non-régression (tranches docs-only, donc devrait être trivialement vert).
-- Ouvrir les issues Linear TGS-018 à TGS-025 dans le projet Goose Acquisition OS via `goose-linear-github-coordinator` ; marquer TGS-022/023/024 comme « Done locally / awaiting Enzo verification ».
+- Lire les 7 nouveaux docs et faire une passe de cohérence (ton, redites, contradictions avec les docs existants). ✅
+- Confirmer que la SOP, l'intake, les scénarios sandbox, le plan d'incident et le modèle 30 jours ne contredisent pas `docs/PLAN_CONSOLIDE_2026-06-10.md`. ✅
+- Re-faire un `npm run lint`, `npm run build`, `npm run smoke:local` pour confirmer non-régression. ✅
+- Ouvrir les issues Linear TGS-018 à TGS-025 dans le projet Goose Acquisition OS via `goose-linear-github-coordinator`. 🟡 Reste à synchroniser; non bloquant pour readiness locale.
 
-## Ce que Max doit décider (ordre proposé)
+## Ce que Max doit décider ensuite (ordre proposé)
 
 1. **Lire la SOP + le runbook démo** (≤ 30 min de lecture) et valider que le ton et le scope reflètent ta vision.
-2. **Approuver le sales kit FR (TGS-015/TGS-025)** pour qu'on puisse passer en outreach plus tard.
-3. **Décider du tarif public** (oui/non + niveaux). Tant que c'est non clarifié, aucun prix sur le site.
-4. **Décider du domaine + Vercel staging** (est-ce qu'on peut préparer le preview ?).
-5. **Décider du `LEAD_WEBHOOK_URL`** (destination + format).
-6. **Décider du CRM** (HubSpot ou non).
-7. **Décider du fournisseur téléphonie / SMS** (Twilio, OpenPhone, autre).
-8. **Décider de l'outil outreach** et de la niche prioritaire.
+2. **Décider du tarif public** (oui/non + niveaux). Tant que c'est non clarifié, aucun prix sur le site.
+3. **Décider du domaine + Vercel staging** (est-ce qu'on peut préparer le preview ?).
+4. **Décider du `LEAD_WEBHOOK_URL`** (destination + format).
+5. **Décider du CRM** (HubSpot ou non).
+6. **Décider du fournisseur téléphonie / SMS** (Twilio, OpenPhone, autre).
+7. **Décider de l'outil outreach** et de la niche prioritaire.
+
+Déjà levé : **sales kit FR / runbook démo approuvés localement** le 2026-06-19 par Max via Enzo.
 
 Détails complets : `docs/PRELAUNCH_READINESS_CHECKLIST.md` Section « Gates Max résumés ».
 

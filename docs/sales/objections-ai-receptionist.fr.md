@@ -38,5 +38,5 @@ Pour chaque objection : ce que le propriétaire pense vraiment, puis une répons
 - Reconnaître l'objection avant de répondre. Jamais contredire sèchement.
 - Ramener à la simplicité et aux demandes manquées.
 - Aucun prix sorti de nulle part, aucune promesse de revenus.
-- Sur l'argent : ramener à la valeur (« une job de plus par mois ») et à la proposition après démo.
+- Sur l'argent : ramener aux demandes manquées et à la proposition personnalisée après la démo. Ne jamais promettre qu'une seule job paie le service.
 - Finir en ouvrant la prochaine étape.

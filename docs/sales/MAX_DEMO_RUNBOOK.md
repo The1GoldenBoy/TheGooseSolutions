@@ -75,9 +75,9 @@ Deux variantes selon le canal qui parle le plus au prospect :
 
 **Variante A — appel téléphone (préférée si le prospect a confirmé en découverte qu'il manque des appels)**
 - « Je vais vous demander de composer un numéro, et de raccrocher tout de suite. »
-- Donner le numéro de démo Goose (à confirmer avec Enzo avant chaque session — voir « Numéros et accès »).
-- Laisser le prospect composer, raccrocher, et **rester silencieux** pendant que l'assistant rappelle / envoie le message.
-- Quand l'assistant répond, laisser le silence. Le prospect réagit en premier.
+- Donner le numéro de démo Goose seulement s'il est confirmé pour cette session (voir « Numéros et accès »).
+- Laisser le prospect composer, raccrocher, et **rester silencieux** pendant que le scénario de démo déclenche la réponse prévue (SMS / rappel / notification selon le setup confirmé).
+- Quand la réponse de démo arrive, laisser le silence. Le prospect réagit en premier.
 
 **Variante B — formulaire web (si le prospect est plus axé site/lead web)**
 - Ouvrir l'onglet 3 (`/demo`).
@@ -85,7 +85,7 @@ Deux variantes selon le canal qui parle le plus au prospect :
 - Remplir : prénom test, courriel test (ex. ton propre alias), une phrase « besoin d'un service rapidement ».
 - Cocher le consentement.
 - Soumettre. Le prospect voit la confirmation à l'écran.
-- Expliquer : « Côté assistant, ça part dans le routing. Côté client, il reçoit déjà la première réponse. »
+- Expliquer : « Côté assistant, ça part dans le routing de démo. En production, la première réponse part seulement quand le canal et les messages sont approuvés. »
 - **Ne pas** montrer où ça arrive en interne (pas d'onglet `/app` ou de dashboard CRM).
 
 ### Minute 15–18 — Transition (pas de site)
