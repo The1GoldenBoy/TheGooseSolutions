@@ -166,7 +166,7 @@ Compléter au moins 10 questions/réponses fréquentes. L'assistant utilisera ce
 - [ ] Aucun secret (mot de passe, clé API client) ne se trouve dans ce document. Tout secret est dans le gestionnaire de secrets Goose.
 - [ ] Toute intégration CRM/webhook a été escaladée à Max et un gate écrit a été donné.
 - [ ] Le ton et les mots interdits sont reportés dans le document de rédaction des messages.
-- [ ] Le routage est testable en sandbox avec les 5 scénarios standards (appel manqué, formulaire valide, formulaire incomplet, texto urgence, message hors-heures).
+- [ ] Le routage est testable en sandbox avec les scénarios standards définis dans `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (appel manqué, formulaire valide, SMS standard, hors-heures, hors-fit, urgence/pas pour l'IA, doublon multi-canal, variation FR/EN si bilingue, opt-out).
 
 ## Critères d'acceptation de cette checklist
 

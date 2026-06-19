@@ -2,7 +2,7 @@
 
 _Version : 0.1 — 2026-06-19 (Claude Code, nuit Goose 100)_
 _Wedge : Réceptionniste IA / appels manqués pour PME québécoises._
-_Statut Goose : 40 % local app-readiness en sortie de Sprint 02. Cette checklist couvre Sprint 03 → Sprint 05._
+_Statut Goose : 55 % local app-readiness après tranche 2 docs (2026-06-19). Cette checklist couvre Sprint 03 → Sprint 05._
 
 ## Lecture en 30 secondes
 
@@ -51,8 +51,9 @@ _Statut Goose : 40 % local app-readiness en sortie de Sprint 02. Cette checklist
 |------|--------|-------|
 | SOP livraison premier client | ✅ | `docs/delivery/FIRST_CLIENT_DELIVERY_SOP.md` (2026-06-19). |
 | Intake client checklist | ✅ | `docs/delivery/CLIENT_INTAKE_CHECKLIST.md` (2026-06-19). |
-| Document « scénarios sandbox standards » (5 cas) | 🟡 | À écrire avant le 1er client. Codex peut le rédiger. |
-| Modèle de rapport 30 jours | 🟡 | À écrire avant la fin du 1er mandat. |
+| Document « scénarios sandbox standards » (9 cas) | ✅ | `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (2026-06-19, tranche 2). À rejouer après chaque correction de message/routing. |
+| Modèle de rapport 30 jours | ✅ | `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md` (2026-06-19, tranche 2). À relire par Max avant le 1er envoi réel. |
+| Plan de réponse incident | ✅ | `docs/delivery/INCIDENT_RESPONSE_PLAN.md` (2026-06-19, tranche 2). À activer dès le 1er go-live. |
 | Politique de retours / remboursement | 👤 | Décision Max — pas urgent avant 1er client signé. |
 
 ## Section 4 — Déploiement (60 % → 90 %)
@@ -99,7 +100,7 @@ _Statut Goose : 40 % local app-readiness en sortie de Sprint 02. Cette checklist
 | Pas de captures de conversations clients réelles publiées | ✅ | Données mock seulement. |
 | PII : logs de lead non détaillés en prod | ✅ | `LEAD_DEBUG_LOG=0` par défaut. |
 | Captures du `/admin` et `/app` jamais publiées | ✅ | Pages bloquées en prod par proxy. |
-| Plan de réponse incident (qui notifier, comment couper l'assistant) | 🟡 | À écrire avant le 1er go-live client. |
+| Plan de réponse incident (qui notifier, comment couper l'assistant) | ✅ | `docs/delivery/INCIDENT_RESPONSE_PLAN.md` (2026-06-19, tranche 2). À activer dès le 1er go-live. |
 | Sauvegarde des messages validés client (versionnés) | 🟡 | À structurer dans le repo interne / Linear. |
 
 ## Section 8 — Coordination et journalisation
@@ -130,8 +131,8 @@ Pour passer à 100 %, Max doit donner un go écrit, dans Linear ou par message d
 
 ## Prochaines tranches recommandées
 
-- **Tranche Claude 1 (cette nuit)** — SOP livraison + intake + runbook + cette checklist. ✅
-- **Tranche Claude 2** — Document « scénarios sandbox standards » + modèle de rapport 30 jours + plan de réponse incident. À planifier.
+- **Tranche Claude 1 (nuit 2026-06-19)** — SOP livraison + intake + runbook + cette checklist. ✅
+- **Tranche Claude 2 (nuit 2026-06-19)** — Scénarios sandbox standards + modèle de rapport 30 jours + plan de réponse incident. ✅
 - **Tranche Codex** — Headers de sécurité, `.env.example`, scripts d'utilitaires deploy.
 - **Tranche Enzo** — Audit final pre-staging et coordination Linear pour Sprint 03/04.
 - **Tranche Max** — Décisions des 10 gates ci-dessus, dans l'ordre, dès que confortable.
@@ -139,16 +140,17 @@ Pour passer à 100 %, Max doit donner un go écrit, dans Linear ou par message d
 ## Critères pour passer à 60 %
 
 - SOP livraison ✅, intake ✅, runbook ✅, prelaunch checklist ✅.
-- TGS-015 (sales kit) résolu par Max.
-- Scénarios sandbox standards écrits.
-- Modèle de rapport 30 jours écrit.
-- Aucune régression smoke locale.
+- Scénarios sandbox standards écrits ✅ (tranche 2).
+- Modèle de rapport 30 jours écrit ✅ (tranche 2).
+- Plan de réponse incident écrit ✅ (tranche 2, ajouté en avance sur le palier 80 %).
+- Aucune régression smoke locale ✅.
+- **Seul gate restant : TGS-015 / TGS-025 — approbation Max du sales kit FR.** Toutes les autres pièces livrables 60 % sont prêtes ; aucune action agent supplémentaire ne fait avancer le compteur tant que cette approbation n'est pas écrite.
 
 ## Critères pour passer à 80 %
 
 - Headers de sécurité ajoutés.
 - Webhook destination décidée (même si pas activée).
-- Plan de réponse incident écrit.
+- Plan de réponse incident écrit ✅ (déjà livré en tranche 2).
 - Staging Vercel approuvé par Max (sans encore activer outreach).
 
 ## Critères pour passer à 100 %

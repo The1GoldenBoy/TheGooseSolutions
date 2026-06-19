@@ -724,3 +724,74 @@ Notes:
 - No push, no PR, no deploy, no outreach, no CRM/webhook writes, no spend, no secrets touched.
 - All new docs are explicit about Max-gated steps and do not promise revenue, Loi 25, or delivery time guarantees.
 - No agent claimed a Linear issue in this run — coordinator should be invoked next session.
+
+---
+
+## 2026-06-19 — Claude Code (night Goose 100, Sprint 03 docs tranche 2)
+
+Date/time: 2026-06-19 overnight (tranche 2)
+Agent: Claude Code (Opus 4.7) night sprint
+Branch: `enzo/night-goose-100-20260619` (pre-existing; no commit by Claude)
+Linear/GitHub: not opened yet — `goose-linear-github-coordinator` should open / update TGS-022 / TGS-023 / TGS-024 in the Goose Acquisition OS project before Enzo verification.
+Status: needs-review
+Scope: Closed Sprint 03 docs package — sandbox scenarios, 30-day report template, incident response plan. Moves Goose to ~55% local app-readiness. No code touched.
+Files touched:
+- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (new — 9 scénarios standards)
+- `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md` (new — modèle ≤ 3 pages, placeholders honnêtes)
+- `docs/delivery/INCIDENT_RESPONSE_PLAN.md` (new — sévérités S0/S1/S2/S3, containment, comms, post-mortem)
+- `docs/GOOSE_TASK_BACKLOG.md` (TGS-022/023/024 → Done locally, completion target → 55%)
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md` (Section 3 mise à jour ; statut global → 55%)
+- `docs/MORNING_HANDOFF_2026-06-19.md` (tranche 2 ajoutée au handoff matinal)
+- `AGENT_WORKLOG.md` (cette entrée)
+Untouched intentionally:
+- `src/**`, `package.json`, config, secrets — tranche docs-only.
+- `.hermes-night-goose-100-prompt.md`.
+- `docs/business-plan.md` (note future préservée).
+Tests:
+- `git diff --check` -> exit 0.
+- `npm run lint` -> exit 0.
+- `npm run build` and `npm run smoke:local` not re-run: tranche est strictement docs-only, aucun changement de `src/`/config/package, donc parité avec le dernier run TGS-017 vert préservée.
+Blockers / gates remaining (unchanged from tranche 1, Max approval required):
+- Approbation Max du sales kit FR (TGS-015 / TGS-025) — bloque le passage officiel à 60 %.
+- Tarif public, domaine + Vercel staging/prod, `LEAD_WEBHOOK_URL`, CRM, fournisseur téléphonie/SMS, outil + niche outreach.
+Recommended tranche 3:
+- Codex lane : security headers (CSP minimale, X-Frame-Options, Referrer-Policy), `.env.example` documenté, fiche de déploiement Vercel sans déployer.
+- Claude lane (optionnelle, plus tard) : `docs/delivery/DELIVERY_ACCEPTANCE_CHECKLIST.md` reliant SOP → go-live + section "pilot boundaries" dans la SOP.
+Notes:
+- No push, no PR, no deploy, no outreach, no CRM/webhook writes, no spend, no secrets touched.
+- All new docs respect Max gates and avoid revenue / Loi 25 / hard-delay claims.
+- Coordinator still needs to open Linear issues for TGS-022/023/024 before Enzo verification can be signed off.
+
+---
+
+## 2026-06-19 — Enzo/Hermes verification (Sprint 03 docs tranche 2)
+
+Date/time: 2026-06-19 02:46–02:52 EDT
+Agent: Enzo/Hermes final verifier after Claude Code + specialist-lane pass
+Branch: `enzo/night-goose-100-20260619`
+Status: verified locally, ready for local commit
+Scope: Verified Claude tranche 2 docs plus specialist hardening edits. No code/source/config/package changes introduced.
+Files verified / finalized:
+- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md`
+- `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md`
+- `docs/delivery/INCIDENT_RESPONSE_PLAN.md`
+- `docs/delivery/CLIENT_INTAKE_CHECKLIST.md`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md`
+- `docs/MORNING_HANDOFF_2026-06-19.md`
+- `AGENT_WORKLOG.md`
+Specialist pass result:
+- Small bounded Claude specialist pass completed with internal `exit_code=0` and log summary under `.hermes/night-runs/claude-night-specialists-small-20260619-023753.log`.
+- Lanes used/simulated: launch-risk auditor, Québec sales/copy polisher, integration steward.
+Corrections made by Enzo after review:
+- Morning handoff corrected to mention existing local commit `20b1b20` for tranche 1 and tranche 2 pending commit.
+- Morning handoff verification section updated after full build + smoke were rerun.
+Verification commands:
+- `git diff --check` -> exit 0.
+- `npm run lint` -> exit 0 (`tsc --noEmit`).
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes generated).
+- `npm run smoke:local` -> exit 0 (168/168 passed, 0 failed).
+Gates respected:
+- No push, no PR, no deploy, no outreach, no CRM/webhook writes, no spend, no secrets touched.
+Completion note:
+- With tranche 2 verified and committed locally, Goose can be reported as ~55% local app-readiness. Do not report 60% until Max approves the sales kit FR gate (TGS-015/TGS-025).

@@ -5,26 +5,38 @@ _Pour : Enzo/Hermes (vérification) et Max (décisions)._
 
 ## TL;DR
 
-- Tranche 1 de la nuit terminée : 4 nouveaux docs Sprint 03, backlog mis à jour, worklog mis à jour.
-- Aucun code touché, aucun commit, aucun push, aucun gate Max franchi.
-- Goose passe de **40 %** à **~45 %** local app-readiness (matériel de livraison + runbook + checklist prelaunch).
-- Blocage actuel pour avancer plus loin : **décisions Max** (10 gates listés dans `docs/PRELAUNCH_READINESS_CHECKLIST.md`).
+- Tranches 1 et 2 de la nuit terminées : 7 nouveaux docs Sprint 03 (SOP, intake, runbook démo, prelaunch checklist, scénarios sandbox, modèle rapport 30 jours, plan d'incident), backlog + worklog à jour.
+- Aucun code touché, aucun push, aucun gate Max franchi. Tranche 1 est déjà en commit local Enzo (`20b1b20`) ; tranche 2 reste à committer après vérification Enzo.
+- Goose passe de **40 %** à **~55 %** local app-readiness après vérification/commit tranche 2 — Sprint 03 docs **rédigés**, sprint **non clos** tant que TGS-015 (sales kit FR) n'est pas approuvé par Max.
+- Blocage actuel pour avancer plus loin : **décisions Max** (gates listés dans `docs/PRELAUNCH_READINESS_CHECKLIST.md`).
 
 ## Ce qui a été créé cette nuit
+
+Tranche 1 :
 
 - `docs/delivery/FIRST_CLIENT_DELIVERY_SOP.md` — SOP de bout en bout pour livrer le premier client Réceptionniste IA (9 étapes, critères d'acceptation, gates Max).
 - `docs/delivery/CLIENT_INTAKE_CHECKLIST.md` — 13 sections de questions/réponses à remplir avec le client.
 - `docs/sales/MAX_DEMO_RUNBOOK.md` — Runbook démo 30 min (timing, stop points, routes interdites).
 - `docs/PRELAUNCH_READINESS_CHECKLIST.md` — Source de vérité pour tous les blocages restants avant staging / prod / outreach.
-- `docs/GOOSE_TASK_BACKLOG.md` — Sprint 03 (TGS-018..025), Sprint 04 (TGS-030..033), Sprint 05 (TGS-040..042). Cible réajustée : 45 %, prochaine cible 60 %.
-- `AGENT_WORKLOG.md` — Entrée 2026-06-19 (cette tranche).
+
+Tranche 2 :
+
+- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` — 9 scénarios standards à rejouer avant chaque go-live et après chaque correction.
+- `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md` — Modèle ≤ 3 pages, placeholders honnêtes, aucun KPI inventé.
+- `docs/delivery/INCIDENT_RESPONSE_PLAN.md` — Sévérités S0/S1/S2/S3, containment, communication, post-mortem.
+
+Mises à jour :
+
+- `docs/GOOSE_TASK_BACKLOG.md` — Sprint 03 (TGS-018..025) avec TGS-022/023/024 → Done locally ; Sprint 04 (TGS-030..033), Sprint 05 (TGS-040..042). Cible courante : 55 %, prochaine cible 60 % (gate restant : TGS-015/TGS-025).
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md` — Section 3 et Section 7 mises à jour ; statut global 55 %.
+- `AGENT_WORKLOG.md` — Entrées tranches 1 et 2.
 
 ## Ce que Enzo doit vérifier
 
-- Lire les 4 nouveaux docs et faire une passe de cohérence (ton, redites, contradictions avec les docs existants).
-- Confirmer que la SOP et la checklist intake ne contredisent pas `docs/PLAN_CONSOLIDE_2026-06-10.md`.
-- Re-faire un `npm run lint`, `npm run build`, `npm run smoke:local` pour confirmer non-régression (tranche docs-only, donc devrait être trivialement vert).
-- Ouvrir les issues Linear TGS-018 à TGS-025 dans le projet Goose Acquisition OS via `goose-linear-github-coordinator`.
+- Lire les 7 nouveaux docs et faire une passe de cohérence (ton, redites, contradictions avec les docs existants).
+- Confirmer que la SOP, l'intake, les scénarios sandbox, le plan d'incident et le modèle 30 jours ne contredisent pas `docs/PLAN_CONSOLIDE_2026-06-10.md`.
+- Re-faire un `npm run lint`, `npm run build`, `npm run smoke:local` pour confirmer non-régression (tranches docs-only, donc devrait être trivialement vert).
+- Ouvrir les issues Linear TGS-018 à TGS-025 dans le projet Goose Acquisition OS via `goose-linear-github-coordinator` ; marquer TGS-022/023/024 comme « Done locally / awaiting Enzo verification ».
 
 ## Ce que Max doit décider (ordre proposé)
 
@@ -46,34 +58,32 @@ Détails complets : `docs/PRELAUNCH_READINESS_CHECKLIST.md` Section « Gates Max
 - Pas de code Codex (headers de sécurité, `.env.example`) : tranche distincte recommandée pour Codex.
 - Pas de modifications à `docs/business-plan.md` au-delà de ce qui était déjà fait (la note future « système IA client » est préservée telle quelle).
 
-## Prochaine tranche Claude recommandée
+## Prochaine tranche recommandée
 
-Tranche 2 (à lancer quand Enzo a passé une revue) :
-
-- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` — 5 scénarios standards (appel manqué, formulaire valide, formulaire incomplet, texto urgence, message hors-heures) avec comportement attendu et critères d'acceptation.
-- `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md` — Modèle de rapport 30 jours, ≤ 3 pages.
-- `docs/INCIDENT_RESPONSE_PLAN.md` — Plan d'action si l'assistant fait une erreur côté client (qui notifier, comment couper).
-
-Ces trois docs fermeraient Sprint 03 (45 % → ~55 %).
-
-Tranche 3 (Codex/Enzo lane) :
+Tranche 3 (Codex/Enzo lane, à lancer après Enzo verification des tranches 1+2) :
 
 - Security headers (CSP minimale, X-Frame-Options, Referrer-Policy).
 - `.env.example` documenté.
 - Préparation de la fiche de déploiement Vercel (sans déployer).
 
+Tranche Claude future (optionnelle) :
+
+- `docs/delivery/DELIVERY_ACCEPTANCE_CHECKLIST.md` reliant SOP → go-live + section « pilot boundaries » dans la SOP.
+
 ## Risques résiduels notables
 
-- Aucun document de réponse incident — risque modéré tant qu'aucun client n'est en prod, mais à écrire avant le 1er go-live.
+- Plan d'incident écrit mais **jamais répété** — la procédure de coupure rapide (≤ 5 min) doit être testée avant le 1er go-live (voir checklist Section « Préparation avant le 1er go-live » du plan).
 - `LEAD_WEBHOOK_URL` toujours absent → leads vivent en mémoire dans le terminal Next.js (acceptable pour tests, pas pour prod).
 - Aucun rate limit distribué (in-memory seulement) → suffisant pour test fermé, à remplacer avant trafic public.
 - Aucun Turnstile / challenge sur `/demo` → suffisant pour test fermé, à activer avant outreach.
+- Aucun client signé, donc rôles First Responder / Tech Lead / Reviewer du plan d'incident sont tous portés par Max par défaut.
 
 ## Verifications faites
 
 - `git diff --check` exit 0.
 - `npm run lint` exit 0.
-- `npm run build` et `npm run smoke:local` non rejoués cette nuit : tranche docs-only, parité préservée avec le dernier run TGS-017 vert.
+- `npm run build` exit 0 — Next.js 16.2.6, 23/23 routes générées.
+- `npm run smoke:local` exit 0 — 168/168 checks passed.
 - Aucune fuite de secret. Aucune PII. Aucun nom de prospect réel.
 
 ## Quoi NE PAS faire avant gate Max

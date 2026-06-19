@@ -4,8 +4,8 @@ _Source: local repo until Goose-specific Linear team/project exists._
 
 ## Active completion target
 
-Current official completion: **45% local app-readiness** (Sprint 03 in progress)
-Next target: **60%** (delivery system fully drafted, Max-approved sales kit)
+Current official completion: **55% local app-readiness** (Sprint 03 delivery docs drafted; Max approvals still pending)
+Next target: **60%** — requires Max-approved FR sales kit (TGS-015/TGS-025) + Enzo verification pass on tranche 2 docs.
 
 ## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
 
@@ -317,48 +317,54 @@ Acceptance:
 - All 10 Max gates explicitly listed. ✅
 - Aligned with current Sprint 02 outcomes. ✅
 
-### TGS-022 — Sandbox standard scenarios (5 cases)
+### TGS-022 — Sandbox standard scenarios
 
-Owner: Codex or Claude tranche 2
+Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: To do
-Linear: to open
+Status: Done locally / awaiting Enzo verification
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Sandbox standard scenarios`)
 
 Scope:
-- Document 5 standard scenarios for sandbox testing per client: missed call, valid form, incomplete form, urgent text, after-hours message.
-- Each scenario lists expected behavior, routing, and acceptance criteria.
+- Document the standard scenarios that must pass in sandbox before any first client go-live: missed call (heures ouvrables), formulaire web valide, SMS standard, lead hors-heures, lead hors-fit, urgence/pas pour l'IA, doublon multi-canal, variation FR/EN, opt-out/confidentialité.
+- Each scenario lists purpose, input, expected behavior, routing, pass/fail criteria, and what to log.
+- Used during Étape 5 (sandbox config) and Étape 6 (validation client) of the delivery SOP.
 
 Acceptance:
-- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (or similar) exists.
-- Used during Étape 5 of the delivery SOP.
+- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` exists. ✅
+- Scenarios are simulated/local only — no real customer contact. ✅
+- Cross-links with the SOP and intake checklist. ✅
 
 ### TGS-023 — 30-day client report template
 
-Owner: Codex or Claude tranche 2
+Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: To do
-Linear: to open
+Status: Done locally / awaiting Enzo verification
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] 30-day client report template`)
 
 Scope:
 - Template ≤ 3 pages used at Étape 9 of the SOP.
-- Sections: what was installed, volume by channel, concrete examples (anonymized), what could be added, recommended decision.
+- Sections: contexte, ce qu'on a installé, volume mesuré par canal, délais médiane/p90, exemples anonymisés, problèmes et corrections, améliorations livrées, options pour les 30 prochains jours, décision recommandée, décision attendue côté client.
 
 Acceptance:
-- Template file under `docs/delivery/` exists.
-- No promise of revenue or hard KPI is embedded by default.
+- `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md` exists. ✅
+- Aucun chiffre fictif, aucun KPI promis publiquement par défaut. ✅
+- Placeholder explicite pour "non mesuré" plutôt qu'estimation. ✅
 
 ### TGS-024 — Incident response plan (Goose-side)
 
-Owner: Enzo or Claude tranche 3
+Owner: Claude Code tranche 2 → Enzo verification + Max read
 Priority: Medium
-Status: To do
-Linear: to open
+Status: Done locally / awaiting Enzo verification
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Incident response plan`)
 
 Scope:
-- Plan to follow if the assistant misbehaves with a real client (wrong answer, double booking, leak): who notifies whom, how to disable a channel quickly, what to communicate to the client.
+- Plan opérationnel pour les incidents côté client : sévérités S0/S1/S2/S3, containment par canal, communication au client signé, gestion d'une demande de retrait de données, post-mortem.
+- Couvre : mauvaise réponse, mauvais ton, fuite/PII, urgence santé/sécurité/légal, doubles envois, panne d'infra (webhook/SMS/dashboard), opt-out client final.
 
 Acceptance:
-- Doc exists before first client goes live.
+- `docs/delivery/INCIDENT_RESPONSE_PLAN.md` exists. ✅
+- Aucun engagement légal, aucune communication publique sans gate Max. ✅
+- Référence claire à `SANDBOX_STANDARD_SCENARIOS.md` pour la validation post-correction. ✅
 
 ### TGS-025 — Sales kit approval by Max (carries TGS-015)
 
