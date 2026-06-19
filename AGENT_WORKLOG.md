@@ -682,3 +682,45 @@ Checks/evidence:
 - Smoke coverage: 8 public routes 200, `/app` and `/admin` 404 gated, `robots.txt` internal/API disallows, forbidden stale-copy scan clean, THE-43 hero proof points present, `/api/lead` valid/invalid/honeypot/rate-limit behavior.
 Notes:
 - No push, PR, deploy, outreach, spend, CRM/webhook writes, external network, or secrets.
+
+---
+
+## 2026-06-19 — Claude Code (night Goose 100, Sprint 03 docs tranche)
+
+Date/time: 2026-06-19 overnight
+Agent: Claude Code (Opus 4.7) night sprint
+Branch: `enzo/night-goose-100-20260619` (pre-existing; no commit by Claude)
+Linear/GitHub: not opened yet — `goose-linear-github-coordinator` should open TGS-018 / TGS-019 / TGS-020 / TGS-021 in the Goose Acquisition OS project before Enzo verification.
+Status: needs-review
+Scope: Drafted Sprint 03 (40% → 60%) delivery + sales operations package, locally only. Goal: move Goose from 40% to ~45–50% local app-readiness by producing the operational docs Max/Enzo need before any first client engagement, without crossing push / deploy / outreach / CRM / webhook gates.
+Files touched:
+- `docs/delivery/FIRST_CLIENT_DELIVERY_SOP.md` (new)
+- `docs/delivery/CLIENT_INTAKE_CHECKLIST.md` (new)
+- `docs/sales/MAX_DEMO_RUNBOOK.md` (new)
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md` (new)
+- `docs/GOOSE_TASK_BACKLOG.md` (Sprint 03/04/05 items + revised completion target)
+- `AGENT_WORKLOG.md` (this entry)
+- `docs/MORNING_HANDOFF_2026-06-19.md` (new — short handoff for Enzo/Max)
+Existing dirty change preserved (untouched by this run): `docs/business-plan.md` future-client-AI-system note kept as-is (already aligned with plan).
+Untouched intentionally:
+- `.hermes-night-goose-100-prompt.md` (Hermes coordination artifact, left alone).
+- `src/**` (no code changes this tranche).
+Tests:
+- `git diff --check` -> exit 0
+- `npm run lint` -> exit 0
+- Build/smoke not re-run: this tranche is docs-only, no `src/`/config/package change → build/smoke parity with the previous TGS-017 run preserved.
+Blockers / gates remaining (Max approval required, do not bypass):
+- Tarif public (oui/non + niveaux).
+- Domaine + Vercel staging + Vercel prod.
+- `LEAD_WEBHOOK_URL` destination + format.
+- CRM (HubSpot ou autre) — décision et schéma.
+- Outreach (outil, niche, cadence, batch initial).
+- Numéro téléphonie / SMS (fournisseur + budget).
+- Approbation finale du sales kit FR (TGS-015/TGS-025).
+Next Claude tranche recommendation:
+- Tranche 2 (after Enzo verification + Max read): write `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (5 cases), `docs/delivery/THIRTY_DAY_REPORT_TEMPLATE.md`, and `docs/INCIDENT_RESPONSE_PLAN.md` to round Sprint 03 → 60%.
+- Tranche 3 (Codex lane recommended): security headers + `.env.example` + minimal CSP, gated behind no-deploy rules.
+Notes:
+- No push, no PR, no deploy, no outreach, no CRM/webhook writes, no spend, no secrets touched.
+- All new docs are explicit about Max-gated steps and do not promise revenue, Loi 25, or delivery time guarantees.
+- No agent claimed a Linear issue in this run — coordinator should be invoked next session.

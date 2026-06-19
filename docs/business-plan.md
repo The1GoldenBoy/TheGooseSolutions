@@ -60,6 +60,34 @@ Pourquoi ce wedge est prioritaire maintenant:
 
 Note historique: l’ancien plan **Québec Compliance Readiness Audit** est conservé comme référence inactive dans `docs/archive/QUEBEC_COMPLIANCE_AUDIT_PLAN.md`.
 
+## Piste future à conserver au plan: système IA client réplicable
+
+À moyen terme, The Goose Solutions pourrait aussi offrir aux clients le même type de système opérationnel que celui utilisé en interne: un environnement IA préconfiguré, relié aux bons outils, avec instructions, garde-fous, routines et automatisations déjà préparées.
+
+Positionnement possible:
+
+> On ne vend pas seulement un assistant IA. On installe un mini système d’opérations IA pour que l’entreprise puisse travailler avec ses propres agents, ses propres documents et ses propres workflows.
+
+Ce n’est pas la priorité de lancement. Pour l’instant, cette piste reste dans le plan comme option stratégique future, après validation du wedge Réceptionniste IA.
+
+Composantes possibles:
+
+- Installation guidée d’un environnement IA client.
+- Configuration des outils de communication et de travail.
+- Connexion aux comptes IA ou fournisseurs approuvés du client lorsque pertinent.
+- Base de connaissances interne et documentation client.
+- Routines de préflight, diagnostic et vérification.
+- Automatisations simples et explicables.
+- Garde-fous: aucune commande opaque, aucune action risquée sans approbation claire du client.
+- Formation pour que le client apprenne à opérer et maintenir son propre système.
+
+Utilité business:
+
+- Offre premium additionnelle pour clients avancés.
+- Différenciation forte versus agence IA générique.
+- Potentiel de récurrence via maintenance, mises à jour et optimisation.
+- Produit transférable à plusieurs niches si le modèle fonctionne.
+
 Livrables:
 
 - Audit initial

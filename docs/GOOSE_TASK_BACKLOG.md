@@ -4,8 +4,8 @@ _Source: local repo until Goose-specific Linear team/project exists._
 
 ## Active completion target
 
-Current official completion: **40% local app-readiness**
-Next target: **50%**
+Current official completion: **45% local app-readiness** (Sprint 03 in progress)
+Next target: **60%** (delivery system fully drafted, Max-approved sales kit)
 
 ## Sprint 01 — 10% → 20%: Workflow foundation and repo stabilization
 
@@ -246,12 +246,192 @@ Acceptance:
 
 ## Sprint 03 — 40% → 60%: Sales and delivery system
 
-Planned after Sprint 02 is verified.
+### TGS-018 — First-client delivery SOP
+
+Owner: Claude Code
+Priority: High
+Status: Done locally / awaiting Enzo verification + Max approval
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Delivery SOP first client`)
+
+Scope:
+- End-to-end SOP from pre-demo → discovery → setup → testing → go-live → 30-day optimization for Réceptionniste IA wedge.
+- Explicit Max gates flagged at every risky step.
+
+Acceptance:
+- `docs/delivery/FIRST_CLIENT_DELIVERY_SOP.md` exists with concrete checklists per stage. ✅
+- No revenue guarantee, no Loi 25 angle, no public price. ✅
+- Cross-links to intake checklist and demo runbook. ✅
+
+Notes (2026-06-19, Claude Code night Goose 100):
+- Draft is local-only. No outreach, no deploy, no Linear write yet.
+- Max approval required before SOP is used on a real first client.
+
+### TGS-019 — Max demo runbook
+
+Owner: Claude Code
+Priority: High
+Status: Done locally / awaiting Max review
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Max demo runbook`)
+
+Scope:
+- 30 min flow: 2 min prep → 5 min discovery → 10 min site demo on `/`, `/receptionniste-ia`, `/demo` → transition → closing.
+- Stop points and forbidden routes (`/app`, `/admin`, `/tarifs` in demo) made explicit.
+
+Acceptance:
+- `docs/sales/MAX_DEMO_RUNBOOK.md` exists. ✅
+- Cross-links with the existing FR cheatsheet. ✅
+- Aligned with `docs/sales/objections-ai-receptionist.fr.md`. ✅
+
+Notes:
+- Demo phone number is intentionally not hardcoded — Enzo confirms per session.
+
+### TGS-020 — Client intake checklist
+
+Owner: Claude Code
+Priority: High
+Status: Done locally / awaiting Enzo verification
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Client intake checklist`)
+
+Scope:
+- Business info, contacts, hours, services, channels, calendar, tone, FAQ, routing, privacy, CRM (gated), dashboard access.
+- 13 sections; every required field marked.
+
+Acceptance:
+- `docs/delivery/CLIENT_INTAKE_CHECKLIST.md` exists. ✅
+- Required fields can be completed by a non-technical client owner in one 30–45 min session. ✅
+- No secret/PII field is encouraged to be written into the doc itself. ✅
+
+### TGS-021 — Prelaunch readiness checklist
+
+Owner: Claude Code
+Priority: High
+Status: Done locally / awaiting Enzo verification
+Linear: to open by `goose-linear-github-coordinator` (suggested title `[GOOSE OS] Prelaunch readiness checklist`)
+
+Scope:
+- Single source of truth for all remaining blockers to staging, production, outreach, CRM, telephony.
+- Max gates listed explicitly with names of decisions to make.
+
+Acceptance:
+- `docs/PRELAUNCH_READINESS_CHECKLIST.md` exists. ✅
+- All 10 Max gates explicitly listed. ✅
+- Aligned with current Sprint 02 outcomes. ✅
+
+### TGS-022 — Sandbox standard scenarios (5 cases)
+
+Owner: Codex or Claude tranche 2
+Priority: Medium
+Status: To do
+Linear: to open
+
+Scope:
+- Document 5 standard scenarios for sandbox testing per client: missed call, valid form, incomplete form, urgent text, after-hours message.
+- Each scenario lists expected behavior, routing, and acceptance criteria.
+
+Acceptance:
+- `docs/delivery/SANDBOX_STANDARD_SCENARIOS.md` (or similar) exists.
+- Used during Étape 5 of the delivery SOP.
+
+### TGS-023 — 30-day client report template
+
+Owner: Codex or Claude tranche 2
+Priority: Medium
+Status: To do
+Linear: to open
+
+Scope:
+- Template ≤ 3 pages used at Étape 9 of the SOP.
+- Sections: what was installed, volume by channel, concrete examples (anonymized), what could be added, recommended decision.
+
+Acceptance:
+- Template file under `docs/delivery/` exists.
+- No promise of revenue or hard KPI is embedded by default.
+
+### TGS-024 — Incident response plan (Goose-side)
+
+Owner: Enzo or Claude tranche 3
+Priority: Medium
+Status: To do
+Linear: to open
+
+Scope:
+- Plan to follow if the assistant misbehaves with a real client (wrong answer, double booking, leak): who notifies whom, how to disable a channel quickly, what to communicate to the client.
+
+Acceptance:
+- Doc exists before first client goes live.
+
+### TGS-025 — Sales kit approval by Max (carries TGS-015)
+
+Owner: Max
+Priority: High
+Status: Waiting on Max
+Linear: TGS-015 (existing) — keep open.
+
+Scope:
+- Max reads and signs off on the FR sales kit + demo runbook before any external outreach is sent.
+
+Acceptance:
+- Approval recorded in worklog or Linear.
 
 ## Sprint 04 — 60% → 80%: Launch readiness
 
-Planned after Sprint 03 is verified.
+### TGS-030 — Security headers + `.env.example`
+
+Owner: Codex
+Priority: High
+Status: To do
+
+Scope:
+- Add minimal CSP, X-Frame-Options, Referrer-Policy.
+- Document `.env.example` with all variables a deploy expects (no real values).
+
+### TGS-031 — Staging Vercel preview (Max-gated)
+
+Owner: Enzo
+Priority: High
+Status: Blocked by Max gate
+
+Scope:
+- Once Max gates staging, push a preview to Vercel and run smoke against the preview URL.
+
+### TGS-032 — Webhook destination decision (Max-gated)
+
+Owner: Max → then Enzo
+Priority: High
+Status: Blocked by Max
+
+Scope:
+- Decide `LEAD_WEBHOOK_URL` destination (HubSpot, Slack, custom service, or none for MVP).
+- Sandbox test before any prod write.
+
+### TGS-033 — Telephony / SMS provider decision (Max-gated)
+
+Owner: Max → then Enzo
+Priority: Medium
+Status: Blocked by Max
+
+Scope:
+- Decide between Twilio, OpenPhone, or other.
+- Confirm monthly budget envelope.
 
 ## Sprint 05 — 80% → 100%: Max-approved deploy/outreach/client readiness
+
+### TGS-040 — Production deploy (Max-gated)
+
+Owner: Max → Enzo
+Priority: High
+Status: Blocked by Max
+
+### TGS-041 — Outreach batch 1 (Max-gated, ≤ 50 prospects)
+
+Owner: Max → Enzo
+Priority: High
+Status: Blocked by Max
+
+### TGS-042 — First client signed and delivered
+
+Owner: Max → Goose team
+Priority: High
+Status: Pending Sprint 03/04 completion + Max sales activity.
 
 Requires Max approval for public/external actions.

@@ -1,0 +1,159 @@
+# Prelaunch Readiness Checklist — The Goose Solutions
+
+_Version : 0.1 — 2026-06-19 (Claude Code, nuit Goose 100)_
+_Wedge : Réceptionniste IA / appels manqués pour PME québécoises._
+_Statut Goose : 40 % local app-readiness en sortie de Sprint 02. Cette checklist couvre Sprint 03 → Sprint 05._
+
+## Lecture en 30 secondes
+
+- Aucun déploiement Vercel public, aucune campagne outreach, aucun webhook réel, aucune écriture CRM réelle, aucune dépense d'infra ne peut être déclenchée par un agent (Claude, Codex, Enzo) sans gate Max écrit dans Linear ou par message direct.
+- Cette checklist liste **exactement** ce qui reste à faire et **qui** peut le débloquer.
+- Tout ce qui est marqué « Gate Max » nécessite une décision explicite de Max — pas une supposition d'agent.
+
+## Légende
+
+- ✅ — Fait et vérifié localement (lint/build/smoke verts ou doc complète).
+- 🟡 — En cours / partiel / à confirmer.
+- ⛔ — Bloqué tant qu'un gate Max n'a pas été levé.
+- 👤 — Gate Max requis avant d'avancer.
+
+---
+
+## Section 1 — Sortie code/site local (40 % → 60 %)
+
+| Item | Statut | Notes |
+|------|--------|-------|
+| `npm run lint` vert sur la branche active | ✅ | Re-vérifier à chaque fin de session. |
+| `npm run build` vert (toutes routes) | ✅ | Next.js 16.2.6, 23/23 routes au dernier check (TGS-017). |
+| `npm run smoke:local` couvre funnel + `/api/lead` | ✅ | TGS-017. 168/168 au dernier run. |
+| Aucune route interne (`/app`, `/admin`) indexable | ✅ | Proxy + robots.txt en place (TGS-008 + suivi). |
+| Aucune mention « Loi 25 / patients / ordre professionnel » dans `src/**` | ✅ | Scan smoke ; à re-scanner avant deploy. |
+| Aucune fuite de secret côté client (`/_next/static`, page source) | 🟡 | À re-vérifier avant deploy via grep dédié. |
+| Headers de sécurité de base (CSP minimale, X-Frame-Options) | 🟡 | À ajouter par Codex/Enzo avant `90 %`. |
+| `/api/lead` rate-limit en place | ✅ | MVP en mémoire (THE-39). KV/Redis avant trafic multi-instance. |
+| Page `/politique-de-confidentialite` cohérente avec le wedge | ✅ | TGS-012. |
+
+## Section 2 — Sales kit et matériel commercial (40 % → 60 %)
+
+| Item | Statut | Notes |
+|------|--------|-------|
+| One-pager FR final | ✅ | `docs/sales/one-pager-ai-receptionist.fr.md`. |
+| Script de démo FR + cheatsheet | ✅ | `docs/sales/demo-script-ai-receptionist*.fr.md`. |
+| Objections FR | ✅ | `docs/sales/objections-ai-receptionist.fr.md`. |
+| Follow-up FR | ✅ | `docs/sales/follow-up-ai-receptionist.fr.md`. |
+| Runbook démo Max | ✅ | `docs/sales/MAX_DEMO_RUNBOOK.md` (2026-06-19). |
+| Approbation Max du sales kit FR | 👤 / 🟡 | TGS-015 ouvert. |
+| Tarif public à annoncer | 👤 / ⛔ | Décision Max requise. Par défaut : aucun prix public. |
+
+## Section 3 — Livraison client (40 % → 60 %)
+
+| Item | Statut | Notes |
+|------|--------|-------|
+| SOP livraison premier client | ✅ | `docs/delivery/FIRST_CLIENT_DELIVERY_SOP.md` (2026-06-19). |
+| Intake client checklist | ✅ | `docs/delivery/CLIENT_INTAKE_CHECKLIST.md` (2026-06-19). |
+| Document « scénarios sandbox standards » (5 cas) | 🟡 | À écrire avant le 1er client. Codex peut le rédiger. |
+| Modèle de rapport 30 jours | 🟡 | À écrire avant la fin du 1er mandat. |
+| Politique de retours / remboursement | 👤 | Décision Max — pas urgent avant 1er client signé. |
+
+## Section 4 — Déploiement (60 % → 90 %)
+
+| Item | Statut | Bloqué par |
+|------|--------|------------|
+| Domaine `thegoosesolutions.com` (ou équivalent) confirmé pointable vers Vercel | 🟡 | Vérification DNS + ownership. |
+| Projet Vercel créé/configuré pour ce repo | 🟡 | Lien à vérifier ; ne pas ajouter en automatique. |
+| Variables d'environnement de prod listées | 🟡 | À documenter dans un fichier `.env.example` non commit. |
+| `LEAD_WEBHOOK_URL` destination réelle | 👤 / ⛔ | Gate Max — destination + format approuvés. |
+| `LEAD_DEBUG_LOG` désactivé en prod | ✅ | Par défaut off. À re-vérifier à la mise en ligne. |
+| Premier déploiement staging (preview Vercel) | 👤 / ⛔ | Gate Max — demander un OK explicite. |
+| Vérification du staging par Max (clic réel) | 👤 | Étape humaine obligatoire. |
+| Promotion staging → production | 👤 / ⛔ | Gate Max **final** — aucune promotion automatique. |
+| Robots.txt en prod cohérent (production = autorise, staging = disallow) | 🟡 | À ajuster selon environnement déployé. |
+
+## Section 5 — Outreach / acquisition (80 % → 100 %)
+
+| Item | Statut | Bloqué par |
+|------|--------|------------|
+| Liste de prospects ciblés (Québec, services) | 🟡 | Décision Max sur niche prioritaire au lancement. |
+| Outil d'envoi (Lemlist, Instantly, manuel) | 👤 / ⛔ | Gate Max — outil + cadence. |
+| Approbation Max des templates de courriel | 👤 / ⛔ | TGS-015 + variantes outreach. |
+| Anti-spam : SPF/DKIM/DMARC sur le domaine d'envoi | 🟡 | À configurer avant 1er envoi. |
+| Form challenge Turnstile (ou équivalent) sur `/demo` | 🟡 | TGS-016 différé. À activer avant trafic public. |
+| Premier batch d'envoi (≤ 50 prospects) | 👤 / ⛔ | Gate Max — Max appuie sur send, pas un agent. |
+| Mesure de réponse + ajustement | 🟡 | Suit le batch 1. |
+
+## Section 6 — CRM / outils internes (60 % → 90 %)
+
+| Item | Statut | Bloqué par |
+|------|--------|------------|
+| HubSpot CRM — décision « on l'utilise ou non » | 👤 | Max. Doc existant : `docs/GOOSE_HUBSPOT_CRM_PIPELINE.md`. |
+| Si HubSpot retenu : pipeline + propriétés créées | 👤 / ⛔ | Aucune écriture réelle avant gate Max. |
+| Webhook de lead → CRM réel | 👤 / ⛔ | Test sandbox d'abord. |
+| Linear : tickets Sprint 03/04 ouverts et assignés | 🟡 | À ouvrir par le coordinateur (voir Section 8). |
+
+## Section 7 — Risques et garde-fous (transversal)
+
+| Item | Statut | Notes |
+|------|--------|-------|
+| Aucune promesse de revenus, aucune garantie de délai dans le copy | ✅ | Re-scanner à chaque PR. |
+| Aucun angle Loi 25 / patients / ordre professionnel | ✅ | Garde-fou scan smoke. |
+| Pas de captures de conversations clients réelles publiées | ✅ | Données mock seulement. |
+| PII : logs de lead non détaillés en prod | ✅ | `LEAD_DEBUG_LOG=0` par défaut. |
+| Captures du `/admin` et `/app` jamais publiées | ✅ | Pages bloquées en prod par proxy. |
+| Plan de réponse incident (qui notifier, comment couper l'assistant) | 🟡 | À écrire avant le 1er go-live client. |
+| Sauvegarde des messages validés client (versionnés) | 🟡 | À structurer dans le repo interne / Linear. |
+
+## Section 8 — Coordination et journalisation
+
+| Item | Statut | Notes |
+|------|--------|-------|
+| `AGENT_WORKLOG.md` à jour pour chaque run d'agent | ✅ | À continuer. |
+| `docs/GOOSE_TASK_BACKLOG.md` reflète Sprint 03 | 🟡 | Ce run met à jour Sprint 03 (Claude Code, 2026-06-19). |
+| Linear : un agent = une issue = un branch | 🟡 | Respecté ; vérifier avant chaque PR. |
+| Aucune PR ouverte sans verification trace dans le worklog | 🟡 | Règle Enzo. |
+
+---
+
+## Gates Max résumés (à approuver explicitement)
+
+Pour passer à 100 %, Max doit donner un go écrit, dans Linear ou par message direct, sur chacun de ces points :
+
+1. **Tarif** : prix public OU pas de prix public. Niveaux Starter/Growth/Scale à confirmer ou laisser hors site.
+2. **Domaine + Vercel** : autorisation de pointer le domaine et de créer/utiliser le projet Vercel.
+3. **Staging Vercel** : autorisation de premier déploiement preview.
+4. **Production Vercel** : autorisation de promotion staging → production.
+5. **Webhook `LEAD_WEBHOOK_URL`** : URL + format approuvés, test sandbox d'abord.
+6. **CRM (HubSpot ou autre)** : on l'utilise ou pas ; si oui, schéma de pipeline.
+7. **Outreach** : outil, cadence, niche, templates, batch initial.
+8. **Numéro téléphonie Goose** : confirmation du fournisseur (Twilio, OpenPhone, autre) et budget mensuel.
+9. **Premier client signé** : confirmation que le mandat respecte la SOP et que l'entente écrite est en place.
+10. **Communication publique** (LinkedIn, articles, vidéos) : autorisation explicite pour chaque publication mentionnant Goose.
+
+## Prochaines tranches recommandées
+
+- **Tranche Claude 1 (cette nuit)** — SOP livraison + intake + runbook + cette checklist. ✅
+- **Tranche Claude 2** — Document « scénarios sandbox standards » + modèle de rapport 30 jours + plan de réponse incident. À planifier.
+- **Tranche Codex** — Headers de sécurité, `.env.example`, scripts d'utilitaires deploy.
+- **Tranche Enzo** — Audit final pre-staging et coordination Linear pour Sprint 03/04.
+- **Tranche Max** — Décisions des 10 gates ci-dessus, dans l'ordre, dès que confortable.
+
+## Critères pour passer à 60 %
+
+- SOP livraison ✅, intake ✅, runbook ✅, prelaunch checklist ✅.
+- TGS-015 (sales kit) résolu par Max.
+- Scénarios sandbox standards écrits.
+- Modèle de rapport 30 jours écrit.
+- Aucune régression smoke locale.
+
+## Critères pour passer à 80 %
+
+- Headers de sécurité ajoutés.
+- Webhook destination décidée (même si pas activée).
+- Plan de réponse incident écrit.
+- Staging Vercel approuvé par Max (sans encore activer outreach).
+
+## Critères pour passer à 100 %
+
+- Production Vercel live et vérifiée par Max.
+- Premier client en livraison ou livré.
+- Outreach batch 1 envoyé avec retour mesuré.
+- Tous les gates Max résolus ou explicitement reportés.
