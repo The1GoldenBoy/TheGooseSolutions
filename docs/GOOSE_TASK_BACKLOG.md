@@ -383,13 +383,23 @@ Acceptance:
 
 ### TGS-030 — Security headers + `.env.example`
 
-Owner: Codex
+Owner: Claude Code + Enzo/Hermes verification
 Priority: High
-Status: To do
+Status: Done locally / needs Max gate before staging deploy
 
 Scope:
 - Add minimal CSP, X-Frame-Options, Referrer-Policy.
 - Document `.env.example` with all variables a deploy expects (no real values).
+
+Acceptance:
+- `next.config.ts` applies minimal security headers to all routes: CSP, X-Frame-Options, Referrer-Policy, X-Content-Type-Options, and Permissions-Policy. ✅
+- `.env.example` documents placeholder-only lead capture and HubSpot read-only validation variables. ✅
+- `git diff --check`, `npm run lint`, and `npm run build` pass after changes. ✅
+
+Notes (2026-06-20, Claude Code + Enzo):
+- Claude implemented the core code/env tranche but hit `error_max_turns` before documentation/check completion; Enzo completed bookkeeping and verification.
+- Enzo additionally verified headers from `next start` via `curl -I` on localhost and ran the local smoke suite.
+- No real secrets, deploy, CRM writes, outreach, or spend.
 
 ### TGS-031 — Staging Vercel preview (Max-gated)
 

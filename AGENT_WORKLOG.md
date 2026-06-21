@@ -825,3 +825,29 @@ Verification:
 - `npm run lint` -> exit 0.
 - `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes generated).
 - `npm run smoke:local` -> exit 0 (168/168 passed, 0 failed).
+
+---
+
+## 2026-06-20 — Claude Code (TGS-030 security/env tranche)
+
+Date/time: 2026-06-20 22:36 EDT
+Agent: Claude Code → Enzo/Hermes verification
+Branch: `claude/TGS-030-security-env`
+Linear/GitHub: TGS-030 local backlog; no push/PR/deploy.
+Status: done locally / needs Max gate before staging deploy
+Scope: Sprint 04 launch-readiness tranche — add minimal security headers and placeholder-only environment documentation without crossing Max gates.
+Files touched / expected:
+- `next.config.ts`
+- `.env.example`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `AGENT_WORKLOG.md`
+Tests:
+- Claude run hit `error_max_turns` after implementing `next.config.ts` + `.env.example`; Enzo/Hermes completed doc bookkeeping and final verification.
+- `git diff --check` -> exit 0.
+- `npm run lint` -> exit 0 (`tsc --noEmit`).
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes generated).
+- `npm run smoke:local` -> exit 0 (168/168 passed, 0 failed).
+- Local header smoke via `next start` + `curl -I http://127.0.0.1:4331/` confirmed CSP, X-Frame-Options, Referrer-Policy, X-Content-Type-Options, and Permissions-Policy.
+Notes:
+- No real env values added.
+- No deploy, no push, no outreach, no CRM/webhook writes, no spend.
