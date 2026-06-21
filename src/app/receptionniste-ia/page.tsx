@@ -1,15 +1,19 @@
 import Link from "next/link";
 import {
+  CompareTable,
   DemoDashboard,
   FaqList,
   Footer,
   GooseMascot,
+  HonestDisclaimers,
   MarketingHeader,
   ProofStrip,
-  SectionHeader
+  RiskReversal,
+  SectionHeader,
+  WhyGoose
 } from "@/components/brand";
 import { MissedCallCalculator } from "@/components/calculator";
-import { howItWorks, offer, offerBenefits } from "@/lib/data";
+import { howItWorks, offer, offerBenefits, riskReversal } from "@/lib/data";
 
 const included = [
   "Réponse automatique à chaque appel manqué (texto en moins de 60 secondes)",
@@ -110,6 +114,38 @@ export default function ReceptionistPage() {
             text="Ajustez les curseurs avec vos chiffres pour voir le revenu qu’une réponse rapide peut vous aider à rattraper chaque année."
           />
           <MissedCallCalculator />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Pourquoi Goose"
+            title="Pourquoi un outil québécois plutôt qu’une réceptionniste IA américaine traduite."
+          />
+          <WhyGoose />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Comparaison honnête"
+            title="Goose vs un outil IA générique du marché."
+          />
+          <CompareTable />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow={riskReversal.eyebrow}
+            title={riskReversal.title}
+          />
+          <RiskReversal />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Ce qu’on ne promet pas"
+            title="Transparence assumée."
+          />
+          <HonestDisclaimers />
         </section>
 
         <section className="section">

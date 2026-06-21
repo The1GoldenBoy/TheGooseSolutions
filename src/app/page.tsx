@@ -1,15 +1,19 @@
 import Link from "next/link";
 import {
+  CompareTable,
   DemoDashboard,
   FaqList,
   Footer,
   GooseMascot,
+  HonestDisclaimers,
   MarketingHeader,
   ProofStrip,
-  SectionHeader
+  RiskReversal,
+  SectionHeader,
+  WhyGoose
 } from "@/components/brand";
 import { MissedCallCalculator } from "@/components/calculator";
-import { howItWorks, offer, offerBenefits, reactivation, services } from "@/lib/data";
+import { howItWorks, offer, offerBenefits, reactivation, riskReversal, services } from "@/lib/data";
 
 export default function HomePage() {
   return (
@@ -103,6 +107,41 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Pourquoi Goose"
+            title="Pourquoi un outil québécois plutôt qu’une réceptionniste IA américaine traduite."
+            text="On ne nomme personne. On vous dit simplement ce qu’on fait différemment, et vous jugez."
+          />
+          <WhyGoose />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Comparaison honnête"
+            title="Goose vs un outil IA générique du marché."
+            text="Ce que vous trouvez ailleurs sur les pages publiques, et ce qu’on fait à la place."
+          />
+          <CompareTable />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow={riskReversal.eyebrow}
+            title={riskReversal.title}
+          />
+          <RiskReversal />
+        </section>
+
+        <section className="section">
+          <SectionHeader
+            eyebrow="Ce qu’on ne promet pas"
+            title="Transparence assumée."
+            text="Plutôt que d’afficher des chiffres impossibles à vérifier, on vous dit ce qu’on refuse de garantir."
+          />
+          <HonestDisclaimers />
         </section>
 
         <section className="section">

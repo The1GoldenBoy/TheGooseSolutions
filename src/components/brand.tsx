@@ -1,5 +1,14 @@
 import Link from "next/link";
-import { brand, brandVisuals, faqs, proofPoints } from "@/lib/data";
+import {
+  brand,
+  brandVisuals,
+  compareTable,
+  faqs,
+  honestDisclaimers,
+  proofPoints,
+  riskReversal,
+  whyGoose
+} from "@/lib/data";
 
 export function Feather({ className = "" }: { className?: string }) {
   return (
@@ -208,6 +217,70 @@ export function ProofStrip() {
         </div>
       ))}
     </div>
+  );
+}
+
+export function WhyGoose() {
+  return (
+    <div className="grid grid-2">
+      {whyGoose.map((point) => (
+        <article className="card" key={point.title}>
+          <small>Pourquoi Goose</small>
+          <h3>{point.title}</h3>
+          <p>{point.text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function CompareTable() {
+  return (
+    <div className="panel compare-panel" role="table" aria-label="Comparaison Goose et outil générique">
+      <div className="compare-row compare-head" role="row">
+        <span role="columnheader">Critère</span>
+        <span role="columnheader">Goose</span>
+        <span role="columnheader">Outil IA générique</span>
+      </div>
+      {compareTable.map((row) => (
+        <div className="compare-row" key={row.criterion} role="row">
+          <span className="compare-criterion" role="cell">{row.criterion}</span>
+          <span className="compare-goose" role="cell">
+            <strong aria-hidden="true">✓ </strong>
+            {row.goose}
+          </span>
+          <span className="compare-generic" role="cell">{row.generic}</span>
+        </div>
+      ))}
+      <p className="compare-note">
+        Aucune marque concurrente nommée : on décrit ce qu’on voit publiquement sur le marché.
+        Les chiffres et garanties promis ailleurs ne sont jamais transposés ici sans preuve.
+      </p>
+    </div>
+  );
+}
+
+export function RiskReversal() {
+  return (
+    <div className="grid grid-3 risk-grid">
+      {riskReversal.options.map((opt) => (
+        <article className="card" key={opt.title}>
+          <small>Sans engagement</small>
+          <h3>{opt.title}</h3>
+          <p>{opt.text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function HonestDisclaimers() {
+  return (
+    <ul className="check-list disclaimers-list" aria-label="Ce qu’on ne promet pas">
+      {honestDisclaimers.map((line) => (
+        <li key={line}>{line}</li>
+      ))}
+    </ul>
   );
 }
 

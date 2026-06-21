@@ -211,6 +211,10 @@ export function DemoForm() {
       >
         {status === "sending" ? "Envoi en cours…" : "Réserver une démo"}
       </button>
+      <p className="form-note" style={{ marginTop: 14 }}>
+        Un humain de notre équipe lit votre demande et vous revient le jour ouvrable suivant,
+        en français du Québec — pas une réponse auto.
+      </p>
     </form>
   );
 }

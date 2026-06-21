@@ -258,14 +258,14 @@ export const adminTemplates = [
 // --- Offre signature : Réceptionniste IA / appels manqués ---
 // Copy de première passe — optimisée ensuite via le tournoi de copy.
 export const offer = {
-  eyebrow: "Pour PME locales et services à rendez-vous au Québec",
+  eyebrow: "Réceptionniste IA en français du Québec — pour PME locales et services à rendez-vous",
   headline: "Chaque appel manqué peut devenir une occasion perdue.",
   subhead:
-    "Goose répond à chaque appel manqué, message et formulaire en moins de 60 secondes — 24/7, même quand votre équipe est occupée.",
+    "Goose répond à chaque appel manqué, message et formulaire en moins de 60 secondes, en français du Québec — 24/7, même quand votre équipe est occupée.",
   paragraph:
     "Le téléphone sonne pendant que vous avez les mains pleines, et une demande sans réponse rapide se refroidit vite. Goose s’installe sur vos outils actuels et répond à votre place en moins de 60 secondes, qualifie la demande et l’amène jusqu’au rendez-vous. Et si la personne préfère parler à un humain, le système vous la signale comme prioritaire au lieu de la laisser tomber.",
   proofLine:
-    "On vous montre le système répondre en direct, sur votre propre numéro de démo, avant que vous payiez quoi que ce soit. Vous voyez la vraie conversation — pas une promesse, une démonstration.",
+    "On vous montre le système répondre en direct, sur votre propre numéro de démo, avant que vous payiez quoi que ce soit. Vous voyez la vraie conversation — en français du Québec, pas une traduction automatique d’un outil américain.",
   primaryCta: "Réserver une démo de 30 min",
   secondaryCta: "Estimer votre potentiel"
 };
@@ -311,7 +311,7 @@ export const howItWorks = [
 export const proofPoints = [
   ["< 60 s", "Délai de réponse cible"],
   ["24/7", "Disponibilité"],
-  ["7 jours", "Installation type"],
+  ["FR-QC", "Français du Québec par défaut"],
   ["0", "Migration d’outils"]
 ] as const;
 
@@ -321,6 +321,93 @@ export const reactivation = {
   text: "Avant de parler d’abonnement, on le démontre avec ce que vous avez déjà : votre liste d’anciens clients. On lance une campagne de réactivation payable au résultat — vous payez seulement quand ça génère des rendez-vous, définis clairement et par écrit à l’avance. Le risque est de notre bord. Et si votre liste n’est pas structurée, on vous aide à la bâtir d’abord.",
   cta: "En parler en démo"
 };
+
+// --- Pourquoi Goose vs un outil de réceptionniste IA américain générique ---
+// On ne nomme pas de concurrent. On expose ce qu’on fait différemment, point.
+export const whyGoose = [
+  {
+    title: "Français du Québec par défaut, pas une traduction",
+    text: "Les messages sont écrits dans votre ton, en français d’ici, et validés par vous avant la mise en ligne. Pas d’accent neutre US plaqué sur du « bonjour » formel — on parle comme votre clientèle parle."
+  },
+  {
+    title: "Données client traitées avec prudence, pas comme une liste marketing",
+    text: "Vos données servent à faire fonctionner l’assistant et le suivi que vous avez approuvé. Pas de revente, pas d’usage marketing externe, et des messages de consentement clairs dans la langue de vos clients."
+  },
+  {
+    title: "Installé sur vos outils, pas une migration",
+    text: "Goose se branche sur votre téléphone, votre agenda et vos canaux actuels. Pas de nouveau CRM à apprendre, pas de logiciel mensuel de plus à gérer — on bouche le trou par où votre clientèle s’échappe."
+  },
+  {
+    title: "Une vraie personne reprend la main quand il le faut",
+    text: "L’assistant qualifie et propose, mais il ne s’engage jamais sur un prix ou une date que vous ne pouvez pas honorer. Quand un humain doit décider, le système vous le passe — il n’invente rien et il ne fait pas semblant."
+  }
+];
+
+// --- Tableau de comparaison honnête : Goose vs « outil US générique » ---
+// Pas de nom de concurrent. Pas de logo. Pas d’attaque diffamatoire.
+// Chaque ligne est une réalité observable sur le site public d’un outil moyen du marché.
+export const compareTable = [
+  {
+    criterion: "Langue d’accueil",
+    goose: "Français du Québec, écrit dans votre ton, validé par vous",
+    generic: "Anglais d’abord, français traduit automatiquement si offert"
+  },
+  {
+    criterion: "Protection des renseignements",
+    goose: "Ancrée dans l’offre : consentement clair, pas de revente, retrait simple",
+    generic: "Souvent renvoyée à une politique générique difficile à lire"
+  },
+  {
+    criterion: "Mise en marche",
+    goose: "Installé pour vous sur vos outils actuels en ~7 jours",
+    generic: "Self-serve : vous configurez, vous branchez, vous testez"
+  },
+  {
+    criterion: "Garantie / preuve avant abonnement",
+    goose: "Campagne de réactivation payable au résultat sur vos propres clients",
+    generic: "Essai gratuit limité ou démo, sans preuve sur vos propres données"
+  },
+  {
+    criterion: "Quand un humain est requis",
+    goose: "Lead marqué prioritaire et passé à votre équipe, jamais esquivé",
+    generic: "Réponse automatique répétée jusqu’à ce que le client abandonne"
+  },
+  {
+    criterion: "Honnêteté sur les limites",
+    goose: "On dit ce qu’on ne garantit pas (revenus, taux de conversion)",
+    generic: "Promesses de ROI et taux affichés en gros sans méthode publique"
+  }
+];
+
+// --- Renversement de risque ---
+// Trois portes d’entrée selon le niveau d’engagement du prospect.
+export const riskReversal = {
+  eyebrow: "Trois façons de commencer sans s’engager",
+  title: "Choisissez votre niveau de risque — il est toujours de notre bord.",
+  options: [
+    {
+      title: "Démo de 30 minutes sur vos chiffres",
+      text: "On regarde vos appels manqués, votre volume actuel et on vous dit honnêtement si Goose change quelque chose pour vous. Si non, on vous le dit."
+    },
+    {
+      title: "Démo en direct sur un numéro de test",
+      text: "Vous appelez un numéro à nous, vous entendez le système répondre en français du Québec, qualifier, et vous proposer un rendez-vous. La conversation reste — pas une vidéo."
+    },
+    {
+      title: "Campagne de réactivation payable au résultat",
+      text: "On démarre par vos anciens clients. Vous payez seulement quand ça génère des rendez-vous, définis par écrit avant le départ. Aucune installation tant que vous n’avez pas vu le résultat."
+    }
+  ]
+};
+
+// --- Ce qu’on ne promet pas (transparence assumée) ---
+// Affiché publiquement pour neutraliser les promesses gonflées des concurrents.
+export const honestDisclaimers = [
+  "Aucun chiffre garanti de revenus, de leads ou de taux de conversion.",
+  "Le système ne remplace pas votre équipe — il prend le premier contact et passe la main quand ça compte.",
+  "Si une intégration n’existe pas encore, on vous le dit avant de signer, pas après.",
+  "Le manuel reste possible : si un automatisme n’est pas branché, on capture le lead et on vous l’envoie à la main pour ne rien échapper."
+];
 
 export const faqs = [
   {
@@ -349,7 +436,19 @@ export const faqs = [
   },
   {
     q: "En quoi êtes-vous différents des autres qui vendent une « réception IA » ?",
-    a: "Deux choses. Un : on ne vend pas de trafic, on rattrape les gens qui vous contactent déjà — on bouche le trou par où votre clientèle s’échappe en ce moment. Deux : on vous le prouve sur vos propres clients, payable au résultat, avant que vous risquiez un sou."
+    a: "Trois choses. Un : on parle français du Québec par défaut, écrit dans votre ton, pas une traduction automatique d’un outil américain. Deux : on ne vend pas de trafic, on rattrape les gens qui vous contactent déjà — on bouche le trou par où votre clientèle s’échappe. Trois : on vous le prouve sur vos propres clients, payable au résultat, avant que vous risquiez un sou."
+  },
+  {
+    q: "Et la protection des renseignements personnels ?",
+    a: "Vos données et celles de vos clients servent uniquement à faire fonctionner l’assistant et les automatisations qu’on configure pour vous. Pas de revente, pas de marketing externe, pas de transfert vers des outils tiers sans qu’on vous le dise. Le consentement est demandé clairement et le retrait est simple. On documente quel système contient quelle donnée et on vous le remet par écrit avant la mise en ligne."
+  },
+  {
+    q: "Et si une automatisation n’est pas encore branchée ?",
+    a: "On vous le dit avant de signer, pas après. Pendant la période où une intégration n’est pas encore prête, votre demande est capturée et envoyée à la main à votre adresse — vous ne perdez rien. On préfère vous le dire d’avance que de prétendre qu’un canal est branché alors qu’il ne l’est pas."
+  },
+  {
+    q: "C’est quoi le délai pour qu’on me revienne après une demande ?",
+    a: "Pour une demande de démo, on revient dans la journée ouvrable, par courriel. On n’automatise pas le premier contact avec vous : un humain de notre équipe lit votre demande et répond. Pour vos clients, par contre, l’assistant répond en moins de 60 secondes — c’est exactement ça qu’on installe."
   }
 ];
 
