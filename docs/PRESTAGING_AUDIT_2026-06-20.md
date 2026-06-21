@@ -35,7 +35,7 @@ Do not claim these as done unless real evidence exists:
 - First client delivered: not done.
 - Outreach batch sent: not done.
 - Outreach response measured: not done.
-- Real `LEAD_WEBHOOK_URL` configured and tested: not done.
+- Real `LEAD_WEBHOOK_URL` configured and tested: not done; production currently uses manual email fallback instead.
 - HubSpot/CRM write pipeline created: not done.
 - Telephony/SMS provider selected and funded: not done.
 - Production domain verified by Max in browser: not done until a production URL exists and Max confirms.
@@ -120,7 +120,7 @@ After Enzo gets a preview URL:
 
 - **80% local launch-readiness**: achievable once this audit, TGS-030, and all local checks are committed.
 - **90% staging-readiness**: only after Vercel preview URL is live and smoke/header checks pass remotely.
-- **100% client-ready business**: only after production is live, Max verifies it, first outbound/client path is real, and the remaining external gates are resolved or consciously deferred with a manual fallback.
+- **100% client-ready business**: only after production is live, Max verifies it, a real first-client/outreach path is active, and `LEAD_WEBHOOK_URL`/CRM/telephony are resolved or consciously deferred with the manual email fallback accepted as the temporary intake path.
 
 ## Enzo recommendation
 

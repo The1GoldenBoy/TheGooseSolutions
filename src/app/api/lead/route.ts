@@ -1,8 +1,8 @@
 // Endpoint de capture des demandes de demo.
 // Pour brancher GoHighLevel (ou autre CRM/courriel) : definir LEAD_WEBHOOK_URL
 // dans les variables d'environnement (URL de webhook entrant). Sans webhook,
-// la demande est journalisee cote serveur avec un resume non-PII pour ne rien
-// perdre pendant le MVP sans exposer les coordonnees dans les logs.
+// le serveur retourne une consigne de repli manuel au formulaire pour ne pas
+// laisser croire qu'une demande a ete livree quand aucun canal n'est branche.
 
 // Champs autorises et longueur max (en caracteres) acceptee cote serveur.
 // Tout champ inconnu est ignore; tout champ trop long est tronque.
@@ -31,6 +31,7 @@ const CONTROL_RE = new RegExp("[\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u0
 // Suffisant pour une premiere demo controlee; remplacer par KV/Redis avant trafic multi-instance.
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 5;
+const DEFAULT_FALLBACK_EMAIL = "thegoosesolutions@gmail.com";
 const rateLimitBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function getClientIp(req: Request): string {
@@ -170,6 +171,25 @@ export async function POST(req: Request) {
       console.error("[lead] echec du webhook", err);
       // On ne bloque pas la reponse au client : la demande est tout de meme journalisee.
     }
+  } else {
+    const fallbackEmail = process.env.LEAD_FALLBACK_EMAIL || DEFAULT_FALLBACK_EMAIL;
+    const summary = leadLogSummary(lead);
+    console.warn("[lead:manual-fallback]", JSON.stringify(summary));
+
+    if (process.env.LEAD_DEBUG_LOG === "1") {
+      console.log("[lead:debug]", JSON.stringify(lead));
+    }
+
+    return Response.json(
+      { ok: true, manualFallback: true, fallbackEmail },
+      {
+        status: 202,
+        headers: {
+          "x-ratelimit-limit": String(RATE_LIMIT_MAX_REQUESTS),
+          "x-ratelimit-remaining": String(rateLimit.remaining)
+        }
+      }
+    );
   }
 
   const summary = leadLogSummary(lead);

@@ -219,10 +219,10 @@ async function runChecks() {
   };
 
   const valid = await postJson("/api/lead", validPayload, { "x-forwarded-for": "10.0.0.1" });
-  expect("POST /api/lead valid -> 200", valid.status === 200, `status=${valid.status}`);
+  expect("POST /api/lead valid -> 202 manual fallback", valid.status === 202, `status=${valid.status}`);
   expect(
-    "POST /api/lead valid -> ok:true",
-    valid.json && valid.json.ok === true,
+    "POST /api/lead valid -> ok:true + manualFallback",
+    valid.json && valid.json.ok === true && valid.json.manualFallback === true,
     `body=${JSON.stringify(valid.json)}`
   );
 
@@ -278,9 +278,9 @@ async function runChecks() {
   let lastRateRes = null;
   for (let i = 1; i <= 5; i += 1) {
     const r = await postJson("/api/lead", validPayload, { "x-forwarded-for": rateIp });
-    if (r.status !== 200) {
+    if (r.status !== 202) {
       expect(
-        `POST /api/lead rate-limit warmup ${i} -> 200`,
+        `POST /api/lead rate-limit warmup ${i} -> 202`,
         false,
         `status=${r.status} body=${JSON.stringify(r.json)}`
       );

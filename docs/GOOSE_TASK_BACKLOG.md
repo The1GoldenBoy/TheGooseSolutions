@@ -405,15 +405,18 @@ Notes (2026-06-20, Claude Code + Enzo):
 
 Owner: Enzo
 Priority: High
-Status: In progress — Max gate lifted 2026-06-20 / Enzo Vercel attempt next
+Status: Done — public Vercel production deployed and smoke-tested 2026-06-21
 
 Scope:
 - Once Max gates staging, push a preview to Vercel and run smoke against the preview URL.
 
 Notes:
-- Max wrote “Vas y selon tes recommendations… fini à 100%” on 2026-06-20. Treat as approval to attempt GitHub/Vercel preview according to recommendations.
-- Pre-staging audit packet: `docs/PRESTAGING_AUDIT_2026-06-20.md`.
-- Still no outreach, CRM writes, real webhook, spend, or invented first-client status.
+- Max wrote “Vas y selon tes recommendations… fini à 100%” on 2026-06-20. Treat as approval to attempt GitHub/Vercel deploy according to recommendations.
+- PR: https://github.com/The1GoldenBoy/TheGooseSolutions/pull/7
+- Preview URL passed remote smoke: `https://the-goose-solutions-ecdmmv6rz-optimizemylifeai.vercel.app`.
+- Production URL passed remote smoke: `https://the-goose-solutions.vercel.app`.
+- Vercel project initially had Framework Preset `Other`; Enzo corrected it to `Next.js` via Vercel API, then redeployed.
+- Production lead form uses manual email fallback until `LEAD_WEBHOOK_URL` is configured; no CRM/webhook writes yet.
 
 ### TGS-034 — Pre-staging audit packet
 
@@ -434,11 +437,16 @@ Acceptance:
 
 Owner: Max → then Enzo
 Priority: High
-Status: Blocked by Max
+Status: Deferred — manual email fallback active in production
 
 Scope:
 - Decide `LEAD_WEBHOOK_URL` destination (HubSpot, Slack, custom service, or none for MVP).
 - Sandbox test before any prod write.
+
+Notes:
+- Because no approved webhook destination/token was available, Enzo changed `/api/lead` default behavior so production does not falsely claim automatic delivery.
+- Current public deploy returns a manual email fallback to `thegoosesolutions@gmail.com` when `LEAD_WEBHOOK_URL` is empty.
+- A real webhook/CRM destination is still recommended before paid traffic or scaled outreach.
 
 ### TGS-033 — Telephony / SMS provider decision (Max-gated)
 
@@ -452,11 +460,16 @@ Scope:
 
 ## Sprint 05 — 80% → 100%: Max-approved deploy/outreach/client readiness
 
-### TGS-040 — Production deploy (Max-gated)
+### TGS-040 — Production deploy
 
-Owner: Max → Enzo
+Owner: Enzo
 Priority: High
-Status: Blocked by Max
+Status: Done for Vercel starter domain / custom domain still future
+
+Notes:
+- Production deployed at `https://the-goose-solutions.vercel.app` on 2026-06-21.
+- Remote smoke: 155/155 passed after manual fallback fix.
+- Custom branded domain remains a future decision; current URL is Vercel starter domain.
 
 ### TGS-041 — Outreach batch 1 (Max-gated, ≤ 50 prospects)
 

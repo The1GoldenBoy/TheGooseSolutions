@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type Status = "idle" | "sending" | "done" | "error";
+type Status = "idle" | "sending" | "done" | "fallback" | "error";
 
 const initial = {
   prenom: "",
@@ -21,6 +21,7 @@ const initial = {
 export function DemoForm() {
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState<Status>("idle");
+  const [fallbackEmail, setFallbackEmail] = useState("thegoosesolutions@gmail.com");
 
   function update<K extends keyof typeof initial>(key: K) {
     return (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -42,12 +43,37 @@ export function DemoForm() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify(form)
       });
+      const payload = (await res.json().catch(() => null)) as {
+        manualFallback?: boolean;
+        fallbackEmail?: string;
+      } | null;
       if (!res.ok) throw new Error("request_failed");
+      if (payload?.manualFallback) {
+        setFallbackEmail(payload.fallbackEmail || "thegoosesolutions@gmail.com");
+        setStatus("fallback");
+        return;
+      }
       setStatus("done");
     } catch {
       setStatus("error");
     }
   }
+
+  const mailtoBody = [
+    `Prénom: ${form.prenom}`,
+    `Nom: ${form.nom}`,
+    `Courriel: ${form.courriel}`,
+    `Téléphone: ${form.telephone || ""}`,
+    `Entreprise: ${form.entreprise || ""}`,
+    `Site web: ${form.siteweb || ""}`,
+    `Secteur: ${form.secteur || ""}`,
+    `Objectif: ${form.objectif || ""}`,
+    "",
+    form.message || ""
+  ].join("\n");
+  const fallbackMailto = `mailto:${fallbackEmail}?subject=${encodeURIComponent(
+    "Demande de démo Goose"
+  )}&body=${encodeURIComponent(mailtoBody)}`;
 
   if (status === "done") {
     return (
@@ -58,6 +84,22 @@ export function DemoForm() {
           On a bien reçu votre demande de démo. Vous recevrez une confirmation par courriel pour
           fixer votre rencontre de 30 minutes.
         </p>
+      </div>
+    );
+  }
+
+  if (status === "fallback") {
+    return (
+      <div className="form-card form-success">
+        <p className="eyebrow">Dernière étape</p>
+        <h3>Votre demande est prête à envoyer.</h3>
+        <p>
+          L’envoi automatique n’est pas encore branché sur ce déploiement. Pour éviter de perdre
+          votre demande, cliquez ci-dessous pour nous l’envoyer directement par courriel.
+        </p>
+        <a className="btn btn-primary" href={fallbackMailto}>
+          Envoyer ma demande par courriel
+        </a>
       </div>
     );
   }

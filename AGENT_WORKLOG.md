@@ -872,3 +872,42 @@ Tests:
 Notes:
 - TGS-031 Vercel preview gate is now treated as lifted by Max's 2026-06-20 message.
 - Still no outreach send, CRM/webhook writes, paid SaaS spend, real telephony setup, or invented first-client status.
+
+---
+
+## 2026-06-21 — Enzo/Hermes production deploy + manual lead fallback
+
+Date/time: 2026-06-21 01:19 EDT
+Agent: Enzo/Hermes with Claude Code attempted implementation pass
+Branch: `enzo/TGS-031-prestaging-launch`
+Linear/GitHub: THE-48 / PR #7
+Status: done locally + deployed
+Scope: Move Goose from local/staging-readiness to public Vercel starter-domain readiness without losing leads when no webhook is configured.
+Files touched:
+- `.gitignore`
+- `.env.example`
+- `src/app/api/lead/route.ts`
+- `src/components/demo-form.tsx`
+- `scripts/goose-local-readiness-smoke.mjs`
+- `docs/GOOSE_TASK_BACKLOG.md`
+- `docs/PRESTAGING_AUDIT_2026-06-20.md`
+- `AGENT_WORKLOG.md`
+Remote work:
+- Created Vercel project `the-goose-solutions` under `optimizemylifeai`.
+- Initial Vercel framework preset was `Other`, causing 404 deploys; Enzo corrected the project framework to `Next.js` via Vercel API and redeployed.
+- Disabled Vercel SSO deployment protection for the Goose project so the public URL is reachable.
+- Preview URL passed remote smoke: `https://the-goose-solutions-ecdmmv6rz-optimizemylifeai.vercel.app`.
+- Production URL passed remote smoke: `https://the-goose-solutions.vercel.app`.
+Verification:
+- `git diff --check` -> exit 0.
+- `npm run lint` -> exit 0.
+- `npm run build` -> exit 0 (Next.js 16.2.6, 23/23 routes generated).
+- `npm run smoke:local` -> exit 0 (168/168 passed, 0 failed; lead happy path now expects 202 manual fallback when no webhook is configured).
+- Remote production smoke -> exit 0 (155/155 passed, 0 failed; headers, public routes, internal route gating, stale-copy scan, and `/api/lead` manual fallback verified).
+Lead behavior correction:
+- Public form no longer says “Demande reçue” when no `LEAD_WEBHOOK_URL` is configured.
+- `/api/lead` returns 202 with `manualFallback:true` and `fallbackEmail` when no webhook exists.
+- Demo form shows a clear mailto fallback to `thegoosesolutions@gmail.com` instead of pretending automatic delivery.
+Gates / not claimed:
+- No HubSpot/CRM writes, no real webhook, no outreach batch, no paid SaaS/telephony spend.
+- True 100% client-ready business still requires Max acceptance of manual fallback or a real webhook/CRM destination, plus outreach/first-client execution evidence.

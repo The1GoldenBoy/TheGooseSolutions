@@ -19,3 +19,4 @@ EMPIRE_OS_POINTER.md
 
 # Large local visual assets — decide Git LFS/CDN before tracking
 public/the-goose-solutions/*.png
+.vercel
