@@ -405,10 +405,30 @@ Notes (2026-06-20, Claude Code + Enzo):
 
 Owner: Enzo
 Priority: High
-Status: Blocked by Max gate
+Status: In progress — Max gate lifted 2026-06-20 / Enzo Vercel attempt next
 
 Scope:
 - Once Max gates staging, push a preview to Vercel and run smoke against the preview URL.
+
+Notes:
+- Max wrote “Vas y selon tes recommendations… fini à 100%” on 2026-06-20. Treat as approval to attempt GitHub/Vercel preview according to recommendations.
+- Pre-staging audit packet: `docs/PRESTAGING_AUDIT_2026-06-20.md`.
+- Still no outreach, CRM writes, real webhook, spend, or invented first-client status.
+
+### TGS-034 — Pre-staging audit packet
+
+Owner: Enzo/Hermes + Claude audit attempt
+Priority: High
+Status: Done locally
+
+Scope:
+- Create a concise pre-staging audit that separates local/staging readiness from true 100% business completion.
+- Include Vercel preview smoke plan, external-action gates, security/env checklist, and honest completion scale.
+
+Acceptance:
+- `docs/PRESTAGING_AUDIT_2026-06-20.md` exists. ✅
+- Audit says what must not be claimed without evidence: first client, outreach, webhook/CRM writes, telephony provider. ✅
+- Verification and Vercel preview smoke plan are documented. ✅
 
 ### TGS-032 — Webhook destination decision (Max-gated)
 
