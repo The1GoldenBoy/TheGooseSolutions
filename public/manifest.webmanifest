@@ -1,0 +1,27 @@
+{
+  "name": "Goose Mobile — The Goose Solutions",
+  "short_name": "Goose",
+  "description": "Le cockpit Goose : scanner d'appels manqués, simulation de réceptionniste IA et suivi de ce que Goose récupère pour votre PME.",
+  "id": "/m",
+  "start_url": "/m",
+  "scope": "/m",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "fr-CA",
+  "background_color": "#efe2d0",
+  "theme_color": "#2b2017",
+  "icons": [
+    {
+      "src": "/goose-mobile-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/goose-mobile-icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
