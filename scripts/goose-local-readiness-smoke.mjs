@@ -97,7 +97,10 @@ async function waitForReady(deadline) {
 function spawnServer() {
   const child = spawn("npm", ["run", "start", "--", "-p", String(PORT), "-H", HOST], {
     cwd: process.cwd(),
-    detached: true,
+    // Windows can't exec the "npm" shim (npm.cmd) directly without a shell;
+    // detached process groups also work differently there (no negative-pid kill).
+    detached: process.platform !== "win32",
+    shell: process.platform === "win32",
     env: { ...process.env, PORT: String(PORT), NODE_ENV: "production" },
     stdio: ["ignore", "pipe", "pipe"]
   });
@@ -114,8 +117,14 @@ function spawnServer() {
 
 async function killServer(child) {
   if (!child || child.exitCode !== null) return;
+  const isWin = process.platform === "win32";
   try {
-    process.kill(-child.pid, "SIGTERM");
+    if (isWin) {
+      // npm spawns nested next-server children; taskkill /T reaps the tree.
+      spawn("taskkill", ["/pid", String(child.pid), "/T", "/F"], { stdio: "ignore" });
+    } else {
+      process.kill(-child.pid, "SIGTERM");
+    }
     await Promise.race([
       once(child, "exit"),
       new Promise((r) => setTimeout(r, SHUTDOWN_TIMEOUT_MS))
@@ -123,7 +132,7 @@ async function killServer(child) {
   } catch {
     /* ignore */
   }
-  if (child.exitCode === null) {
+  if (!isWin && child.exitCode === null) {
     try {
       process.kill(-child.pid, "SIGKILL");
     } catch {
