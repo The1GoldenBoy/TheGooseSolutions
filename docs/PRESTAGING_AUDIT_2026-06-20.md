@@ -25,7 +25,9 @@ Still non-negotiable: do not invent real-world proof. A preview can move Goose t
   - `Referrer-Policy: strict-origin-when-cross-origin`
   - `X-Content-Type-Options: nosniff`
   - `Permissions-Policy`
+  - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` (added 2026-08-22; Vercel's edge also sets HSTS on HTTPS deployments, this makes it explicit at the app level too)
 - `.env.example` is placeholder-only and documents lead capture + HubSpot read-only validation variables without secrets.
+- No pre-staging/preview environment exists yet: `gh pr checks 7` reports no checks configured on this repo (no `.github/workflows/`), and Max's linked Vercel team (`optimizemylife-ai`) has no project connected to `The1GoldenBoy/TheGooseSolutions`. Creating one means linking a new Vercel project under Max's account — flagged here as a decision for Max, not auto-created (2026-08-22 re-verification).
 
 ## Must remain false / not claimed
 
