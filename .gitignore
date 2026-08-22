@@ -1,0 +1,22 @@
+.next/
+node_modules/
+out/
+dist/
+.env*
+!.env.example
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+*.tsbuildinfo
+
+# Local imports / scratch prompts — keep on disk, do not publish accidentally
+Empire OS Import/
+CLAUDE_REQUEST_QUEBEC_COMPLIANCE.md
+CODEX_RESTART_PROMPT.md
+EMPIRE_OS_POINTER.md
+
+# Large local visual assets — decide Git LFS/CDN before tracking
+public/the-goose-solutions/*.png
+.vercel

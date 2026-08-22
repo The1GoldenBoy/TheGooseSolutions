@@ -1,0 +1,28 @@
+{
+  "name": "the-goose-solutions",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "crm:check": "node scripts/hubspot-crm-check.mjs",
+    "smoke:local": "node scripts/goose-local-readiness-smoke.mjs",
+    "verify:local": "npm run lint && npm run build && npm run smoke:local"
+  },
+  "dependencies": {
+    "next": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "typescript": "latest"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}
